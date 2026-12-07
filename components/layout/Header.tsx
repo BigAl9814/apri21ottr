@@ -24,10 +24,17 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 bg-background/85 backdrop-blur-md border-b-2 border-foreground/10">
       <div className="container flex h-20 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center shrink-0" aria-label="Ottr Plumr Plumbing & Heating home">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/ottr-wordmark.webp" alt="Ottr Plumr logo" width={200} height={80} decoding="async" className="h-14 md:h-16 w-auto object-contain" />
-        </Link>
+        <div className="flex items-center gap-3 shrink-0">
+          <Link href="/" className="flex items-center shrink-0" aria-label="Ottr Plumr Plumbing & Heating home">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/ottr-wordmark.webp" alt="Ottr Plumr logo" width={200} height={80} decoding="async" className="h-14 md:h-16 w-auto object-contain" />
+          </Link>
+          <p className="hidden lg:block border-l-2 border-foreground/15 pl-3 text-[11px] font-semibold uppercase tracking-wide leading-snug text-foreground/65">
+            Locally owned
+            <br />
+            &amp; operated
+          </p>
+        </div>
         <nav className="hidden md:flex items-center gap-1" aria-label="Primary">
           {links.map((l) => (
             <Link key={l.to} href={l.to} className={cn("px-4 py-2 rounded-full text-sm font-semibold transition-colors", isActive(l.to) ? "bg-primary text-primary-foreground" : "text-foreground/80 hover:bg-secondary")}>
