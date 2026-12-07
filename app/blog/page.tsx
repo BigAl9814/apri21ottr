@@ -4,10 +4,10 @@ import { ArrowRight, Calendar, Clock, MapPin } from "lucide-react";
 import { POSTS } from "@/lib/posts";
 
 export const metadata: Metadata = {
-  openGraph: { title: "Niagara Plumbing & Heating Tips | Ottr Plumr Blog", description: "Expert plumbing & heating advice for Niagara homeowners — frozen pipes, water heater life, sump pump prep, furnace tune-ups & emergency tips from local licensed pros.", url: "https://www.plumr.ca/blog", type: "website", images: [{ url: "/assets/hero-otter-plumber.webp", width: 1200, height: 630, alt: "Ottr Plumr — Niagara Region Plumbers" }] },
-  twitter: { card: "summary_large_image", title: "Niagara Plumbing & Heating Tips | Ottr Plumr Blog", description: "Expert plumbing & heating advice for Niagara homeowners — frozen pipes, water heater life, sump pump prep, furnace tune-ups & emergency tips from local licensed pros.", images: ["/assets/hero-otter-plumber.webp"] },
-  title: "Niagara Plumbing & Heating Tips | Ottr Plumr Blog",
-  description: "Expert plumbing & heating advice for Niagara homeowners — frozen pipes, water heater life, sump pump prep, furnace tune-ups & emergency tips from local licensed pros.",
+  openGraph: { title: "Niagara Plumbing & Heating Tips | Ottr Plumr Blog", description: "Plumbing and heating advice for Niagara homeowners — frozen pipes, water heaters, sump pumps and furnace tune-ups, from a local Red Seal plumber.", url: "https://www.plumr.ca/blog", type: "website", images: [{ url: "/assets/hero-otter-plumber.webp", width: 1200, height: 630, alt: "Ottr Plumr — Niagara Region Plumbers" }] },
+  twitter: { card: "summary_large_image", title: "Niagara Plumbing & Heating Tips | Ottr Plumr Blog", description: "Plumbing and heating advice for Niagara homeowners — frozen pipes, water heaters, sump pumps and furnace tune-ups, from a local Red Seal plumber.", images: ["/assets/hero-otter-plumber.webp"] },
+  title: { absolute: "Niagara Plumbing & Heating Tips | Ottr Plumr" },
+  description: "Plumbing and heating advice for Niagara homeowners — frozen pipes, water heaters, sump pumps and furnace tune-ups, from a local Red Seal plumber.",
   alternates: { canonical: "/blog" },
 };
 

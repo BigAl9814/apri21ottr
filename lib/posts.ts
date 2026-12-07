@@ -1,6 +1,8 @@
 export type Post = {
   slug: string;
   title: string;
+  /** Short title for <title> and search results. Falls back to title. */
+  seoTitle?: string;
   excerpt: string;
   metaDescription: string;
   city?: string;
@@ -20,9 +22,10 @@ export type Post = {
 export const POSTS: Post[] = [
   {
     slug: "niagara-flooding-july-2026-sump-pump-backwater-valve",
+    seoTitle: "Niagara Flood: Sump Pumps & Backwater Valves",
     title: "After Niagara's Recent Flooding: What Every St. Catharines and Niagara-on-the-Lake Homeowner Needs to Know",
     excerpt: "Niagara's recent flooding left hundreds of basements damaged across the region. Here is what caused it, what protects your home, and how to get the rebate.",
-    metaDescription: "After the July 2026 Niagara flooding, St. Catharines and Niagara-on-the-Lake homeowners need sump pumps and backwater valves. Rebates up to $2,800. Call Ottr Plumr 289-488-1007.",
+    metaDescription: "After the July 2026 Niagara flooding, St. Catharines and Niagara-on-the-Lake homes need sump pumps and backwater valves. Call Ottr Plumr at 289-488-1007.",
     city: "St. Catharines",
     citySlug: "st-catharines",
     service: "Sump Pumps",
@@ -54,6 +57,7 @@ export const POSTS: Post[] = [
 
   {
     slug: "frozen-pipes-welland-prevention",
+    seoTitle: "Frozen Pipes in Welland: Prevent & Fix",
     title: "Frozen Pipes in Welland: How to Prevent Them (and What to Do if They Burst)",
     excerpt: "Welland winters can drop fast. Here's exactly how local homeowners can prevent frozen pipes — and what to do if it's already too late.",
     metaDescription: "Frozen pipes in Welland, ON? Learn how to prevent and thaw them safely, plus when to call an emergency plumber. Local advice from Ottr Plumr.",
@@ -77,6 +81,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: "tankless-vs-tank-water-heater-niagara",
+    seoTitle: "Tankless vs Tank Water Heater in Niagara",
     title: "Tankless vs Tank Water Heater in Niagara: Which Should You Choose?",
     excerpt: "Tankless water heaters get all the hype, but they're not always the right call. Here's our honest, Niagara-specific breakdown.",
     metaDescription: "Tankless vs tank water heater in the Niagara Region — costs, lifespan, and which makes sense for your home. Honest advice from Ottr Plumr.",
@@ -104,6 +109,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: "basement-flooding-st-catharines-spring",
+    seoTitle: "Basement Flooding in St. Catharines",
     title: "Basement Flooding in St. Catharines: Why Spring is the Worst (and How to Be Ready)",
     excerpt: "From snowmelt to spring storms, St. Catharines basements take a beating in March and April. Here's how to keep yours dry.",
     metaDescription: "Prevent basement flooding in St. Catharines. Sump pump tips, backup options, and emergency response from Ottr Plumr Plumbing & Heating.",
@@ -125,6 +131,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: "furnace-not-heating-niagara-falls",
+    seoTitle: "Furnace Not Heating in Niagara Falls? 7 Checks",
     title: "Furnace Not Heating in Niagara Falls? 7 Things to Check Before You Call",
     excerpt: "Before you call a no-heat emergency, run through this 5-minute homeowner checklist. Half the time, you can fix it yourself.",
     metaDescription: "Furnace not heating in Niagara Falls? Try these 7 quick fixes first. If you still need help, Ottr Plumr offers 24/7 emergency furnace service.",
@@ -156,6 +163,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: "clogged-drain-niagara-diy-vs-pro",
+    seoTitle: "Clogged Drain in Niagara: DIY vs Pro",
     title: "Clogged Drain in Niagara: DIY Fixes vs When to Call a Plumber",
     excerpt: "Some clogs you can clear with a plunger. Others need a camera and a snake. Here's how to tell the difference before you make it worse.",
     metaDescription: "Clogged drain in the Niagara Region? Learn which DIY fixes work, what to avoid (chemical drain cleaners!), and when to call Ottr Plumr.",
@@ -173,11 +181,12 @@ export const POSTS: Post[] = [
       { type: "h2", text: "When to call a plumber" },
       { type: "ul", items: ["Multiple drains backed up at once — points to a main line clog.", "Sewage smell or gurgling sounds — possible vent or sewer issue.", "Recurring clogs in the same spot — there's a deeper cause your plunger can't reach.", "Water backing up into a different fixture when you flush — a serious main line problem.", "Standing water that won't move after a thorough plunge."] },
       { type: "h2", text: "What we do" },
-      { type: "p", text: "For tough clogs we run a camera to see exactly what's happening — roots, grease buildup, broken pipes, or foreign objects — then clear it with the right tool: snake, hydro-jet, or repair if needed. No guessing, no upsell. Call 289-488-1007 across Niagara." },
+      { type: "p", text: "For tough clogs we run a camera to see exactly what's happening — roots, grease buildup, broken pipes, or foreign objects — then clear it with the right tool: snake, cable machine, or repair if needed. No guessing, no upsell. Call 289-488-1007 across Niagara." },
     ],
   },
   {
     slug: "annual-plumbing-maintenance-checklist-niagara",
+    seoTitle: "Plumbing Maintenance Checklist for Niagara",
     title: "Annual Plumbing Maintenance Checklist for Niagara Homeowners",
     excerpt: "An hour of maintenance each year saves thousands in emergency repairs. Here's what every Niagara homeowner should check.",
     metaDescription: "Annual home plumbing maintenance checklist for Niagara Region homeowners. Prevent leaks, clogs, and water heater failures with these simple steps.",
@@ -202,6 +211,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: "hard-water-niagara-what-to-do",
+    seoTitle: "Hard Water in Niagara: Why & What to Do",
     title: "Hard Water in Niagara: Why It's So Bad Here (and What to Do About It)",
     excerpt: "Niagara has some of the hardest municipal water in Ontario. Here's what it's doing to your pipes, water heater, and fixtures — and how to fix it.",
     metaDescription: "Hard water in the Niagara Region is damaging your plumbing and appliances. Learn the causes, signs, and solutions from Ottr Plumr — your local licensed plumber.",
@@ -231,6 +241,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: "sump-pump-buying-guide-niagara",
+    seoTitle: "Sump Pump Buying Guide for Niagara (2026)",
     title: "Sump Pump Buying Guide for Niagara Basements (2026)",
     excerpt: "Not all sump pumps are built for Niagara's spring melt and storm season. Here's what to look for — and what will leave you with a flooded basement.",
     metaDescription: "Choosing a sump pump for a Niagara Region home? This guide covers pump types, sizing, battery backup, and installation tips from Ottr Plumr.",
@@ -262,6 +273,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: "sewer-lateral-root-intrusion-niagara",
+    seoTitle: "Tree Root Intrusion in Niagara Sewer Lines",
     title: "Tree Root Intrusion in Niagara Sewer Lines: What Every Homeowner Should Know",
     excerpt: "Root intrusion is the #1 cause of sewer backups in older Niagara neighbourhoods. Here's how to spot it, fix it, and prevent it from coming back.",
     metaDescription: "Tree roots in your sewer line? This is the most common cause of sewer backups in older Niagara homes. Ottr Plumr explains the causes, fixes, and costs.",
@@ -281,22 +293,20 @@ export const POSTS: Post[] = [
       { type: "h2", text: "Treatment options" },
       { type: "h3", text: "Cable cutting (snaking)" },
       { type: "p", text: "A sectional drain machine with a root-cutting head will grind through root masses and restore flow. This is the right immediate fix for a blocked line. It won't remove all root material, and roots will regrow — typically within 1–3 years on an untreated line." },
-      { type: "h3", text: "Hydro-jetting" },
-      { type: "p", text: "High-pressure water jetting at 3,500–4,000 PSI scours the pipe walls and removes root matter more thoroughly than cable cutting. Combined with a foaming root inhibitor treatment, this can extend the interval between cleanings significantly." },
-      { type: "h3", text: "Root inhibitor treatment" },
-      { type: "p", text: "After clearing, we apply a foaming herbicide (RootX is the industry standard) that coats the pipe walls and kills root tips on contact. It doesn't harm trees above ground — it only affects roots inside the pipe. Annual or biennial treatments keep most clay lateral lines clear indefinitely." },
-      { type: "h3", text: "Trenchless lining (CIPP)" },
-      { type: "p", text: "If the pipe has structural damage — offset joints, cracked sections, or collapse — the permanent fix is cured-in-place pipe (CIPP) lining. A resin-saturated liner is pulled through the existing pipe and cured in place, creating a new seamless pipe inside the old one. No digging, no disruption to the yard. This is increasingly our recommended solution for Niagara clay laterals in poor condition." },
-      { type: "h3", text: "Open-cut replacement" },
-      { type: "p", text: "When the pipe is too far gone for lining — collapsed sections, severe grade issues, or Orangeburg that's turned to mush — open-cut replacement is the answer. We excavate, remove the old pipe, and install new PVC. More disruptive and more expensive, but it solves the problem permanently." },
+      { type: "h3", text: "Scheduled maintenance clearing" },
+      { type: "p", text: "Because roots regrow, the practical strategy on a root-prone clay lateral is to clear it on a schedule rather than wait for the next backup. Clearing a line you know is prone, before it blocks, is a far smaller job than dealing with sewage in a finished basement. We set this up for homeowners across Niagara where the camera shows the line is sound but the roots keep coming." },
+      { type: "h3", text: "Pipe replacement" },
+      { type: "p", text: "When the pipe itself has failed — collapsed sections, severe grade issues, or Orangeburg that has turned to mush — clearing it is no longer the answer. Replacement means excavating, removing the old pipe, and installing new PVC. It is the most disruptive option and the most expensive, but it is the one that actually ends the problem." },
+      { type: "p", text: "There are also trenchless lining methods that rebuild a damaged pipe from the inside without digging. We do not do that work ourselves, so if the camera shows your line is a candidate for it, we will tell you that is the option to price and point you toward a contractor who specialises in it." },
       { type: "h2", text: "What does it cost?" },
-      { type: "ul", items: ["Camera inspection: $250–$400.", "Cable clearing: $350–$600 depending on access and severity.", "Hydro-jetting: $500–$900.", "Root inhibitor treatment: $200–$350.", "CIPP trenchless lining: $4,000–$10,000 depending on length.", "Open-cut replacement: $8,000–$20,000+ depending on depth and length."] },
+      { type: "p", text: "Honestly, it depends too much on your specific line for a figure in a blog post to be useful. The variables that actually drive the price are whether you have an accessible cleanout, how deep the lateral runs, how far out the blockage is, and whether the pipe is sound or failing. A camera inspection answers all four, and we quote in writing after that — not before. If anyone gives you a firm number for a sewer lateral over the phone, they are guessing." },
       { type: "h2", text: "Prevention" },
-      { type: "p", text: "If you have clay tile laterals and mature trees in your yard, annual maintenance jetting plus root inhibitor is the most cost-effective long-term strategy. We offer annual maintenance plans across Niagara — call 289-488-1007 to get set up." },
+      { type: "p", text: "If you have clay tile laterals and mature trees in your yard, the most cost-effective long-term strategy is a camera inspection to establish the pipe's condition, then scheduled clearing before the roots close the line. Call 289-488-1007 to get set up." },
     ],
   },
   {
     slug: "niagara-plumbing-rebates-subsidies-2026",
+    seoTitle: "Niagara Plumbing Rebates & Subsidies 2026",
     title: "Niagara Region Plumbing Rebates and Subsidies in 2026",
     excerpt: "There's real money available for Niagara homeowners who upgrade their plumbing — sewer laterals, water heaters, and more. Here's what's available and how to apply.",
     metaDescription: "Niagara Region plumbing rebates and subsidies in 2026 — basement flooding protection, sewer lateral programs, and water efficiency incentives. From Ottr Plumr.",
@@ -323,6 +333,7 @@ export const POSTS: Post[] = [
   },
   {
     slug: "repipe-niagara-home-galvanized-pex-copper",
+    seoTitle: "Re-piping a Niagara Home: PEX vs Copper",
     title: "Re-piping a Niagara Home: Galvanized vs PEX vs Copper",
     excerpt: "Got low water pressure, rust-coloured water, or pinhole leaks? It might be time to repipe. Here's what you need to know about your options in Niagara.",
     metaDescription: "Considering re-piping your Niagara home? Compare galvanized, copper, and PEX options — costs, lifespan, and which is right for your house. From Ottr Plumr.",

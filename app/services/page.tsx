@@ -6,10 +6,10 @@ import { SERVICES } from "@/lib/services";
 import { PHONE_TEL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  openGraph: { title: "Niagara Plumbing & Heating Services | Ottr Plumr", description: "Full-service plumber & HVAC in Niagara — drain cleaning, water heater install & repair, sump pumps, leak detection, furnace & boiler service. Same-day, licensed, warrantied. Call 289-488-1007.", url: "https://www.plumr.ca/services", type: "website", images: [{ url: "/assets/hero-otter-plumber.webp", width: 1200, height: 630, alt: "Ottr Plumr — Niagara Region Plumbers" }] },
-  twitter: { card: "summary_large_image", title: "Niagara Plumbing & Heating Services | Ottr Plumr", description: "Full-service plumber & HVAC in Niagara — drain cleaning, water heater install & repair, sump pumps, leak detection, furnace & boiler service. Same-day, licensed, warrantied. Call 289-488-1007.", images: ["/assets/hero-otter-plumber.webp"] },
+  openGraph: { title: "Niagara Plumbing & Heating Services | Ottr Plumr", description: "Plumbing and HVAC across Niagara — drains, water heaters, sump pumps, leak detection, furnaces and boilers. Same-day and licensed. Call 289-488-1007.", url: "https://www.plumr.ca/services", type: "website", images: [{ url: "/assets/hero-otter-plumber.webp", width: 1200, height: 630, alt: "Ottr Plumr — Niagara Region Plumbers" }] },
+  twitter: { card: "summary_large_image", title: "Niagara Plumbing & Heating Services | Ottr Plumr", description: "Plumbing and HVAC across Niagara — drains, water heaters, sump pumps, leak detection, furnaces and boilers. Same-day and licensed. Call 289-488-1007.", images: ["/assets/hero-otter-plumber.webp"] },
   title: { absolute: "Niagara Plumbing & Heating Services | Ottr Plumr" },
-  description: "Full-service plumber & HVAC in Niagara — drain cleaning, water heater install & repair, sump pumps, leak detection, furnace & boiler service. Same-day, licensed, warrantied. Call 289-488-1007.",
+  description: "Plumbing and HVAC across Niagara — drains, water heaters, sump pumps, leak detection, furnaces and boilers. Same-day and licensed. Call 289-488-1007.",
   alternates: { canonical: "/services" },
 };
 

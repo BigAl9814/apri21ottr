@@ -9,7 +9,7 @@ import { CITIES } from "@/lib/cities";
 
 export const metadata: Metadata = {
   title: "Niagara Plumber & Heating | 24/7 Service | Ottr Plumr",
-  description: "Licensed Niagara plumbers & HVAC techs — 24/7 emergency plumbing, drain cleaning, water heater repair, sump pumps, furnaces & boilers. Same-day service in St. Catharines, Niagara Falls & Welland. Call 289-488-1007.",
+  description: "Licensed Niagara plumbers and HVAC techs — 24/7 emergency plumbing, drains, water heaters, sump pumps and furnaces. Same-day service. Call 289-488-1007.",
   alternates: { canonical: "/" },
 };
 

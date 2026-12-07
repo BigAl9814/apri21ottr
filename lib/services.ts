@@ -59,7 +59,7 @@ export const SERVICES: Service[] = [
       "Water softener & filtration install",
     ],
     whatWeDo: [
-      { title: "Drain Cleaning", desc: "Hydro-jetting, snaking, and in-pipe camera inspection to find the actual cause — tree roots, grease, scale, or a collapsed line — instead of just clearing the symptom for a week." },
+      { title: "Drain Cleaning", desc: "Cabling, snaking, and in-pipe camera inspection to find the actual cause — tree roots, grease, scale, or a collapsed line — instead of just clearing the symptom for a week." },
       { title: "Leak Detection", desc: "Acoustic and thermal locating to track down hidden leaks behind walls, under slabs, and in ceilings — before they ruin drywall, flooring, or insulation." },
       { title: "Fixture Installation", desc: "Faucets, toilets, sinks, tubs, garbage disposals, bidet seats — installed clean, level, leak-free, and to manufacturer spec so warranties stay valid." },
       { title: "Re-Pipes & Renovations", desc: "Full or partial repipes in copper or PEX, plus rough-ins and finals for kitchen, bathroom, basement, and addition projects." },
@@ -575,39 +575,39 @@ export const SERVICES: Service[] = [
     icon: Droplets,
     title: "Drain Cleaning",
     shortDesc:
-      "Slow sinks, gurgling toilets, sewer backups — cleared properly with snaking, hydro-jetting, and camera inspection across Niagara.",
+      "Slow sinks, gurgling toilets, sewer backups — cleared properly with snaking, cabling, and camera inspection across Niagara.",
     metaDescription:
-      "Drain cleaning across the Niagara Region — hydro-jetting, snaking, camera scopes & root removal. Same-day service. Call Ottr Plumr at 289-488-1007.",
+      "Drain cleaning across the Niagara Region — snaking, cabling, camera scopes & root removal. Same-day service. Call Ottr Plumr at 289-488-1007.",
     hero: "Clogged drains, cleared right — not just unblocked.",
     quickAnswer:
-      "Ottr Plumr clears drains across the Niagara Region using camera inspection first, then the right tool for the actual blockage — hand auger, sectional cable machine, or hydro-jetting. Most branch-line clogs run $200–$400 and main sewer line clearing $350–$650, quoted before work starts. Same-day service available. Call 289-488-1007.",
+      "Ottr Plumr clears drains across the Niagara Region using camera inspection first, then the right tool for the actual blockage — a hand auger for traps or a sectional cable machine for branch lines and main sewers. Pricing is quoted in writing before work starts, and same-day service is available. Call 289-488-1007.",
     longDesc: [
       "A clogged drain is more than an inconvenience — it's a warning. A slow kitchen sink, a gurgling toilet, water backing up in the basement floor drain when you run the washing machine: those are all symptoms of something specific, and the fix depends on what's actually causing it. The wrong tool on the wrong clog gets you a week of relief and another service call. We don't do that.",
-      "Ottr Plumr clears drains the right way across the Niagara Region. We start with a real diagnosis — usually a quick camera scope of the affected line — so we can see whether you're dealing with a grease plug under the kitchen sink, a hair-and-soap clog in a tub trap, tree roots in a clay sewer lateral, or a partial collapse in an aging line. Then we choose the tool that fixes the actual problem: a hand auger, a sectional cable machine, or full hydro-jetting at 4,000 PSI to scour the pipe walls back to bare pipe.",
-      "Niagara has a lot of older housing stock — century homes in St. Catharines and Niagara-on-the-Lake, post-war neighbourhoods in Welland and Port Colborne — and a lot of those properties still have clay or Orangeburg sewer laterals fighting tree roots every spring. We deal with this every week. We can clear roots, schedule annual maintenance jetting to keep them at bay, and quote a trenchless or open-cut replacement when the line is past saving.",
-      "And we leave the workspace cleaner than we found it. Drop cloths down, line cleared, line camera-verified clear before we pack up, written notes on what we found and what to watch for. No surprise charges — flat-rate pricing quoted before we touch a thing.",
+      "Ottr Plumr clears drains the right way across the Niagara Region. We start with a real diagnosis — usually a quick camera scope of the affected line — so we can see whether you're dealing with a grease plug under the kitchen sink, a hair-and-soap clog in a tub trap, tree roots in a clay sewer lateral, or a partial collapse in an aging line. Then we choose the tool that fixes the actual problem: a hand auger for a sink or tub trap, or a sectional cable machine with the right cutting head for a branch line or main sewer.",
+      "Niagara has a lot of older housing stock — century homes in St. Catharines and Niagara-on-the-Lake, post-war neighbourhoods in Welland and Port Colborne — and a lot of those properties still have clay or Orangeburg sewer laterals fighting tree roots every spring. We deal with this every week. We can clear the roots, put you on a maintenance schedule so the line stays open, and quote a replacement when the pipe is past saving.",
+      "And we leave the workspace cleaner than we found it. Drop cloths down, line cleared, line camera-verified clear before we pack up, written notes on what we found and what to watch for. No surprise charges — pricing quoted in writing before we touch a thing.",
     ],
     points: [
       "Kitchen, bathroom & laundry drain clearing",
-      "Main sewer line snaking & hydro-jetting",
+      "Main sewer line snaking & cabling",
       "Sewer camera inspection & locating",
       "Tree root removal from sewer laterals",
       "Floor drain & basement backup clearing",
       "Recurring-clog diagnosis & permanent fix",
-      "Annual maintenance jetting plans",
-      "Trenchless sewer repair quotes",
+      "Annual maintenance plans for root-prone lines",
+      "Sewer repair & replacement quotes",
     ],
     whatWeDo: [
       { title: "Camera Inspection First", desc: "We scope the line before we start so we know exactly what's down there — roots, grease, scale, or a broken section — instead of guessing. Often included free with the clearing service." },
       { title: "Snaking & Augering", desc: "Hand augers for tub and sink traps; sectional cable machines for branch lines and main sewers. The right cable head for the right blockage — no shortcuts." },
-      { title: "Hydro-Jetting", desc: "High-pressure water jetting (up to 4,000 PSI) to scour pipe walls clean of grease, scale, and root matter. The closest thing to a brand-new line without digging." },
-      { title: "Root Removal", desc: "Cutting heads and root-killing foam treatment for the clay-tile sewer laterals common in older Niagara neighbourhoods. Plus annual maintenance plans to keep them clear." },
+      { title: "Main Line Cabling", desc: "Sectional cable machines sized for main sewer laterals, with the cutting head matched to what the camera found — roots, grease, or scale. Cleared and then camera-verified." },
+      { title: "Root Removal", desc: "Root cutting heads for the clay-tile sewer laterals common in older Niagara neighbourhoods, plus a maintenance schedule so a root-prone line stays open instead of backing up every spring." },
       { title: "Sewer Locating", desc: "Sonde-and-receiver locating to mark the depth and path of your sewer lateral on the surface — essential before any repair, replacement, or landscaping work." },
       { title: "Recurring Clog Diagnosis", desc: "If a drain keeps clogging, the problem isn't the clog — it's the pipe. We find the underlying cause (belly, offset joint, partial collapse, undersized line) and quote a real fix." },
     ],
     whyUs: [
       "Camera inspection so you see the actual problem",
-      "Flat-rate pricing — quoted before we work",
+      "Pricing in writing before we work — no blank cheques",
       "Same-day service across the Niagara Region",
       "Workmanship warrantied in writing",
       "Clean job site — drop cloths down, mess cleaned up",
@@ -616,11 +616,11 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: "How much does drain cleaning cost in Niagara?",
-        a: "Most branch-line clogs (kitchen sink, tub, laundry) run $200–$400. Main sewer line clearing typically runs $350–$650 depending on access and severity. Hydro-jetting is more, but is permanent in a way snaking isn't. We quote in writing before any work starts.",
+        a: "Cost depends on which line is blocked, how bad the blockage is, and how accessible the cleanout is. A branch line under a sink is a much smaller job than a main sewer lateral. We look first, then quote in writing before any work starts, so you are never guessing.",
       },
       {
-        q: "What's the difference between snaking and hydro-jetting?",
-        a: "Snaking punches a hole through the clog so water flows again — it's the right tool for a hard blockage like roots or a foreign object. Hydro-jetting uses high-pressure water to scour the entire inside of the pipe back to bare wall, removing grease, scale, and root matter. Jetting lasts much longer and is the right choice for grease or recurring clogs.",
+        q: "Will clearing the drain fix it permanently?",
+        a: "It depends on why it clogged. A one-off grease plug or a hair clog in a tub trap is genuinely solved by clearing it. A line that backs up in the same place every few months has a pipe problem — roots, a sag, an offset joint — and clearing it only buys time. That is exactly what the camera tells us, and we will say which one you have.",
       },
       {
         q: "Why do my drains keep clogging in the same spot?",
@@ -628,15 +628,15 @@ export const SERVICES: Service[] = [
       },
       {
         q: "Can you clear tree roots from my sewer line?",
-        a: "Yes — root cutting heads on a sectional cable machine clear the line, and a hydro-jetting pass scours the walls. We can also apply a foaming root inhibitor to slow regrowth, and set you up on an annual maintenance plan if your line is prone (most clay-tile laterals in older Niagara neighbourhoods are).",
+        a: "Yes — root cutting heads on a sectional cable machine clear the line, and we camera-verify it afterwards so you can see it is actually open. Roots do grow back, so if your lateral is prone to it (most clay-tile laterals in older Niagara neighbourhoods are) we will put you on a maintenance schedule rather than waiting for the next backup.",
       },
       {
         q: "Do I need a camera inspection?",
         a: "If it's a one-time slow sink, no. If you have repeat backups, a sewage smell, slow drains throughout the house, or you're buying an older home — yes, absolutely. A 20-minute camera scope tells us (and you) exactly what's going on inside the pipe, with no guesswork.",
       },
       {
-        q: "Will hydro-jetting damage my pipes?",
-        a: "Not when it's done right. Modern jetting equipment is calibrated for the pipe material — we run lower pressures on older clay or cast iron, higher pressures on PVC and ABS. We scope the line first; if a section is structurally compromised, we'll tell you before we jet, not after.",
+        q: "Can cabling damage an old pipe?",
+        a: "It can if the pipe is already failing, which is why we scope the line before we put a machine in it. On a clay or cast-iron lateral with cracked sections or offset joints, we will tell you what we are seeing and what the risk is before we start, not after. If the line is too far gone to cable safely, clearing it is not the answer and we will say so.",
       },
     ],
   },
@@ -732,7 +732,7 @@ export const SERVICES: Service[] = [
     icon: Waves,
     title: "Backwater Valve Installation",
     shortDesc: "Protect your basement from sewer backup. Backwater valves are the single most effective flood protection upgrade for Niagara homes.",
-    metaDescription: "Backwater valve installation in Welland, St. Catharines, Niagara Falls & all of Niagara. Protect your basement from sewer backup. Licensed, permitted install. Call 289-488-1007.",
+    metaDescription: "Backwater valve installation across Niagara. Protect your basement from sewer backup — licensed, permitted install. Call Ottr Plumr at 289-488-1007.",
     hero: "One valve. One installation. Never flood from a sewer backup again.",
     quickAnswer:
       "A backwater valve is a one-way gate on your main sewer line that closes automatically when municipal sewers back up, blocking sewage from entering your home. Ottr Plumr installs mainline backwater valves across the Niagara Region, permitted and inspected. Several Niagara municipalities offer rebates, but they require approval before work begins. Call 289-488-1007.",
@@ -787,7 +787,7 @@ export const SERVICES: Service[] = [
     icon: Thermometer,
     title: "Boiler Repair and Service",
     shortDesc: "Boiler not heating? Leaking? Making noise? We diagnose and repair all boiler types across the Niagara Region.",
-    metaDescription: "Boiler repair in Welland, St. Catharines, Niagara Falls and all of Niagara. Gas, oil and combi boilers serviced by licensed Red Seal plumbers. 24/7 emergency. Call 289-488-1007.",
+    metaDescription: "Boiler repair across Niagara — gas, oil and combi boilers serviced by a licensed Red Seal plumber. 24/7 emergency. Call 289-488-1007.",
     hero: "Boiler down? We know hydronic heating inside out.",
     quickAnswer:
       "Ottr Plumr repairs and services all boiler types across the Niagara Region — gas, oil, combi, condensing and hydronic radiant systems. Common faults include pressure loss, ignition failure, pump and zone valve failure, and kettling from hard-water scale. No-heat boiler emergencies are dispatched 24/7. Call 289-488-1007.",
@@ -843,7 +843,7 @@ export const SERVICES: Service[] = [
     icon: Wind,
     title: "Heat Pumps and Air Conditioning",
     shortDesc: "Heat pump installation, AC service, and cooling system repair across the Niagara Region. One system, all seasons.",
-    metaDescription: "Heat pump installation and AC repair in Welland, St. Catharines, Niagara Falls, Fort Erie, Pelham and all of Niagara. Licensed install, upfront pricing. Call 289-488-1007.",
+    metaDescription: "Heat pump installation and AC repair across the Niagara Region. Licensed install, pricing in writing before we work. Call 289-488-1007.",
     hero: "One system. Heat in winter, cool in summer. Done right.",
     quickAnswer:
       "Ottr Plumr installs cold-climate heat pumps, ductless mini-splits and central air conditioning across the Niagara Region, and repairs all makes of existing cooling equipment. Systems are sized from a proper heat load calculation, not a rule of thumb. Some installations qualify for federal or provincial efficiency rebates. Call 289-488-1007.",
@@ -901,7 +901,7 @@ export const SERVICES: Service[] = [
     shortDesc:
       "Hidden leaks found without tearing your house apart — acoustic and thermal locating for walls, slabs, ceilings, and buried water lines across Niagara.",
     metaDescription:
-      "Leak detection in Welland, St. Catharines, Niagara Falls and all of Niagara. Acoustic and thermal locating for hidden water leaks — residential and commercial. Call 289-488-1007.",
+      "Leak detection across Niagara — acoustic and thermal locating for hidden water leaks, residential and commercial. Call 289-488-1007.",
     hero: "Find the leak first. Then open the wall — once.",
     quickAnswer:
       "Ottr Plumr locates hidden water leaks across the Niagara Region using acoustic equipment and thermal imaging, so the leak is found before any wall, floor or slab is opened. That means one targeted repair instead of exploratory holes. Common on galvanized supply lines in pre-1970 Niagara homes and on slab and radiant-floor systems. Call 289-488-1007.",
@@ -971,7 +971,7 @@ export const SERVICES: Service[] = [
     shortDesc:
       "See inside your own sewer line. Recorded camera inspection for recurring backups, pre-purchase checks, and before you spend money on a repair.",
     metaDescription:
-      "Sewer camera inspection in Welland, St. Catharines, Niagara Falls and all of Niagara. Recorded footage, sewer locating, and honest repair-vs-replace advice. Call 289-488-1007.",
+      "Sewer camera inspection across Niagara — recorded footage, sewer locating and honest repair-vs-replace advice. Call 289-488-1007.",
     hero: "Stop guessing what is in your sewer line. Look at it.",
     quickAnswer:
       "Ottr Plumr runs recorded in-pipe camera inspections of sewer laterals across the Niagara Region, with sonde locating to mark line path and depth. You receive the footage, so a repair-versus-replace decision is based on what is actually in the pipe. Recommended for recurring backups and before purchasing any pre-1980 Niagara home. Call 289-488-1007.",

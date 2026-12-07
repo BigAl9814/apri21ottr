@@ -5,10 +5,10 @@ import { Button } from "@/components/ui/button";
 import { JOBBER_BOOK_URL, JOBBER_CLIENT_HUB_URL, PHONE_DISPLAY, PHONE_TEL, REVIEWS } from "@/lib/site";
 
 export const metadata: Metadata = {
-  openGraph: { title: "About Ottr Plumr | Red Seal Plumber Welland & Niagara", description: "Ottr Plumr is owned by Alex Malkaya — a Red Seal Interprovincial Journeyman Plumber with 7+ years experience. Based in Welland, serving the entire Niagara Region. Call 289-488-1007.", url: "https://www.plumr.ca/about", type: "website", images: [{ url: "/assets/hero-otter-plumber.webp", width: 1200, height: 630, alt: "Ottr Plumr — Niagara Region Plumbers" }] },
-  twitter: { card: "summary_large_image", title: "About Ottr Plumr | Red Seal Plumber Welland & Niagara", description: "Ottr Plumr is owned by Alex Malkaya — a Red Seal Interprovincial Journeyman Plumber with 7+ years experience. Based in Welland, serving the entire Niagara Region. Call 289-488-1007.", images: ["/assets/hero-otter-plumber.webp"] },
-  title: "About Ottr Plumr | Red Seal Plumber Welland & Niagara",
-  description: "Ottr Plumr is owned by Alex Malkaya — a Red Seal Interprovincial Journeyman Plumber with 7+ years experience. Based in Welland, serving the entire Niagara Region. Call 289-488-1007.",
+  openGraph: { title: "About Ottr Plumr | Red Seal Plumber Welland & Niagara", description: "Ottr Plumr is owned by Alex Malkaya, a Red Seal Interprovincial Journeyman Plumber based in Welland, serving all of Niagara. Call 289-488-1007.", url: "https://www.plumr.ca/about", type: "website", images: [{ url: "/assets/hero-otter-plumber.webp", width: 1200, height: 630, alt: "Ottr Plumr — Niagara Region Plumbers" }] },
+  twitter: { card: "summary_large_image", title: "About Ottr Plumr | Red Seal Plumber Welland & Niagara", description: "Ottr Plumr is owned by Alex Malkaya, a Red Seal Interprovincial Journeyman Plumber based in Welland, serving all of Niagara. Call 289-488-1007.", images: ["/assets/hero-otter-plumber.webp"] },
+  title: { absolute: "About Ottr Plumr | Red Seal Plumber, Welland" },
+  description: "Ottr Plumr is owned by Alex Malkaya, a Red Seal Interprovincial Journeyman Plumber based in Welland, serving all of Niagara. Call 289-488-1007.",
   alternates: { canonical: "/about" },
 };
 

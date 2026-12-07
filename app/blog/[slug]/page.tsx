@@ -11,14 +11,30 @@ export function generateStaticParams() { return POSTS.map((p) => ({ slug: p.slug
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const post = getPostBySlug(params.slug);
   if (!post) return { title: "Post Not Found", robots: { index: false } };
-  return { title: `${post.title} | Ottr Plumr Blog`, description: post.metaDescription, alternates: { canonical: `/blog/${post.slug}` } };
+  const t = `${post.seoTitle ?? post.title} | Ottr Plumr`;
+  const url = `https://www.plumr.ca/blog/${post.slug}`;
+  return {
+    title: { absolute: t },
+    description: post.metaDescription,
+    alternates: { canonical: `/blog/${post.slug}` },
+    openGraph: {
+      title: t,
+      description: post.metaDescription,
+      url,
+      type: "article",
+      publishedTime: post.publishedAt,
+      modifiedTime: post.publishedAt,
+      images: [{ url: "/assets/hero-otter-plumber.webp", width: 1200, height: 630, alt: "Ottr Plumr — Niagara Region Plumbers" }],
+    },
+    twitter: { card: "summary_large_image", title: t, description: post.metaDescription, images: ["/assets/hero-otter-plumber.webp"] },
+  };
 }
 
 export default function BlogPostPage({ params }: { params: { slug: string } }) {
   const post = getPostBySlug(params.slug);
   if (!post) notFound();
   const related = POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
-  const ld = { "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: post.metaDescription, datePublished: post.publishedAt, dateModified: post.publishedAt, author: { "@type": "Organization", name: "Ottr Plumr Plumbing & Heating", url: "https://www.plumr.ca" }, publisher: { "@type": "Organization", name: "Ottr Plumr Plumbing & Heating", logo: { "@type": "ImageObject", url: "https://www.plumr.ca/assets/ottr-plumr-logo.webp" } }, mainEntityOfPage: { "@type": "WebPage", "@id": `https://www.plumr.ca/blog/${post.slug}` } };
+  const ld = { "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: post.metaDescription, datePublished: post.publishedAt, dateModified: post.publishedAt, author: { "@type": "Person", name: "Alex Malkaya", jobTitle: "Red Seal Interprovincial Journeyman Plumber", worksFor: { "@id": "https://www.plumr.ca/#business" } }, publisher: { "@type": "Organization", name: "Ottr Plumr Plumbing & Heating", logo: { "@type": "ImageObject", url: "https://www.plumr.ca/assets/ottr-plumr-logo.webp" } }, mainEntityOfPage: { "@type": "WebPage", "@id": `https://www.plumr.ca/blog/${post.slug}` } };
   return (
     <article className="container py-12 md:py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
