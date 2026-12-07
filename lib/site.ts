@@ -25,7 +25,7 @@ export const GOOGLE_MAPS_URL =
  * REVIEWS below is the subset of testimonials displayed on the site.
  */
 export const GOOGLE_RATING = "4.9";
-export const GOOGLE_REVIEW_COUNT = 141;
+export const GOOGLE_REVIEW_COUNT = 170;
 
 export const REVIEWS = [
   {
