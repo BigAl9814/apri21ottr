@@ -19,6 +19,14 @@ export const ADDRESS_LINE = "187 King St, Welland, ON L3B 3J4";
 export const GOOGLE_MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=187+King+St+Welland+ON+L3B+3J4";
 
+/**
+ * Real Google Business Profile aggregate, used in LocalBusiness schema.
+ * Update GOOGLE_REVIEW_COUNT when the Google review count changes materially.
+ * REVIEWS below is the subset of testimonials displayed on the site.
+ */
+export const GOOGLE_RATING = "4.9";
+export const GOOGLE_REVIEW_COUNT = 141;
+
 export const REVIEWS = [
   {
     quote: "Very professional, courteous and knowledgeable. Did a great job and takes time to explain the work. Would highly recommend Alex and his company.",
@@ -93,6 +101,6 @@ export const FAQS = [
   },
   {
     q: "How can I schedule an appointment?",
-    a: "You can schedule an appointment by calling us at 289-488-1007, booking online through our Jobber booking link, or filling out our contact form. We'll work with your schedule to find the most convenient time.",
+    a: "You can schedule an appointment by calling us at 289-488-1007, booking online at plumr.ca/contact, or filling out our contact form. We'll work with your schedule to find the most convenient time.",
   },
 ];

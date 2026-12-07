@@ -6,6 +6,8 @@ import { SERVICES } from "@/lib/services";
 import { PHONE_TEL } from "@/lib/site";
 
 export const metadata: Metadata = {
+  openGraph: { title: "Niagara Plumbing & Heating Services | Ottr Plumr", description: "Full-service plumber & HVAC in Niagara — drain cleaning, water heater install & repair, sump pumps, leak detection, furnace & boiler service. Same-day, licensed, warrantied. Call 289-488-1007.", url: "https://www.plumr.ca/services", type: "website", images: [{ url: "/assets/hero-otter-plumber.webp", width: 1200, height: 630, alt: "Ottr Plumr — Niagara Region Plumbers" }] },
+  twitter: { card: "summary_large_image", title: "Niagara Plumbing & Heating Services | Ottr Plumr", description: "Full-service plumber & HVAC in Niagara — drain cleaning, water heater install & repair, sump pumps, leak detection, furnace & boiler service. Same-day, licensed, warrantied. Call 289-488-1007.", images: ["/assets/hero-otter-plumber.webp"] },
   title: { absolute: "Niagara Plumbing & Heating Services | Ottr Plumr" },
   description: "Full-service plumber & HVAC in Niagara — drain cleaning, water heater install & repair, sump pumps, leak detection, furnace & boiler service. Same-day, licensed, warrantied. Call 289-488-1007.",
   alternates: { canonical: "/services" },
@@ -63,7 +65,7 @@ export default function ServicesPage() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {[{ step: "1", title: "You call or book", desc: "Phone, online form, or email — we confirm and give you a clear arrival window." },
             { step: "2", title: "We diagnose first", desc: "We arrive, listen, look, and find the actual root cause — not just the loudest symptom." },
-            { step: "3", title: "Flat-rate quote", desc: "We write up the fix, walk you through options, and you decide. No pressure." },
+            { step: "3", title: "Upfront quote", desc: "We write up the fix, walk you through options, and you decide. No pressure." },
             { step: "4", title: "Clean, warrantied work", desc: "Drop cloths down, work done right, mess cleaned up, written warranty in your inbox." }].map((s) => (
             <article key={s.step} className="stamp-card p-6">
               <div className="h-12 w-12 rounded-2xl bg-accent text-accent-foreground grid place-items-center font-display text-2xl shadow-soft mb-4">{s.step}</div>

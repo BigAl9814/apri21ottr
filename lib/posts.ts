@@ -20,8 +20,8 @@ export type Post = {
 export const POSTS: Post[] = [
   {
     slug: "niagara-flooding-july-2026-sump-pump-backwater-valve",
-    title: "After Niagara Recent Flooding: What Every St. Catharines and Niagara-on-the-Lake Homeowner Needs to Know",
-    excerpt: "Niagara recent flooding left hundreds of basements damaged across the region. Here is what caused it, what protects your home, and how to get the rebate.",
+    title: "After Niagara's Recent Flooding: What Every St. Catharines and Niagara-on-the-Lake Homeowner Needs to Know",
+    excerpt: "Niagara's recent flooding left hundreds of basements damaged across the region. Here is what caused it, what protects your home, and how to get the rebate.",
     metaDescription: "After the July 2026 Niagara flooding, St. Catharines and Niagara-on-the-Lake homeowners need sump pumps and backwater valves. Rebates up to $2,800. Call Ottr Plumr 289-488-1007.",
     city: "St. Catharines",
     citySlug: "st-catharines",
@@ -30,7 +30,7 @@ export const POSTS: Post[] = [
     publishedAt: "2026-07-28",
     readMinutes: 7,
     body: [
-      { type: "p", text: "Niagara recent flooding left hundreds of homeowners across St. Catharines and Niagara-on-the-Lake dealing with flooded basements. Some flooded from groundwater overwhelming sump systems. Others got raw sewage backing up through floor drains when the municipal sewer network hit capacity." },
+      { type: "p", text: "Niagara's recent flooding left hundreds of homeowners across St. Catharines and Niagara-on-the-Lake dealing with flooded basements. Some flooded from groundwater overwhelming sump systems. Others got raw sewage backing up through floor drains when the municipal sewer network hit capacity." },
       { type: "p", text: "At Ottr Plumr we responded to more emergency calls during those storms than we typically get in a month. The pattern was consistent: homes with properly sized sump pumps and battery backups, and homes with backwater valves, came through largely unscathed. Homes without them flooded." },
       { type: "h2", text: "Two different problems caused the flooding" },
       { type: "h3", text: "Problem 1: Groundwater overwhelmed sump systems" },

@@ -7,6 +7,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import EmergencyCTA from "@/components/EmergencyCTA";
+import { SERVICES } from "@/lib/services";
+import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { default: "Niagara Plumber & Heating | 24/7 Service | Ottr Plumr", template: "%s | Ottr Plumr" },
@@ -61,10 +63,53 @@ const localBusinessSchema = {
     "Grimsby", "Pelham", "Fort Erie", "Port Colborne", "Niagara-on-the-Lake",
     "West Lincoln", "Wainfleet",
   ].map((cityName) => ({ "@type": "City", name: cityName, containedInPlace: "Niagara Region, Ontario, Canada" })),
+  // Phones are answered 24/7/365 for emergencies; office hours are stated in the description.
   openingHoursSpecification: [
-    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday"], opens: "08:00", closes: "16:00" },
-    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], opens: "00:00", closes: "23:59" },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: "00:00",
+      closes: "23:59",
+    },
   ],
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: GOOGLE_RATING,
+    reviewCount: String(GOOGLE_REVIEW_COUNT),
+    bestRating: "5",
+    worstRating: "1",
+  },
+  founder: {
+    "@type": "Person",
+    name: "Alex Malkaya",
+    jobTitle: "Owner, Red Seal Interprovincial Journeyman Plumber",
+    hasCredential: {
+      "@type": "EducationalOccupationalCredential",
+      credentialCategory: "Red Seal Interprovincial Journeyman Certification",
+      competencyRequired: "Plumbing",
+      recognizedBy: { "@type": "Organization", name: "Canadian Council of Directors of Apprenticeship" },
+    },
+  },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Plumbing & Heating Services — Niagara Region",
+    itemListElement: SERVICES.map((s) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: s.title,
+        description: s.shortDesc,
+        url: `https://www.plumr.ca/services/${s.slug}`,
+      },
+    })),
+  },
+  knowsAbout: [
+    "Emergency plumbing", "Backwater valve installation", "Sump pump installation",
+    "Sewer backup prevention", "Drain cleaning", "Hydronic heating", "Boiler repair",
+    "Tankless water heaters", "Heat pump installation", "Hard water treatment",
+    "Niagara Region municipal flood rebate programs",
+  ],
+  slogan: "Otterly reliable. Professional, start to finish.",
   priceRange: "$$",
   currenciesAccepted: "CAD",
   paymentAccepted: "Cash, Credit Card, Debit",

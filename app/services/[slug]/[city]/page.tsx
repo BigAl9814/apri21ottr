@@ -7,7 +7,8 @@ import UrgencyStrip from "@/components/UrgencyStrip";
 import CityMap from "@/components/CityMap";
 import { getServiceBySlug, SERVICES } from "@/lib/services";
 import { CITIES } from "@/lib/cities";
-import { JOBBER_BOOK_URL, PHONE_DISPLAY, PHONE_TEL, EMAIL } from "@/lib/site";
+import { getCityServiceNote } from "@/lib/city-service-notes";
+import { JOBBER_BOOK_URL, PHONE_DISPLAY, PHONE_TEL, EMAIL, ADDRESS_LINE } from "@/lib/site";
 
 export function generateStaticParams() {
   return SERVICES.flatMap((s) => CITIES.map((c) => ({ slug: s.slug, city: c.slug })));
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: { params: { slug: string; cit
   const service = getServiceBySlug(params.slug);
   const city = CITIES.find((c) => c.slug === params.city);
   if (!service || !city) return { title: "Not Found", robots: { index: false } };
-  const desc = `Need ${service.title.toLowerCase()} in ${city.name}? Ottr Plumr offers same-day, licensed, warrantied service with upfront pricing. 24/7 emergency response across Niagara. Call ${PHONE_DISPLAY}.`; return { title: { absolute: `${service.title} ${city.name} | 24/7 Local | Ottr Plumr` }, description: desc, alternates: { canonical: `/services/${service.slug}/${city.slug}` }, openGraph: { title: `${service.title} ${city.name} | 24/7 Local | Ottr Plumr`, description: desc, url: `https://www.plumr.ca/services/${service.slug}/${city.slug}`, type: 'website' }, twitter: { title: `${service.title} ${city.name} | 24/7 Local | Ottr Plumr`, description: desc } };
+  const desc = `Need ${service.title.toLowerCase()} in ${city.name}? Ottr Plumr offers same-day, licensed, warrantied service with upfront pricing. 24/7 emergency response across Niagara. Call ${PHONE_DISPLAY}.`; return { title: { absolute: `${service.title} ${city.name} | 24/7 Local | Ottr Plumr` }, description: desc, alternates: { canonical: `/services/${service.slug}/${city.slug}` }, openGraph: { title: `${service.title} ${city.name} | 24/7 Local | Ottr Plumr`, description: desc, url: `https://www.plumr.ca/services/${service.slug}/${city.slug}`, type: 'website' }, twitter: { card: "summary_large_image", images: ["/assets/hero-otter-plumber.webp"], title: `${service.title} ${city.name} | 24/7 Local | Ottr Plumr`, description: desc } };
 }
 
 export default function ServiceCityPage({ params }: { params: { slug: string; city: string } }) {
@@ -27,9 +28,41 @@ export default function ServiceCityPage({ params }: { params: { slug: string; ci
   const Icon = service.icon;
   const otherServices = SERVICES.filter((s) => s.slug !== service.slug).slice(0, 3);
   const otherCities = CITIES.filter((c) => c.slug !== city.slug).slice(0, 6);
+  const localNote = getCityServiceNote(city.slug, service.slug);
+
+  // City-specific Q&A. Written to be directly quotable by search and AI answer
+  // engines, and unique per city/service rather than repeated from the parent page.
+  const cityFaqs: { q: string; a: string }[] = [
+    {
+      q: `Do you offer ${service.title.toLowerCase()} in ${city.name}?`,
+      a: `Yes. Ottr Plumr provides ${service.title.toLowerCase()} throughout ${city.name}, Ontario and the surrounding Niagara Region. Most non-emergency appointments are available same-day or next-day, and emergency calls are dispatched 24 hours a day, 7 days a week. Call ${PHONE_DISPLAY}.`,
+    },
+    {
+      q: `How fast can a plumber get to ${city.name}?`,
+      a: `Our shop is at ${ADDRESS_LINE}. From there we typically reach ${city.name} the same day for non-emergency work and within about an hour for a true emergency. You get an honest arrival window when you call and a heads-up when the technician is on the way.`,
+    },
+    ...(city.commonIssues && city.commonIssues.length > 0
+      ? [{
+          q: `What plumbing and heating problems are most common in ${city.name}?`,
+          a: `The issues we see most often in ${city.name} are: ${city.commonIssues.map((i) => i.charAt(0).toLowerCase() + i.slice(1)).join("; ")}. ${city.localNotes ?? ""}`.trim(),
+        }]
+      : []),
+    {
+      q: `Is there a travel charge for ${city.name}?`,
+      a: `No. ${city.name} is inside our standard service area, so there is no travel fee. Emergency and after-hours calls carry a clearly-disclosed surcharge, which we tell you about on the phone before we dispatch — never after the work is done.`,
+    },
+    {
+      q: `Are you licensed to do ${service.title.toLowerCase()} in ${city.name}?`,
+      a: `Yes. Ottr Plumr operates as Canalside Mechanical LTD and is owned by Alex Malkaya, a Red Seal Interprovincial Journeyman Plumber. We are licensed and insured for plumbing and heating work anywhere in Ontario, we pull permits where the work requires them, and every job is backed by a written workmanship warranty.`,
+    },
+  ];
   const ld = [
-    { "@context": "https://schema.org", "@type": "Service", name: `${service.title} in ${city.name}`, description: `${service.title} for homes and businesses in ${city.name}, Ontario. ${service.shortDesc}`, serviceType: service.title, provider: { "@id": "https://www.plumr.ca/#business" }, areaServed: { "@type": "City", name: city.name, containedInPlace: "Niagara Region, Ontario, Canada" }, url: `https://www.plumr.ca/services/${service.slug}/${city.slug}` },
+    { "@context": "https://schema.org", "@type": "Service", name: `${service.title} in ${city.name}`, description: localNote ? `${service.title} in ${city.name}, Ontario. ${localNote}` : `${service.title} for homes and businesses in ${city.name}, Ontario. ${service.shortDesc}`, serviceType: service.title, provider: { "@id": "https://www.plumr.ca/#business" }, areaServed: { "@type": "City", name: city.name, containedInPlace: "Niagara Region, Ontario, Canada" }, url: `https://www.plumr.ca/services/${service.slug}/${city.slug}` },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://www.plumr.ca/" }, { "@type": "ListItem", position: 2, name: "Services", item: "https://www.plumr.ca/services" }, { "@type": "ListItem", position: 3, name: service.title, item: `https://www.plumr.ca/services/${service.slug}` }, { "@type": "ListItem", position: 4, name: city.name, item: `https://www.plumr.ca/services/${service.slug}/${city.slug}` }] },
+    // Only the city-specific questions get FAQPage markup. The shared service FAQs
+    // are already marked up on the parent service page; repeating them here would be
+    // duplicate markup across 12 pages and tends to get ignored.
+    { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: cityFaqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
   ];
   return (
     <div>
@@ -59,10 +92,42 @@ export default function ServiceCityPage({ params }: { params: { slug: string; ci
             <p className="font-script text-2xl text-accent">Trusted {service.title.toLowerCase()} in {city.name}</p>
             <h2 className="font-display text-3xl md:text-4xl text-primary">Why {city.name} chooses Ottr Plumr</h2>
             <p className="text-foreground/80 text-lg leading-relaxed">{city.blurb}</p>
-            {service.longDesc.map((p, i) => <p key={i} className="text-foreground/80 text-lg leading-relaxed">{p}</p>)}
+
+            {/* City + service specific context. Unique to this combination — leads the page. */}
+            {localNote && (
+              <p className="text-foreground/80 text-lg leading-relaxed">{localNote}</p>
+            )}
+
             {city.neighbourhoods && city.neighbourhoods.length > 0 && (
               <p className="text-foreground/80 text-lg leading-relaxed">We service every corner of {city.name} — including {city.neighbourhoods.slice(0, -1).join(", ")}{city.neighbourhoods.length > 1 ? ", and " : ""}{city.neighbourhoods[city.neighbourhoods.length - 1]} — usually same-day for {service.title.toLowerCase()} calls.</p>
             )}
+
+            {/* Local conditions — unique per city, previously unrendered on these pages. */}
+            {city.commonIssues && city.commonIssues.length > 0 && (
+              <div className="pt-2">
+                <h3 className="font-display text-2xl text-primary mb-3">What we typically see in {city.name}</h3>
+                <ul className="space-y-2.5">
+                  {city.commonIssues.map((issue) => (
+                    <li key={issue} className="flex items-start gap-2.5 text-foreground/80">
+                      <CheckCircle2 className="h-4 w-4 text-accent mt-1 shrink-0" />
+                      <span>{issue}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {city.localNotes && (
+              <div className="stamp-card p-5 bg-secondary/30">
+                <p className="text-xs uppercase tracking-wider font-semibold text-foreground/60 mb-1.5">Local note</p>
+                <p className="text-foreground/80 leading-relaxed">{city.localNotes}</p>
+              </div>
+            )}
+
+            <div className="pt-2 space-y-5">
+              <h3 className="font-display text-2xl text-primary">About our {service.title.toLowerCase()} service</h3>
+              {service.longDesc.map((p, i) => <p key={i} className="text-foreground/80 text-lg leading-relaxed">{p}</p>)}
+            </div>
           </div>
           <aside className="stamp-card p-7 h-fit">
             <h3 className="font-display text-xl text-primary mb-4">{service.title} includes</h3>
@@ -91,9 +156,8 @@ export default function ServiceCityPage({ params }: { params: { slug: string; ci
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-10"><p className="font-script text-2xl text-accent">FAQs</p><h2 className="font-display text-4xl text-primary mt-1">{service.title} in {city.name} — common questions</h2></div>
           <div className="space-y-4">
-            <article className="stamp-card p-6"><h3 className="font-display text-lg text-primary">Do you offer {service.title.toLowerCase()} in {city.name}?</h3><p className="text-foreground/75 mt-2">Yes — Ottr Plumr provides {service.title.toLowerCase()} throughout {city.name} and the surrounding Niagara Region, with same-day appointments and 24/7 emergency response.</p></article>
-            <article className="stamp-card p-6"><h3 className="font-display text-lg text-primary">How fast can a plumber get to {city.name}?</h3><p className="text-foreground/75 mt-2">From our Welland shop we typically reach {city.name} the same day for non-emergencies and within the hour for true emergencies. Call {PHONE_DISPLAY} to dispatch.</p></article>
-            {service.faqs.map((f) => <article key={f.q} className="stamp-card p-6"><h3 className="font-display text-lg text-primary">{f.q}</h3><p className="text-foreground/75 mt-2">{f.a}</p></article>)}
+            {cityFaqs.map((f) => <article key={f.q} className="stamp-card p-6"><h3 className="font-display text-lg text-primary">{f.q}</h3><p className="text-foreground/75 mt-2">{f.a}</p></article>)}
+            {service.faqs.slice(0, 4).map((f) => <article key={f.q} className="stamp-card p-6"><h3 className="font-display text-lg text-primary">{f.q}</h3><p className="text-foreground/75 mt-2">{f.a}</p></article>)}
           </div>
         </div>
       </section>

@@ -13,7 +13,7 @@ export function generateStaticParams() { return SERVICES.map((s) => ({ slug: s.s
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const s = getServiceBySlug(params.slug);
   if (!s) return { title: "Service Not Found", robots: { index: false } };
-  return { title: { absolute: `${s.title} in Niagara | Same-Day Service | Ottr Plumr` }, description: s.metaDescription, alternates: { canonical: `/services/${s.slug}` }, openGraph: { title: `${s.title} in Niagara | Same-Day Service | Ottr Plumr`, description: s.metaDescription, url: `https://www.plumr.ca/services/${s.slug}`, type: 'website' }, twitter: { title: `${s.title} in Niagara | Same-Day Service | Ottr Plumr`, description: s.metaDescription } };
+  return { title: { absolute: `${s.title} in Niagara | Same-Day Service | Ottr Plumr` }, description: s.metaDescription, alternates: { canonical: `/services/${s.slug}` }, openGraph: { title: `${s.title} in Niagara | Same-Day Service | Ottr Plumr`, description: s.metaDescription, url: `https://www.plumr.ca/services/${s.slug}`, type: 'website' }, twitter: { card: "summary_large_image", images: ["/assets/hero-otter-plumber.webp"], title: `${s.title} in Niagara | Same-Day Service | Ottr Plumr`, description: s.metaDescription } };
 }
 
 export default function ServicePage({ params }: { params: { slug: string } }) {
@@ -22,7 +22,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
   const Icon = service.icon;
   const others = SERVICES.filter((s) => s.slug !== service.slug);
   const ld = [
-    { "@context": "https://schema.org", "@type": "Service", name: service.title, description: service.metaDescription, provider: { "@id": "https://www.plumr.ca/#business" }, areaServed: { "@type": "AdministrativeArea", name: "Niagara Region, Ontario, Canada" }, url: `https://www.plumr.ca/services/${service.slug}` },
+    { "@context": "https://schema.org", "@type": "Service", name: service.title, description: service.quickAnswer ?? service.metaDescription, provider: { "@id": "https://www.plumr.ca/#business" }, areaServed: { "@type": "AdministrativeArea", name: "Niagara Region, Ontario, Canada" }, url: `https://www.plumr.ca/services/${service.slug}` },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://www.plumr.ca/" }, { "@type": "ListItem", position: 2, name: "Services", item: "https://www.plumr.ca/services" }, { "@type": "ListItem", position: 3, name: service.title, item: `https://www.plumr.ca/services/${service.slug}` }] },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: service.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
   ];
@@ -48,6 +48,22 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
         <div className="water-band h-10 mt-12" aria-hidden="true" />
       </section>
       <UrgencyStrip />
+
+      {/* Direct answer block. Short, factual and self-contained so search engines
+          and AI answer engines can quote it without needing the rest of the page. */}
+      {service.quickAnswer && (
+        <section className="container pt-12 md:pt-16">
+          <div className="max-w-3xl mx-auto stamp-card p-7 md:p-8 bg-secondary/30">
+            <p className="text-xs uppercase tracking-wider font-semibold text-foreground/60 mb-2">
+              In short
+            </p>
+            <p className="text-lg md:text-xl text-foreground/90 leading-relaxed">
+              {service.quickAnswer}
+            </p>
+          </div>
+        </section>
+      )}
+
       <section className="container py-16 md:py-20">
         <div className="grid lg:grid-cols-3 gap-10">
           <div className="lg:col-span-2 space-y-5">

@@ -6,6 +6,8 @@ import { CITIES } from "@/lib/cities";
 import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
 
 export const metadata: Metadata = {
+  openGraph: { title: "Niagara Region Service Areas | Ottr Plumr", description: "Local plumbing & heating in St. Catharines, Niagara Falls, Welland, Thorold, Lincoln, Grimsby, Fort Erie, Pelham & more. Same-day service across the Niagara Region. Call 289-488-1007.", url: "https://www.plumr.ca/service-areas", type: "website", images: [{ url: "/assets/hero-otter-plumber.webp", width: 1200, height: 630, alt: "Ottr Plumr — Niagara Region Plumbers" }] },
+  twitter: { card: "summary_large_image", title: "Niagara Region Service Areas | Ottr Plumr", description: "Local plumbing & heating in St. Catharines, Niagara Falls, Welland, Thorold, Lincoln, Grimsby, Fort Erie, Pelham & more. Same-day service across the Niagara Region. Call 289-488-1007.", images: ["/assets/hero-otter-plumber.webp"] },
   title: "Niagara Region Service Areas | Ottr Plumr",
   description: "Local plumbing & heating in St. Catharines, Niagara Falls, Welland, Thorold, Lincoln, Grimsby, Fort Erie, Pelham & more. Same-day service across the Niagara Region. Call 289-488-1007.",
   alternates: { canonical: "/service-areas" },

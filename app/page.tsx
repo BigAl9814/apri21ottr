@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Phone, Wrench, Flame, Droplets, ShieldCheck, Building2, Home, ArrowRight, Star, Clock, CalendarCheck, Quote, Waves, Thermometer, Wind } from "lucide-react";
+import { Phone, Wrench, Flame, Droplets, ShieldCheck, Building2, Home, ArrowRight, Star, Clock, CalendarCheck, Quote, Waves, Thermometer, Wind, Search, Camera } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import FAQ from "@/components/FAQ";
 import BeforeAfterGallery from "@/components/BeforeAfterGallery";
@@ -17,12 +17,14 @@ const services = [
   { icon: Home, title: "Residential Plumbing", desc: "From dripping taps to full re-pipes — done right the first time.", slug: "residential-plumbing" },
   { icon: Building2, title: "Commercial Plumbing", desc: "Reliable service for shops, offices, and industrial sites across Niagara.", slug: "commercial-plumbing" },
   { icon: Flame, title: "Heating Systems", desc: "Install, service, and repair for furnaces, boilers, and radiant heat.", slug: "heating-systems" },
-  { icon: Droplets, title: "Water Heaters", desc: "Tank, tankless, and on-demand systems — sized and installed properly.", slug: "water-heaters" },
+  { icon: Droplets, title: "Water Heaters", desc: "Tank, tankless and Rheem Marathon — sized and installed properly.", slug: "water-heaters" },
   { icon: ShieldCheck, title: "Sump Pumps", desc: "Keep your basement bone-dry with pro-grade sump pump installs.", slug: "sump-pumps" },
   { icon: Wrench, title: "Repairs & Diagnostics", desc: "Honest assessments, fair pricing, no upsell games.", slug: "repairs-diagnostics" },
   { icon: Waves, title: "Backwater Valves", desc: "Stop sewer backup before it starts. Municipal rebates may apply.", slug: "backwater-valve" },
   { icon: Thermometer, title: "Boiler Repair & Service", desc: "All boiler types serviced — gas, oil, combi, and hydronic systems.", slug: "boiler-repair" },
   { icon: Wind, title: "Heat Pumps & AC", desc: "Year-round comfort. Heat pump installation and AC repair across Niagara.", slug: "heat-pumps-ac" },
+  { icon: Search, title: "Leak Detection", desc: "Hidden leaks found with acoustic and thermal locating — before the wall opens.", slug: "leak-detection" },
+  { icon: Camera, title: "Sewer Camera Inspection", desc: "See inside your own sewer line. Recorded footage, honest advice.", slug: "sewer-camera-inspection" },
 ];
 
 const ld = [
@@ -32,7 +34,7 @@ const ld = [
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "@id": "https://www.plumr.ca/#business",
-    aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: String(REVIEWS.length), bestRating: "5", worstRating: "1" },
+    // aggregateRating lives in the root layout so it is present on every page — not repeated here.
     review: REVIEWS.map((r) => ({
       "@type": "Review",
       reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },

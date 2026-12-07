@@ -4,6 +4,8 @@ import { ArrowRight, Calendar, Clock, MapPin } from "lucide-react";
 import { POSTS } from "@/lib/posts";
 
 export const metadata: Metadata = {
+  openGraph: { title: "Niagara Plumbing & Heating Tips | Ottr Plumr Blog", description: "Expert plumbing & heating advice for Niagara homeowners — frozen pipes, water heater life, sump pump prep, furnace tune-ups & emergency tips from local licensed pros.", url: "https://www.plumr.ca/blog", type: "website", images: [{ url: "/assets/hero-otter-plumber.webp", width: 1200, height: 630, alt: "Ottr Plumr — Niagara Region Plumbers" }] },
+  twitter: { card: "summary_large_image", title: "Niagara Plumbing & Heating Tips | Ottr Plumr Blog", description: "Expert plumbing & heating advice for Niagara homeowners — frozen pipes, water heater life, sump pump prep, furnace tune-ups & emergency tips from local licensed pros.", images: ["/assets/hero-otter-plumber.webp"] },
   title: "Niagara Plumbing & Heating Tips | Ottr Plumr Blog",
   description: "Expert plumbing & heating advice for Niagara homeowners — frozen pipes, water heater life, sump pump prep, furnace tune-ups & emergency tips from local licensed pros.",
   alternates: { canonical: "/blog" },
@@ -21,7 +23,7 @@ export default function BlogPage() {
         <p className="text-foreground/80 mt-4 text-lg">Honest, local, no-fluff guides written by working plumbers in the Niagara Region.</p>
       </header>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {POSTS.map((p) => (
+        {[...POSTS].sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()).map((p) => (
           <article key={p.slug} className="stamp-card overflow-hidden flex flex-col group">
             <Link href={`/blog/${p.slug}`} className="p-7 flex flex-col h-full">
               <div className="flex items-center gap-3 text-xs text-foreground/60 mb-3">
