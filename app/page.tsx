@@ -116,7 +116,7 @@ export default function HomePage() {
           <div className="space-y-5">
             <p className="font-script text-2xl text-accent">Why local matters</p>
             <h2 className="font-display text-3xl md:text-4xl text-primary leading-tight">A real Niagara plumber answers the phone — every time.</h2>
-            <p className="text-foreground/80 text-base md:text-lg leading-relaxed">When you call Ottr Plumr, you reach a local technician — not a national call centre. We live in the Niagara Region, our shop is at 187 King St in Welland, and we know the housing stock here cold: century homes in St. Catharines, post-war bungalows in Welland and Port Colborne, lakeside cottages in Crystal Beach, vineyard properties in Lincoln, and new builds in Grimsby.</p>
+            <p className="text-foreground/80 text-base md:text-lg leading-relaxed">Ottr Plumr is locally owned and owner-operated. When you call, you reach a local technician — not a national call centre. We live in the Niagara Region, our shop is at 187 King St in Welland, and we know the housing stock here cold: century homes in St. Catharines, post-war bungalows in Welland and Port Colborne, lakeside cottages in Crystal Beach, vineyard properties in Lincoln, and new builds in Grimsby.</p>
             <p className="text-foreground/80 text-base md:text-lg leading-relaxed">That local knowledge changes how we work. We know which neighbourhoods have clay sewer laterals fighting tree roots every spring, which lakeshore streets need battery-backup sump pumps, and which 1990s subdivisions are hitting the 25-year mark on their original water heaters.</p>
             <p className="text-foreground/80 text-base md:text-lg leading-relaxed">Diagnose first, quote in writing, do the work clean. Every job warrantied. Every price upfront. Same-day service for most calls, 24/7 emergency response when something can't wait.</p>
             <Link href="/about" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-accent transition-colors mt-2">Meet Alex, our Red Seal owner <ArrowRight className="h-4 w-4" /></Link>
@@ -143,7 +143,7 @@ export default function HomePage() {
             <p className="font-script text-2xl text-primary-glow">Why Ottr Plumr?</p>
             <h2 className="font-display text-4xl md:text-5xl mt-1 mb-6">Local pros. Honest work. No surprises.</h2>
             <ul className="space-y-4 text-base">
-              {[["24/7 Emergency Response","Burst pipe at midnight? We pick up. Always."],["Licensed & Insured","Every job done to code, every time."],["Upfront Pricing","Quotes before work begins — no awkward surprises."],["Niagara-Wide Coverage","St. Catharines to Niagara Falls and every town in between."]].map(([t, d]) => (
+              {[["24/7 Emergency Response","Burst pipe at midnight? We pick up. Always."],["Locally Owned & Operated","Based in Welland. The owner holds the Red Seal and does the work."],["Licensed & Insured","Every job done to code, every time."],["Upfront Pricing","Quotes before work begins — no awkward surprises."],["Niagara-Wide Coverage","St. Catharines to Niagara Falls and every town in between."]].map(([t, d]) => (
                 <li key={t} className="flex gap-4">
                   <div className="h-10 w-10 shrink-0 rounded-full bg-accent grid place-items-center font-display">✓</div>
                   <div><div className="font-display text-lg">{t}</div><div className="opacity-80 text-sm">{d}</div></div>
