@@ -29,7 +29,7 @@ export default function Header() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/assets/ottr-wordmark.webp" alt="Ottr Plumr logo" width={200} height={80} decoding="async" className="h-14 md:h-16 w-auto object-contain" />
           </Link>
-          <p className="hidden lg:block border-l-2 border-foreground/15 pl-3 text-[11px] font-semibold uppercase tracking-wide leading-snug text-foreground/65">
+          <p className="block md:hidden lg:block border-l-2 border-foreground/15 pl-3 text-[11px] font-semibold uppercase tracking-wide leading-snug text-foreground/65">
             Locally owned
             <br />
             &amp; operated
