@@ -13,7 +13,7 @@ export function generateStaticParams() { return SERVICES.map((s) => ({ slug: s.s
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const s = getServiceBySlug(params.slug);
   if (!s) return { title: "Service Not Found", robots: { index: false } };
-  return { title: { absolute: `${s.title} in Niagara | Same-Day Service | Ottr Plumr` }, description: s.metaDescription, alternates: { canonical: `/services/${s.slug}` }, openGraph: { images: [{ url: "/assets/hero-otter-plumber.webp", width: 1200, height: 630, alt: "Ottr Plumr — Niagara Region Plumbers" }], title: `${s.title} in Niagara | Same-Day Service | Ottr Plumr`, description: s.metaDescription, url: `https://www.plumr.ca/services/${s.slug}`, type: 'website' }, twitter: { card: "summary_large_image", images: ["/assets/hero-otter-plumber.webp"], title: `${s.title} in Niagara | Same-Day Service | Ottr Plumr`, description: s.metaDescription } };
+  return { title: { absolute: `${s.title} in Niagara | Ottr Plumr` }, description: s.metaDescription, alternates: { canonical: `/services/${s.slug}` }, openGraph: { images: [{ url: "/assets/hero-otter-plumber.webp", width: 1200, height: 630, alt: "Ottr Plumr — Niagara Region Plumbers" }], title: `${s.title} in Niagara | Ottr Plumr`, description: s.metaDescription, url: `https://www.plumr.ca/services/${s.slug}`, type: 'website' }, twitter: { card: "summary_large_image", images: ["/assets/hero-otter-plumber.webp"], title: `${s.title} in Niagara | Ottr Plumr`, description: s.metaDescription } };
 }
 
 export default function ServicePage({ params }: { params: { slug: string } }) {
