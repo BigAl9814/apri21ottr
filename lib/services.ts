@@ -1,4 +1,5 @@
 import { Building2, Droplets, Flame, Home as HomeIcon, ShieldCheck, Siren, Wrench, Wind, Waves, Thermometer, Search, Camera, type LucideIcon } from "lucide-react";
+import { from } from "@/lib/pricing";
 
 export type ProsConsItem = {
   name: string;
@@ -41,12 +42,12 @@ export const SERVICES: Service[] = [
       "Trusted residential plumbing in the Niagara Region. Drain cleaning, leak repair, fixture install, re-pipes & renovations. Call Ottr Plumr at 289-488-1007.",
     hero: "Plumbing that just works — for the whole house.",
     quickAnswer:
-      "Ottr Plumr provides residential plumbing throughout the Niagara Region, Ontario — leak repair, drain cleaning, fixture installation, re-pipes and renovation rough-ins. Most appointments are same-day or next-day, emergencies are dispatched 24/7, and every job is quoted in writing before work begins. Call 289-488-1007.",
+      "Ottr Plumr provides residential plumbing throughout the Niagara Region, Ontario — leak repair, drain cleaning, fixture installation, re-pipes and renovation rough-ins. Same-day and next-day appointments are often available, the emergency line is open 24/7, and work is quoted in writing before it begins. Call 289-488-1007.",
     longDesc: [
       "Your home's plumbing should be the last thing on your mind. When something goes sideways — a slow drain, a dripping tap, a mystery leak behind a wall — you want a real local plumber who shows up when they said they would, explains what's actually wrong in plain English, and fixes it right the first time. That's the entire reason Ottr Plumr exists.",
       "We handle every residential plumbing job across the Niagara Region: from a single faucet swap on a Saturday morning to a full re-pipe during a basement renovation. Every job, big or small, gets the same treatment — shoes off at the door, drop cloths down, tools tidy, the work explained as we go, and the mess cleaned up before we leave. You'll know what we did, why we did it, and what to watch for going forward.",
       "Our crew lives in Niagara. We know the housing stock — from century homes in St. Catharines and Niagara-on-the-Lake to post-war bungalows in Welland and Port Colborne to brand-new builds in Grimsby and Lincoln. That matters. A galvanized steel supply line in a 1940s home asks for a different game plan than a PEX manifold in a 2022 build, and we bring the right experience to both.",
-      "Most importantly: we quote before we work. Diagnostics first, then a clear upfront price, then your decision. No surprise pricing, no hidden line items added at the end. And if we open a wall and find something genuinely unexpected, we stop, show you, and give you a fresh quote before we touch it — you stay in control of every dollar.",
+      "Most importantly: we quote before we work. Diagnostics first, then a clear upfront price, then your decision. If we open a wall and find something genuinely unexpected, we stop, show you, and give you a fresh quote before we touch it — you stay in control of the cost.",
     ],
     points: [
       "Leak detection & repair",
@@ -67,17 +68,21 @@ export const SERVICES: Service[] = [
       { title: "Water Quality", desc: "Whole-home filtration, softeners, and reverse-osmosis under-sink systems to handle Niagara's hard water and tannins." },
     ],
     whyUs: [
-      "Upfront, transparent pricing — no hidden surprises",
+      "Upfront, transparent pricing",
       "Same-day appointments when you need one",
-      "Workmanship warrantied in writing",
+      "Workmanship coverage stated on your invoice",
       "Local, licensed, and insured Niagara plumbers",
       "Clean uniforms, drop cloths, and a tidy job site",
       "We diagnose first, then quote, then work — never the other way around",
     ],
     faqs: [
       {
+        q: "How much does a plumber cost in Niagara?",
+        a: `A standard weekday service call is ${from("service-call")} plus HST. It covers one reported issue and up to one hour of general plumbing labour. Parts are extra, and additional approved labour is ${from("additional-labour")}.`,
+      },
+      {
         q: "How quickly can you come out for a residential plumbing issue?",
-        a: "For most residential calls in the Niagara Region we offer same-day or next-day service. For active leaks, no-water situations, or sewage backups, call us at 289-488-1007 and we'll dispatch as fast as possible — we run 24/7 emergency rotation.",
+        a: "Same-day or next-day appointments are often available. For active leaks, no water or sewage backups, call 289-488-1007. The emergency line is open 24/7, subject to availability.",
       },
       {
         q: "Do you give quotes before starting work?",
@@ -173,12 +178,12 @@ export const SERVICES: Service[] = [
       "Furnace, boiler & radiant heating service across Niagara. Install, repair, and annual tune-ups by licensed local pros. Call Ottr Plumr at 289-488-1007.",
     hero: "Warm homes. Reliable systems. Niagara winters handled.",
     quickAnswer:
-      "Ottr Plumr installs, repairs and services furnaces, boilers and radiant in-floor heating across the Niagara Region. No-heat emergencies are dispatched 24/7 with common ignition, blower and zone-valve parts carried on the truck for same-visit repairs. Annual tune-ups keep manufacturer warranties valid. Call 289-488-1007.",
+      "Ottr Plumr installs, repairs and services furnaces, boilers and radiant in-floor heating across the Niagara Region. No-heat calls are taken 24/7, subject to availability, and common ignition, blower and zone-valve parts are carried on the truck. Gas work is done by a licensed gas technician. Call 289-488-1007.",
     longDesc: [
       "When the temperature drops, your heating system has exactly one job — and it had better do it. Whether you run a high-efficiency forced-air furnace, a hot water boiler with cast-iron radiators, or radiant in-floor heat in a new build, Ottr Plumr keeps Niagara homes and businesses warm through every cold snap, polar vortex, and February deep freeze the lake throws at us.",
-      "We install, repair, and maintain every major brand of residential and light-commercial heating equipment, and we'll give you straight talk about whether your existing system needs a $300 fix, a $1,500 repair, or a full replacement that pays back in efficiency. No fear-selling, no 'you have to replace it today' pressure — just the numbers laid out so you can decide on your timeline.",
-      "Annual tune-ups are the best $200 you spend on your house. We catch cracked heat exchangers, weak inducer motors, dirty burners, and failing zone valves before they become a no-heat call at 11pm on a Tuesday. We also keep your manufacturer warranty valid — most require documented annual service, and most homeowners don't know that.",
-      "Our licensed gas technicians handle the stuff that needs a license: gas line work, conversions from oil or propane to natural gas, and proper venting for high-efficiency equipment. And every install gets the permit pulled — because the inspection is your safety net, not an inconvenience.",
+      "We install, repair, and maintain every major brand of residential and light-commercial heating equipment, and we'll give you straight talk about whether your existing system needs a small fix, a larger repair, or a full replacement. No fear-selling, no 'you have to replace it today' pressure — just the numbers laid out so you can decide on your timeline.",
+      "An annual tune-up looks for problems early. We check for cracked heat exchangers, weak inducer motors, dirty burners, and failing zone valves before they become a no-heat call at 11pm on a Tuesday. Many manufacturers also require documented annual service to keep their warranty in effect, so check your paperwork.",
+      "Our licensed gas technician handles the stuff that needs a license: gas line work, propane to natural gas conversions, and proper venting for high-efficiency equipment. And every install gets the permit pulled — because the inspection is your safety net, not an inconvenience.",
     ],
     points: [
       "Furnace install & repair",
@@ -194,22 +199,26 @@ export const SERVICES: Service[] = [
       { title: "Furnace Service", desc: "Install, repair, and annual maintenance for high-efficiency forced-air furnaces — single-stage, two-stage, and modulating." },
       { title: "Boiler Service", desc: "Hot water and steam boiler diagnostics, repair, and replacement for cast-iron radiators, baseboard, and in-floor systems." },
       { title: "Radiant Heating", desc: "In-floor radiant heat design and installation for new builds, basement renos, additions, and bathroom comfort floors." },
-      { title: "Tune-Ups", desc: "Annual safety inspections, combustion analysis, burner cleaning, and filter changes to keep your system efficient and your warranty valid." },
+      { title: "Tune-Ups", desc: "Annual safety inspections, combustion analysis, burner cleaning, and filter changes to keep your system running efficiently." },
       { title: "Smart Thermostats", desc: "Nest, ecobee, and Honeywell smart thermostat install and configuration — including with multi-stage and dual-fuel systems." },
-      { title: "Gas Line Work", desc: "Licensed gas piping for new appliances, BBQ hookups, generator gas lines, and full conversions from propane or oil to natural gas." },
+      { title: "Gas Line Work", desc: "Licensed gas piping for new appliances, BBQ hookups, generator gas lines, and propane to natural gas conversions." },
     ],
     whyUs: [
-      "Licensed gas technicians on staff",
+      "Licensed gas technician on staff",
       "Emergency no-heat response, year-round",
       "Honest assessment: repair vs. replace, with the math",
       "Energy-efficient equipment options for every budget",
       "Permits pulled on every install",
-      "Manufacturer-trained on major brands",
+      "Major residential brands serviced",
     ],
     faqs: [
       {
+        q: "How much does a furnace tune-up cost?",
+        a: `Furnace service and maintenance is ${from("furnace-service")} plus HST for standard servicing. Replacement parts and repairs are extra.`,
+      },
+      {
         q: "How often should I service my furnace or boiler?",
-        a: "We recommend an annual tune-up before heating season — typically late summer or early fall. It catches small issues before they become no-heat emergencies, keeps your warranty valid, and keeps your equipment running at rated efficiency (so your gas bill doesn't creep up year over year).",
+        a: "We recommend an annual tune-up before heating season — typically late summer or early fall. It catches small issues before they become no-heat emergencies, and keeps your equipment running at rated efficiency (so your gas bill doesn't creep up year over year).",
       },
       {
         q: "Should I repair or replace my old furnace?",
@@ -273,15 +282,15 @@ export const SERVICES: Service[] = [
     shortDesc:
       "Hot water, every time. Tank, tankless and Rheem Marathon systems — installed, replaced and serviced, sized properly for your home or business.",
     metaDescription:
-      "Tank & tankless water heater install, replacement, and repair across Niagara. Same-day service available. Call Ottr Plumr at 289-488-1007.",
+      "Tank & tankless water heater install, replacement, and repair across Niagara. Starting prices online. Call Ottr Plumr at 289-488-1007.",
     hero: "Hot showers, on demand — sized right and installed right.",
     quickAnswer:
-      "Ottr Plumr installs, replaces and repairs tank and tankless water heaters across the Niagara Region, including same-day emergency replacement when a tank fails. Units are sized to your household's actual simultaneous demand, every install is permitted and properly vented, and the old unit is hauled away. We also install the Rheem Marathon, whose non-metallic tank carries a limited lifetime tank warranty in residential use. Call 289-488-1007.",
+      "Ottr Plumr installs, replaces and repairs tank and tankless water heaters across the Niagara Region, and a failed tank can often be replaced the same day. Units are sized to your household's actual demand, and the old unit is hauled away. We also install the Rheem Marathon, whose non-metallic tank carries a limited lifetime tank warranty in residential use. Call 289-488-1007.",
     longDesc: [
-      "A failing water heater is one of those problems you only notice the moment you're already standing in the shower. Ottr Plumr installs, replaces, and services tank and tankless water heaters across the Niagara Region — usually the same day you call, because cold-shower-day is nobody's good day.",
+      "A failing water heater is one of those problems you only notice the moment you're already standing in the shower. Ottr Plumr installs, replaces, and services tank and tankless water heaters across the Niagara Region — often the same day for a standard tank, because cold-shower-day is nobody's good day.",
       "We size and spec your unit based on how your household actually uses hot water — bedrooms, bathrooms, laundry habits, dishwasher cycles, simultaneous-fixture demand — not based on whatever's stacked highest at the warehouse. The result: you get hot water when you want it, your gas or hydro bill goes down, and the equipment lasts the full lifespan instead of cycling itself to death.",
       "Tank vs. tankless is the question we get most. The honest answer: it depends. Tankless gives you endless hot water, longer equipment life, and a smaller footprint, but it costs more up front and sometimes requires gas-line and venting upgrades. Tank is cheaper to install, simpler to service, and the right call for a lot of homes — especially if your existing setup works. We walk you through both options with real numbers before you decide.",
-      "Every install is permitted, code-compliant, and properly vented (a surprising number of older installs aren't). We pull the permit, coordinate the inspection, and leave you with a system that's safe, efficient, and warrantied — both by the manufacturer and by us in writing.",
+      "Installs are done to code and properly vented (a surprising number of older installs aren't), and permits are arranged where the work requires one. The manufacturer's warranty covers the unit, and our workmanship coverage is stated on your invoice.",
       "One option worth knowing about in a hard-water region like Niagara is the Rheem Marathon. Instead of a glass-lined steel tank, the Marathon uses a seamless blow-molded polybutene inner tank wrapped in filament-wound fiberglass — it cannot rust or corrode, which is exactly the failure mode that kills conventional tanks early here. Rheem backs the tank with a limited lifetime warranty for as long as you own the home, plus six years on parts, in residential applications. It is electric only and costs more up front, so it is not right for every house. We will give you the honest comparison against a conventional tank rather than steering you either way. Terms and conditions apply — see Rheem\'s warranty documentation for full coverage, exclusions and registration requirements.",
     ],
     points: [
@@ -307,11 +316,15 @@ export const SERVICES: Service[] = [
       "Rheem Marathon installer — limited lifetime tank warranty (T&Cs apply)",
       "Right-sized for your household, not oversold",
       "Manufacturer-backed warranties",
-      "Permits pulled and code-compliant install",
+      "Installed to code, with permits where required",
       "Old unit hauled away and disposed of properly",
       "Honest tank vs. tankless conversation, no pressure",
     ],
     faqs: [
+      {
+        q: "How much does a new water heater cost in Niagara?",
+        a: `A standard electric water heater, supplied and installed on suitable existing connections, is ${from("electric-tank")} plus HST. Gas, tankless and Rheem Marathon units are quoted, because the unit, venting, gas supply and wiring all affect the price.`,
+      },
       {
         q: "Should I switch from a tank to tankless water heater?",
         a: "If you have high simultaneous hot-water demand (multiple bathrooms running at once), want to free up floor space, or want lower long-term energy bills, tankless is often worth it. We'll walk you through the upfront cost vs. long-term savings, including any gas-line or venting upgrades, before you decide.",
@@ -342,7 +355,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: "Can you do same-day water heater replacement?",
-        a: "Yes — most standard tank replacements we can do same-day. Call us by mid-morning and you're showering hot that night. Tankless conversions usually need a day or two to source the right unit.",
+        a: "Often, yes, for a standard tank. Call early in the day for the best chance. Tankless conversions usually need a day or two to source the right unit.",
       },
     ],
     prosCons: {
@@ -406,16 +419,16 @@ export const SERVICES: Service[] = [
     icon: ShieldCheck,
     title: "Sump Pumps",
     shortDesc:
-      "Don't wait for the next storm. Pro-grade sump pumps and battery backups keep your basement dry year-round.",
+      "Don't wait for the next storm. Sump pumps and battery backups that reduce the risk of groundwater flooding.",
     metaDescription:
-      "Sump pump install, replacement, and battery backup systems across Niagara. Keep your basement dry. Call Ottr Plumr at 289-488-1007.",
-    hero: "Dry basements, even during the worst Niagara storms.",
+      "Sump pump install, replacement, and battery backup systems across Niagara. Lower your risk of basement flooding. Call 289-488-1007.",
+    hero: "Be ready before the next Niagara storm.",
     quickAnswer:
       "Ottr Plumr installs and services sump pumps and battery backup systems across the Niagara Region. Pumps are sized to your basement footprint and local water table rather than sold off a shelf, and because the storms that fill a sump pit are the same ones that cut the power, battery backup is treated as part of the system. Call 289-488-1007.",
     longDesc: [
-      "Niagara weather doesn't mess around. One spring storm, one summer downpour, or one fast snowmelt event is all it takes to flood a basement — and the cost of water damage (drywall, flooring, contents, mould remediation) dwarfs the cost of a properly-installed sump pump and battery backup system by an order of magnitude.",
+      "Niagara weather doesn't mess around. One spring storm, one summer downpour, or one fast snowmelt event is all it takes to flood a basement — and the cost of water damage (drywall, flooring, contents, mould remediation) can cost far more than a properly installed sump pump and battery backup.",
       "Ottr Plumr installs, replaces, and services sump pumps and battery backup units for homes across the region — from low-lying neighbourhoods near the canal in Welland to lakeside properties in Crystal Beach and Port Dalhousie where the water table is genuinely no joke. We test and tune existing systems annually, and we'll spec the right pump for your basement size, water table, and risk level — not the cheapest pump on the shelf.",
-      "Most basement floods we see are entirely preventable. The pump was undersized, the discharge line was frozen or pitched wrong, the float switch had jammed, or — most often — the power went out during exactly the storm that needed the pump. A battery backup system is the single best insurance policy a Niagara homeowner can buy.",
+      "A few causes come up again and again. The pump was undersized, the discharge line was frozen or pitched wrong, the float switch had jammed, or — most often — the power went out during exactly the storm that needed the pump. A battery backup covers that last one, for as long as the battery holds its charge.",
       "And yes, we'll install a water alarm with a Wi-Fi sensor too, so your phone buzzes the second water touches the pit — even if you're at the cottage or on vacation.",
     ],
     points: [
@@ -446,8 +459,12 @@ export const SERVICES: Service[] = [
     ],
     faqs: [
       {
+        q: "What does a sump pump replacement cost?",
+        a: `A Liberty 457 primary pump, supplied and installed in a suitable existing pit, is ${from("sump-primary")} plus HST. A Liberty 441 battery backup is ${from("sump-battery")}, and a new pit with a pump is ${from("sump-new-pit")}.`,
+      },
+      {
         q: "Do I need a battery backup sump pump?",
-        a: "If your basement is finished, you have a sewage ejector pump, or you store anything valuable down there — yes. The biggest storms are exactly the ones that knock out power, and your primary pump is just an expensive paperweight without electricity. Backup systems pay for themselves the first time they save you.",
+        a: "If your basement is finished, you have a sewage ejector pump, or you store anything valuable down there — yes. The biggest storms are exactly the ones that knock out power, and your primary pump is just an expensive paperweight without electricity. A backup runs for a limited time on its battery, so it lowers the risk rather than removing it.",
       },
       {
         q: "How often should a sump pump be replaced?",
@@ -480,7 +497,7 @@ export const SERVICES: Service[] = [
             "Less maintenance to track",
           ],
           cons: [
-            "Useless during a power outage",
+            "Stops during a power outage",
             "Single point of failure",
             "No protection if the pump itself fails mid-storm",
             "Higher long-term risk of catastrophic flood damage",
@@ -493,7 +510,7 @@ export const SERVICES: Service[] = [
             "Keeps pumping through power outages",
             "Redundant protection if the primary pump fails",
             "Built-in alarms for high-water and low-battery alerts",
-            "Pays for itself the first time a storm knocks out power",
+            "Covers the outages that often come with storms",
           ],
           cons: [
             "Higher upfront cost",
@@ -511,54 +528,54 @@ export const SERVICES: Service[] = [
     shortDesc:
       "Honest diagnosis. Fair price. We fix what's broken without trying to sell you what isn't.",
     metaDescription:
-      "Plumbing repairs and diagnostics across Niagara — honest assessments, upfront pricing, warrantied work. Call Ottr Plumr at 289-488-1007.",
-    hero: "Honest diagnosis. Fair price. Warrantied work.",
+      "Plumbing repairs and diagnostics across Niagara — honest assessments and upfront pricing. Call Ottr Plumr at 289-488-1007.",
+    hero: "Honest diagnosis. Clear price. Your decision.",
     quickAnswer:
-      "Ottr Plumr diagnoses plumbing problems properly before quoting — acoustic and thermal leak locating, in-pipe camera inspection, pressure and flow testing. You get the root cause in writing, a flat diagnostic fee credited toward the repair, and no-obligation second opinions on another contractor's quote. Call 289-488-1007.",
+      "Ottr Plumr diagnoses plumbing problems properly before quoting — acoustic and thermal leak locating, in-pipe camera inspection, pressure and flow testing. You get the cause and the repair price in writing, and we give second opinions on other contractors' quotes. Call 289-488-1007.",
     longDesc: [
-      "Some plumbers see a service call as a sales call. We don't. When you book Ottr Plumr for a repair or diagnostic, we tell you exactly what's wrong, what it'll cost to fix, and whether it's even worth fixing at all. If your 22-year-old water heater needs a $400 repair and is six months from failing anyway, we'll say so — and let you decide.",
+      "Some plumbers see a service call as a sales call. We don't. When you book Ottr Plumr for a repair or diagnostic, we tell you exactly what's wrong, what it'll cost to fix, and whether it's even worth fixing at all. If your 22-year-old water heater needs an expensive repair and is near the end of its life anyway, we'll say so — and let you decide.",
       "Whether it's a mystery leak under the kitchen sink, low water pressure that crept up over months, a noisy pipe that bangs every time the dishwasher runs, or a fixture that just won't behave — we diagnose it properly using the right tools (acoustic locators, in-pipe cameras, pressure gauges, combustion analyzers when heating is involved), explain it to you in plain English, and quote the fix in writing before we lift a wrench.",
-      "We're also the people locals call for second opinions. If you've been quoted a $4,200 sewer-line replacement and your gut says something's off, we'll come out, run a camera, and give you an honest read on whether you really need a full replacement or whether a spot repair fixes it. No obligation to book the work with us.",
-      "Our diagnostic fee is flat, transparent, and credited toward the repair if you book us to do the work. You always know the cost before we arrive — no 'trip charge plus hourly plus parts plus a markup we won't explain.'",
+      "We're also the people locals call for second opinions. If you've been quoted a full sewer-line replacement and your gut says something's off, we'll come out, run a camera, and give you an honest read on whether you really need a full replacement or whether a spot repair fixes it. You are free to take our findings to whoever you like.",
+      `A standard weekday service call is ${from("service-call")} plus HST and covers one reported issue and up to one hour of labour. Anything beyond that is quoted before we do it, so you always know the cost first.`,
     ],
     points: [
       "Upfront, transparent pricing",
       "Same-day appointments",
-      "Warrantied work in writing",
+      "Written quote before repairs",
       "Clean, tidy job sites",
       "In-pipe camera inspections",
       "Pressure & flow testing",
       "Acoustic & thermal leak detection",
-      "No-obligation second opinions",
+      "Second opinions",
     ],
     whatWeDo: [
       { title: "Diagnostic Visits", desc: "We find the actual root cause — not just the symptom — and walk you through every realistic repair option with pros, cons, and price." },
       { title: "Leak & Pressure Issues", desc: "Hidden leaks, low water pressure, water hammer, noisy pipes, and unexplained high water bills — diagnosed and resolved." },
       { title: "Camera Inspections", desc: "In-pipe video inspection for drains, sewer laterals, and main water lines — recorded so you can see exactly what's going on." },
-      { title: "Second Opinions", desc: "Got a quote that feels off? We'll give you an honest second opinion at no obligation. Sometimes the first quote is right; sometimes it isn't." },
+      { title: "Second Opinions", desc: "Got a quote that feels off? We'll give you an honest second opinion. Sometimes the first quote is right; sometimes it isn't." },
       { title: "Pre-Purchase Inspections", desc: "Buying a home in Niagara? We'll do a focused plumbing inspection on top of the home inspector's general report — sewer scope included." },
       { title: "Repair vs. Replace Analysis", desc: "Old water heater? Aging furnace? Galvanized supply lines? We'll do the math with you so you can make a confident long-term decision." },
     ],
     whyUs: [
       "We never upsell what you don't need",
       "Written diagnosis and quote before work begins",
-      "All repairs warrantied",
+      "Workmanship coverage stated on your invoice",
       "Clean uniforms, drop cloths, and tidy job sites",
-      "Diagnostic fee credited toward repair",
+      "Starting prices posted online",
       "Plain-English explanations, no jargon walls",
     ],
     faqs: [
       {
         q: "Do you charge for diagnostics?",
-        a: "We charge a flat diagnostic fee that's credited toward the repair if you book the work with us. You always know the cost before we arrive — no surprise trip charges, no hourly meter running while we look. If we uncover something hidden during the work, we pause, show you what we found, and re-quote before continuing.",
+        a: `Yes. A standard weekday service call is ${from("service-call")} plus HST for one reported issue and up to one hour of labour. If we uncover something hidden during the work, we pause, show you what we found, and quote it before continuing.`,
       },
       {
         q: "How fast can you come out for a repair?",
-        a: "Most non-emergency repairs are scheduled same-day or next-day. Emergencies — active leaks, no water, no heat, sewage backups — get priority dispatch around the clock.",
+        a: "Same-day or next-day appointments are often available. Emergencies — active leaks, no water, no heat, sewage backups — get priority, 24/7 and subject to availability.",
       },
       {
         q: "Do you warranty your repair work?",
-        a: "Yes. Labor and parts are warrantied in writing. If something we fixed isn't right, we come back and make it right — no charge, no argument.",
+        a: "Our workmanship coverage varies with the repair and is stated on your invoice. Parts and equipment carry their manufacturer's warranty. If something we did is not right, call us.",
       },
       {
         q: "Will you give me a second opinion on someone else's quote?",
@@ -577,15 +594,15 @@ export const SERVICES: Service[] = [
     shortDesc:
       "Slow sinks, gurgling toilets, sewer backups — cleared properly with snaking, cabling, and camera inspection across Niagara.",
     metaDescription:
-      "Drain cleaning across the Niagara Region — snaking, cabling, camera scopes & root removal. Same-day service. Call Ottr Plumr at 289-488-1007.",
+      "Drain cleaning across the Niagara Region — snaking, cabling, camera scopes & root removal. Starting prices online. Call Ottr Plumr at 289-488-1007.",
     hero: "Clogged drains, cleared right — not just unblocked.",
     quickAnswer:
-      "Ottr Plumr clears drains across the Niagara Region using camera inspection first, then the right tool for the actual blockage — a hand auger for traps or a sectional cable machine for branch lines and main sewers. Pricing is quoted in writing before work starts, and same-day service is available. Call 289-488-1007.",
+      "Ottr Plumr clears drains across the Niagara Region by finding the cause first, then using the right tool for the actual blockage — a hand auger for traps or a sectional cable machine for branch lines and main sewers. Call 289-488-1007.",
     longDesc: [
       "A clogged drain is more than an inconvenience — it's a warning. A slow kitchen sink, a gurgling toilet, water backing up in the basement floor drain when you run the washing machine: those are all symptoms of something specific, and the fix depends on what's actually causing it. The wrong tool on the wrong clog gets you a week of relief and another service call. We don't do that.",
-      "Ottr Plumr clears drains the right way across the Niagara Region. We start with a real diagnosis — usually a quick camera scope of the affected line — so we can see whether you're dealing with a grease plug under the kitchen sink, a hair-and-soap clog in a tub trap, tree roots in a clay sewer lateral, or a partial collapse in an aging line. Then we choose the tool that fixes the actual problem: a hand auger for a sink or tub trap, or a sectional cable machine with the right cutting head for a branch line or main sewer.",
+      "Ottr Plumr clears drains the right way across the Niagara Region. We start with a real diagnosis — sometimes with a camera scope of the affected line — so we can see whether you're dealing with a grease plug under the kitchen sink, a hair-and-soap clog in a tub trap, tree roots in a clay sewer lateral, or a partial collapse in an aging line. Then we choose the tool that fixes the actual problem: a hand auger for a sink or tub trap, or a sectional cable machine with the right cutting head for a branch line or main sewer.",
       "Niagara has a lot of older housing stock — century homes in St. Catharines and Niagara-on-the-Lake, post-war neighbourhoods in Welland and Port Colborne — and a lot of those properties still have clay or Orangeburg sewer laterals fighting tree roots every spring. We deal with this every week. We can clear the roots, put you on a maintenance schedule so the line stays open, and quote a replacement when the pipe is past saving.",
-      "And we leave the workspace cleaner than we found it. Drop cloths down, line cleared, line camera-verified clear before we pack up, written notes on what we found and what to watch for. No surprise charges — pricing quoted in writing before we touch a thing.",
+      "And we leave the workspace cleaner than we found it. Drop cloths down, line cleared, and notes on what we found and what to watch for. Pricing is quoted in writing before we touch a thing.",
     ],
     points: [
       "Kitchen, bathroom & laundry drain clearing",
@@ -593,12 +610,12 @@ export const SERVICES: Service[] = [
       "Sewer camera inspection & locating",
       "Tree root removal from sewer laterals",
       "Floor drain & basement backup clearing",
-      "Recurring-clog diagnosis & permanent fix",
+      "Recurring-clog diagnosis & repair options",
       "Annual maintenance plans for root-prone lines",
       "Sewer repair & replacement quotes",
     ],
     whatWeDo: [
-      { title: "Camera Inspection First", desc: "We scope the line before we start so we know exactly what's down there — roots, grease, scale, or a broken section — instead of guessing. Often included free with the clearing service." },
+      { title: "Camera Inspection", desc: "When the cause isn't obvious, we scope the line so we know exactly what's down there — roots, grease, scale, or a broken section — instead of guessing. A camera inspection is priced separately from clearing." },
       { title: "Snaking & Augering", desc: "Hand augers for tub and sink traps; sectional cable machines for branch lines and main sewers. The right cable head for the right blockage — no shortcuts." },
       { title: "Main Line Cabling", desc: "Sectional cable machines sized for main sewer laterals, with the cutting head matched to what the camera found — roots, grease, or scale. Cleared and then camera-verified." },
       { title: "Root Removal", desc: "Root cutting heads for the clay-tile sewer laterals common in older Niagara neighbourhoods, plus a maintenance schedule so a root-prone line stays open instead of backing up every spring." },
@@ -608,23 +625,23 @@ export const SERVICES: Service[] = [
     whyUs: [
       "Camera inspection so you see the actual problem",
       "Pricing in writing before we work — no blank cheques",
-      "Same-day service across the Niagara Region",
-      "Workmanship warrantied in writing",
+      "Service across the Niagara Region",
+      "Workmanship coverage stated on your invoice",
       "Clean job site — drop cloths down, mess cleaned up",
       "Honest repair-vs-replace advice with the camera footage to back it up",
     ],
     faqs: [
       {
         q: "How much does drain cleaning cost in Niagara?",
-        a: "Cost depends on which line is blocked, how bad the blockage is, and how accessible the cleanout is. A branch line under a sink is a much smaller job than a main sewer lateral. We look first, then quote in writing before any work starts, so you are never guessing.",
+        a: `Drain cleaning is ${from("drain-cleaning")} plus HST for up to one hour of mechanical clearing through suitable existing access. Additional approved time is ${from("additional-drain")}. A camera inspection is ${from("sewer-camera")}.`,
       },
       {
-        q: "Will clearing the drain fix it permanently?",
+        q: "Will clearing the drain fix it for good?",
         a: "It depends on why it clogged. A one-off grease plug or a hair clog in a tub trap is genuinely solved by clearing it. A line that backs up in the same place every few months has a pipe problem — roots, a sag, an offset joint — and clearing it only buys time. That is exactly what the camera tells us, and we will say which one you have.",
       },
       {
         q: "Why do my drains keep clogging in the same spot?",
-        a: "Recurring clogs in the same place almost always mean the pipe itself has a problem — a belly (sag), an offset joint, a partial collapse, or root intrusion. Snaking it again won't fix that. We'll camera-scope the line, show you the footage, and quote a permanent repair.",
+        a: "Recurring clogs in the same place almost always mean the pipe itself has a problem — a belly (sag), an offset joint, a partial collapse, or root intrusion. Snaking it again won't fix that. We'll camera-scope the line, show you the footage, and quote a repair of the pipe itself.",
       },
       {
         q: "Can you clear tree roots from my sewer line?",
@@ -650,12 +667,12 @@ export const SERVICES: Service[] = [
       "24/7 emergency plumber in the Niagara Region. Burst pipes, sewage backups, flooding & no-water emergencies — fast local response. Call 289-488-1007.",
     hero: "Plumbing emergency? We answer the phone. 24/7.",
     quickAnswer:
-      "Ottr Plumr runs 24/7 emergency plumbing across all twelve Niagara Region municipalities. 289-488-1007 is answered by a working technician, not a call centre, at any hour including holidays. Typical arrival for an active emergency is 60 to 90 minutes, and the after-hours surcharge is disclosed on the phone before dispatch.",
+      "Ottr Plumr runs 24/7 emergency plumbing across all twelve Niagara Region municipalities. Call 289-488-1007 at any hour, including holidays. Service is subject to availability. We give you an arrival window and confirm the after-hours dispatch charge on the phone before anyone is sent.",
     longDesc: [
       "When a pipe bursts at 2am, a sewage line backs up into your basement, or you wake up to no hot water on the coldest morning of the year — you don't need a call centre in another province routing you to a sub-contractor who shows up tomorrow. You need a real Niagara plumber on the phone right now, and a truck headed to your house.",
       "Ottr Plumr runs 24/7 emergency dispatch for the entire Niagara Region — Welland, St. Catharines, Niagara Falls, Thorold, Fort Erie, Port Colborne, Lincoln, Grimsby, Pelham, Niagara-on-the-Lake, West Lincoln, and Wainfleet. Call 289-488-1007 any hour, any day, including holidays. A real local technician answers, takes your details, gives you an honest arrival window, and tells you exactly what to do in the meantime to limit damage (where to shut the water off, which valve to close, whether to power down the breaker).",
-      "We carry the parts and tools to fix most emergencies on the first visit: burst-pipe repairs, frozen line thawing, water heater swap-outs, sewage ejector repair, sump pump replacement, main shut-off valve replacement, and emergency drain clearing. If we can't finish the job that night, we make the home safe and dry, then come back first thing in the morning to complete the work — and the after-hours rate covers the emergency call, not a second visit to finish.",
-      "And here's what we won't do at 2am: pressure-sell you a system you don't need, hide the price until the work is done, or charge you a 'diagnostic fee' on top of an emergency call when the problem is obvious. Pricing in writing before we work — same as a daytime call, with a clearly-disclosed after-hours surcharge. No games when you're already having a bad night.",
+      "We carry common parts and tools for emergency work: burst-pipe repairs, frozen line thawing, water heater swap-outs, sewage ejector repair, sump pump replacement, main shut-off valve replacement, and emergency drain clearing. If we can't finish the job that night, we make it safe first, then arrange a return visit and tell you what it will cost.",
+      "And here's what we won't do at 2am: pressure-sell you a system you don't need, or hide the price until the work is done. Pricing in writing before we work — same as a daytime call, with a clearly-disclosed after-hours surcharge. ",
     ],
     points: [
       "24/7 live dispatch — a real tech answers",
@@ -672,29 +689,29 @@ export const SERVICES: Service[] = [
       { title: "Sewage Backup Response", desc: "Sewage ejection from basements and crawlspaces, main-line clearing, and contamination cleanup coordination. We handle the plumbing fix; we'll refer trusted restoration partners for the cleanup." },
       { title: "Frozen Pipe Thawing", desc: "Safe, controlled thawing of frozen water lines using heat tape and warm-air methods — never an open flame. Plus immediate insulation recommendations for the source of the freeze." },
       { title: "No-Heat Emergency", desc: "After-hours furnace and boiler diagnosis and repair so your house isn't 5°C by morning. We carry common ignition, blower, and zone-valve parts on the truck." },
-      { title: "Water Heater Failure", desc: "Tank failures, no-hot-water diagnosis, and emergency replacement — including same-night swap-outs when a tank ruptures and floods a utility room." },
-      { title: "Main Shut-Off & Valve Failure", desc: "If your main shut-off won't close (or is leaking), the whole house is at risk. We coordinate with the municipality if needed and replace the valve same day." },
+      { title: "Water Heater Failure", desc: "Tank failures, no-hot-water diagnosis, and emergency replacement — including after-hours replacement when a suitable tank is available." },
+      { title: "Main Shut-Off & Valve Failure", desc: "If your main shut-off won't close (or is leaking), the whole house is at risk. We coordinate with the municipality if needed and replace the valve." },
     ],
     whyUs: [
       "A real local technician answers — not a national call centre",
       "24/7/365 dispatch — including holidays",
       "Pricing in writing before we work — no blank cheques",
       "After-hours surcharge clearly disclosed up front",
-      "Common parts on the truck — most emergencies fixed first visit",
-      "Workmanship warrantied just like a daytime call",
+      "Common repair parts carried on the truck",
+      "Workmanship coverage stated on your invoice",
     ],
     faqs: [
       {
         q: "Do you really answer the phone 24/7?",
-        a: "Yes — 289-488-1007 rings to a real Ottr Plumr technician any hour of any day, including holidays. No call centre, no leave-a-message, no 'someone will call you back tomorrow.' If you have an active emergency, we dispatch a truck.",
+        a: "Yes — 289-488-1007 rings to a real Ottr Plumr technician any hour of any day, including holidays. No call centre, no leave-a-message, no 'someone will call you back tomorrow.' Dispatch is subject to crew availability.",
       },
       {
         q: "How fast can you get to my house?",
-        a: "For an active emergency in the Niagara Region, typical arrival is within 60–90 minutes, often faster. We'll give you an honest arrival window when you call and a heads-up text when the technician is on the way.",
+        a: "It depends on where you are, the weather and the calls already in progress. We give you an arrival window when you call and update you if it changes. Arrival times are not guaranteed.",
       },
       {
         q: "How much does an emergency call cost?",
-        a: "There's a clearly-disclosed after-hours surcharge on top of our standard pricing for the work itself — quoted in writing before we start. Most full emergency repairs land in the $400–$1,200 range depending on the issue. We'll quote your specific situation on the phone before dispatching.",
+        a: "After-hours and emergency calls carry a dispatch charge on top of the price of the work. We tell you the amount on the phone before anyone is sent, and quote the repair once we have seen it.",
       },
       {
         q: "What should I do while I wait for the plumber?",
@@ -706,19 +723,19 @@ export const SERVICES: Service[] = [
       },
       {
         q: "Do you offer 24-hour plumbing service in St. Catharines, Welland and Niagara Falls?",
-        a: "Yes — 289-488-1007 is staffed 24 hours a day, 7 days a week, including holidays, for all twelve Niagara municipalities. There are no gaps in coverage and no city we hand off to someone else. St. Catharines, Welland and Niagara Falls are our three busiest emergency areas.",
+        a: "Yes — 289-488-1007 is staffed 24 hours a day, 7 days a week, including holidays, for all twelve Niagara municipalities. Service is subject to crew availability.",
       },
       {
         q: "Can you fix a burst pipe at night?",
-        a: "Yes. Burst pipe repair is one of the most common after-hours calls we take. We isolate the break, drain the affected section, repair or replace the line, and restore your water — usually in a single visit, because the common fittings for copper, PEX and galvanized are on the truck. While you wait, shut off your main valve if you can reach it safely.",
+        a: "Yes. Burst pipe repair is one of the most common after-hours calls we take. We isolate the break, drain the affected section, repair or replace the line, and restore your water — often in a single visit, since common fittings are on the truck. While you wait, shut off your main valve if you can reach it safely.",
       },
       {
         q: "What should I do if sewage is backing up into my basement?",
-        a: "Stop using every drain and toilet in the house immediately — each flush or sink full makes the backup worse. Call 289-488-1007 straight away. Do not walk into standing sewage without rubber boots and gloves; it is a biohazard, not just dirty water. If the backup is coming through a floor drain during heavy rain, that is a sewer surcharge event and a backwater valve is what prevents it happening again.",
+        a: "Stop using every drain and toilet in the house immediately — each flush or sink full makes the backup worse. Call 289-488-1007 straight away. Do not walk into standing sewage without rubber boots and gloves; it is a biohazard, not just dirty water. If the backup is coming through a floor drain during heavy rain, that is often a sewer surcharge, which a backwater valve is designed to help block.",
       },
       {
         q: "Do you handle emergency furnace and no-heat calls?",
-        a: "Yes. No-heat emergencies are part of our 24/7 dispatch, and in a Niagara winter they are urgent for more than comfort — an unheated building becomes a frozen-pipe risk within hours. We carry common ignition components, blower parts and zone valves for same-visit repairs on both furnaces and boilers.",
+        a: "Yes. No-heat emergencies are part of our 24/7 dispatch, and in a Niagara winter they are urgent for more than comfort — an unheated building becomes a frozen-pipe risk within hours. We carry common ignition components, blower parts and zone valves.",
       },
       {
         q: "What counts as a real plumbing emergency?",
@@ -731,15 +748,15 @@ export const SERVICES: Service[] = [
     slug: "backwater-valve",
     icon: Waves,
     title: "Backwater Valve Installation",
-    shortDesc: "Protect your basement from sewer backup. Backwater valves are the single most effective flood protection upgrade for Niagara homes.",
-    metaDescription: "Backwater valve installation across Niagara. Protect your basement from sewer backup — licensed, permitted install. Call Ottr Plumr at 289-488-1007.",
-    hero: "One valve. One installation. Never flood from a sewer backup again.",
+    shortDesc: "Protect your basement from sewer backup. A backwater valve is designed to stop municipal sewage flowing back into your home.",
+    metaDescription: "Backwater valve installation across Niagara. Help protect your basement from sewer backup. Call Ottr Plumr at 289-488-1007.",
+    hero: "Help keep municipal sewage out of your basement.",
     quickAnswer:
       "A backwater valve is a one-way gate on your main sewer line that closes automatically when municipal sewers back up, blocking sewage from entering your home. Ottr Plumr installs mainline backwater valves across the Niagara Region, permitted and inspected. Several Niagara municipalities offer rebates, but they require approval before work begins. Call 289-488-1007.",
     longDesc: [
-      "A backwater valve is a one-way gate installed on your main sewer lateral. When municipal sewers get overwhelmed during heavy rain, sewage that cannot flow forward tries to flow backward into the nearest opening — your basement floor drain, toilet, or laundry tub. A backwater valve flap closes automatically and blocks the backup entirely.",
+      "A backwater valve is a one-way gate installed on your main sewer lateral. When municipal sewers get overwhelmed during heavy rain, sewage that cannot flow forward tries to flow backward into the nearest opening — your basement floor drain, toilet, or laundry tub. A backwater valve flap is designed to close when that happens and hold the sewage back.",
       "After Niagara recent flooding events that left hundreds of St. Catharines and Niagara-on-the-Lake homeowners dealing with sewage in their basements, backwater valve installation is one of the most common calls we get. Many homeowners do not know the valve exists until after their first flood.",
-      "We install mainline backwater valves across the Niagara Region. Every installation is permitted and inspected. Several Niagara municipalities run rebate programs that can cover part or all of the cost — the City of Niagara Falls Weeping Tile Removal Assistance Program (WRAP), for example, covers eligible backwater valve installation up to $1,200 including taxes, and weeping tile disconnection with a sump pump install up to $4,000. Program names, amounts, and eligibility rules differ from city to city and funding is limited, so call us and we will help you check what your municipality currently offers before you book any work.",
+      "We install mainline backwater valves across the Niagara Region. Every installation is permitted and inspected. St. Catharines, Niagara Falls and Welland each run their own rebate program, with different amounts and rules. The details and official links are further down this page. Check with your city before you book any work.",
     ],
     points: [
       "Mainline backwater valve installation",
@@ -750,31 +767,35 @@ export const SERVICES: Service[] = [
       "Sewer camera inspection to confirm existing valves",
     ],
     whatWeDo: [
-      { title: "Mainline Valve Install", desc: "One valve on your main sewer lateral protects every drain in the home at once." },
+      { title: "Mainline Valve Install", desc: "One valve on your main sewer line serves the drains connected upstream of it." },
       { title: "Sewer Camera Inspection", desc: "We scope the lateral first to confirm condition, depth, and whether a valve already exists." },
       { title: "Permit and Inspection", desc: "Every install pulled with a municipal permit and inspected — required for insurance and resale." },
       { title: "Rebate Documentation", desc: "Itemized invoices on letterhead with our HST number, plus permit and inspection records — the paperwork these programs require." },
       { title: "Concrete Patch and Cleanup", desc: "Clean excavation, proper backfill, and a tidy concrete patch when the valve is in." },
-      { title: "Complete Flood Package", desc: "Combine with a sump pump and battery backup for full groundwater plus sewer protection." },
+      { title: "Combined Flood Protection", desc: "Combine with a sump pump and battery backup to address both groundwater and sewer backup." },
     ],
     whyUs: [
       "Permitted installation for insurance and resale",
       "Familiar with municipal rebate program paperwork",
-      "Mainline installs protect every fixture simultaneously",
-      "Paired with sump pump installs for complete flood protection",
+      "Valve position chosen after checking your sewer line",
+      "Can be paired with a sump pump to address groundwater too",
     ],
     faqs: [
       {
-        q: "What is a backwater valve?",
-        a: "A one-way valve on your main sewer line that blocks sewage from backing up into your home during municipal sewer overflows. When the backup clears, the valve opens and drains work normally.",
+        q: "How often should a backwater valve be serviced?",
+        a: `Check it at least once a year, and after any sewer backup, because debris can stop the flap from closing. Follow the manufacturer's instructions for your valve. Our servicing and cleaning of an accessible valve is ${from("backwater-service")} plus HST.`,
       },
       {
-        q: "Do I qualify for the Niagara Region backwater valve rebate?",
-        a: "It depends on your city and your home. Programs are run by individual municipalities, not the Region, so names and amounts differ. In Niagara Falls, the WRAP program covers eligible backwater valve installation up to $1,200 including taxes. Common rules across these programs: the home usually has to be a detached or semi-detached property on municipal sanitary sewer, it must not already have a backwater valve, and critically you have to apply and be approved BEFORE any work starts. Permits, a licensed plumber, and a passing city inspection are required. Call 289-488-1007 and we will help you check your city before you book.",
+        q: "What is a backwater valve?",
+        a: "A one-way valve on your main sewer line that is designed to stop sewage backing up into your home when the municipal sewer overflows. When the backup clears, the valve opens and drains work normally.",
+      },
+      {
+        q: "Can I get a backwater valve rebate?",
+        a: "Possibly. St. Catharines, Niagara Falls and Welland each run a program, and each city decides who qualifies. Most require a detached or semi-detached home, a licensed plumber, a permit and a passed inspection, and some require approval before any work starts. The current limits and official links are on this page.",
       },
       {
         q: "Is a backwater valve the same as a sump pump?",
-        a: "No. A backwater valve stops sewer backup from the municipal system. A sump pump removes groundwater seeping through the foundation. For complete protection, most Niagara homes benefit from both.",
+        a: "No. A backwater valve stops sewer backup from the municipal system. A sump pump removes groundwater seeping through the foundation. Many homes benefit from both. Neither one guarantees that a basement will never flood.",
       },
       {
         q: "How long does installation take?",
@@ -786,18 +807,18 @@ export const SERVICES: Service[] = [
     slug: "boiler-repair",
     icon: Thermometer,
     title: "Boiler Repair and Service",
-    shortDesc: "Boiler not heating? Leaking? Making noise? We diagnose and repair all boiler types across the Niagara Region.",
-    metaDescription: "Boiler repair across Niagara — gas, oil and combi boilers serviced by a licensed Red Seal plumber. 24/7 emergency. Call 289-488-1007.",
+    shortDesc: "Boiler not heating? Leaking? Making noise? We diagnose and repair gas boilers and hydronic systems across the Niagara Region.",
+    metaDescription: "Boiler repair across Niagara — gas, combi and hydronic systems diagnosed and quoted before repair. 24/7 emergency line. Call 289-488-1007.",
     hero: "Boiler down? We know hydronic heating inside out.",
     quickAnswer:
-      "Ottr Plumr repairs and services all boiler types across the Niagara Region — gas, oil, combi, condensing and hydronic radiant systems. Common faults include pressure loss, ignition failure, pump and zone valve failure, and kettling from hard-water scale. No-heat boiler emergencies are dispatched 24/7. Call 289-488-1007.",
+      "Ottr Plumr repairs and services gas boilers across the Niagara Region, including combi, condensing and hydronic radiant systems. Gas work is done by a licensed gas technician. Common faults include pressure loss, ignition failure, pump and zone valve failure, and kettling from hard-water scale. No-heat calls are taken 24/7, subject to availability. Call 289-488-1007.",
     longDesc: [
-      "Ottr Plumr services all boiler types across the Niagara Region: gas boilers, oil boilers, combination boilers, and hydronic radiant heat systems. We diagnose the root cause and quote the repair in writing before any work begins.",
-      "Common boiler problems we fix: no heat or hot water, pressure loss, pilot light or ignition failure, pump failures, zone valve issues, radiator not heating, kettling sounds, boiler leaking, and thermostat faults. Most repairs completed on the first visit.",
+      "Ottr Plumr services gas boilers, combination boilers and hydronic radiant heat systems across the Niagara Region. We diagnose the root cause and quote the repair in writing before any work begins.",
+      "Common boiler problems we fix: no heat or hot water, pressure loss, pilot light or ignition failure, pump failures, zone valve issues, radiator not heating, kettling sounds, boiler leaking, and thermostat faults. ",
       "We also offer annual boiler servicing including heat exchanger cleaning, safety control testing, flue and venting checks, radiator bleeding, and pressure verification. For no-heat boiler emergencies call 289-488-1007 — we dispatch 24/7.",
     ],
     points: [
-      "Gas, oil, combi, and condensing boilers",
+      "Gas, combi, and condensing boilers",
       "Hydronic radiant heat systems",
       "No-heat emergency repair 24/7",
       "Pressure loss and leak diagnosis",
@@ -813,11 +834,11 @@ export const SERVICES: Service[] = [
       { title: "24/7 Emergency Response", desc: "No-heat boiler calls dispatched any hour, any day, across the Niagara Region." },
     ],
     whyUs: [
-      "Licensed Red Seal plumber qualified for gas and hydronic systems",
+      "Gas work done by a licensed gas technician",
       "24/7 emergency boiler repair across Niagara",
       "Diagnosis first, quote in writing before any work",
       "Annual service plans available",
-      "All boiler makes and models serviced",
+      "Most residential boiler brands serviced",
     ],
     faqs: [
       {
@@ -830,11 +851,11 @@ export const SERVICES: Service[] = [
       },
       {
         q: "Do you service oil boilers?",
-        a: "Yes — we service both gas and oil boilers across Niagara including burner cleaning, nozzle replacement, and heat exchanger checks.",
+        a: "No. We work on gas boilers, including combi and condensing models, and on hydronic heating systems.",
       },
       {
         q: "Can you repair a boiler for emergency heat at night?",
-        a: "Yes — 289-488-1007 is staffed 24/7. We carry common ignition components, pumps, and zone valves on the truck for same-visit repairs.",
+        a: "Yes — 289-488-1007 is staffed 24/7. We carry common ignition components, pumps, and zone valves on the truck where possible.",
       },
     ],
   },
@@ -846,9 +867,9 @@ export const SERVICES: Service[] = [
     metaDescription: "Heat pump installation and AC repair across the Niagara Region. Licensed install, pricing in writing before we work. Call 289-488-1007.",
     hero: "One system. Heat in winter, cool in summer. Done right.",
     quickAnswer:
-      "Ottr Plumr installs cold-climate heat pumps, ductless mini-splits and central air conditioning across the Niagara Region, and repairs all makes of existing cooling equipment. Systems are sized from a proper heat load calculation, not a rule of thumb. Some installations qualify for federal or provincial efficiency rebates. Call 289-488-1007.",
+      "Ottr Plumr installs cold-climate heat pumps, ductless mini-splits and central air conditioning across the Niagara Region, and repairs all makes of existing cooling equipment. Systems are sized from a proper heat load calculation, not a rule of thumb. Refrigerant work is done by licensed personnel. Call 289-488-1007.",
     longDesc: [
-      "Heat pumps are the most efficient heating and cooling option for most Niagara homes — a single system providing both heating in winter and air conditioning in summer. Modern cold-climate heat pumps work effectively down to -25 degrees Celsius.",
+      "A heat pump is a single system providing both heating in winter and air conditioning in summer. Modern cold-climate heat pumps work effectively down to -25 degrees Celsius.",
       "We install and service air source heat pumps, mini-split heat pumps, and central air conditioning systems across Niagara. Whether replacing aging equipment, adding cooling to a heating-only home, or converting to a heat pump for better efficiency — we size and install the right system.",
       "Some heat pump installations qualify for federal or provincial efficiency rebates. These programs open, close, and change amounts regularly, so we check what is actually available at the time you are quoting rather than promising a number. We also handle AC repairs, refrigerant service, coil cleaning, and annual tune-ups for existing systems.",
     ],
@@ -882,7 +903,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: "What rebates are available for heat pump installation in Ontario?",
-        a: "Canada Greener Homes offers up to $5,000 for qualifying installations. Ontario also has the Home Efficiency Rebate Plus program. Call 289-488-1007 to find out what you qualify for.",
+        a: "The Canada Greener Homes Grant is closed. Ontario homeowners can check the Home Renovation Savings Program, run by Save on Energy and Enbridge Gas, at homerenovationsavings.ca. Amounts and rules change, so confirm there before you commit.",
       },
       {
         q: "Can you add AC to a home that only has a furnace?",
@@ -934,8 +955,8 @@ export const SERVICES: Service[] = [
       "Acoustic and thermal equipment, not guesswork",
       "You see what we found before you approve the repair",
       "Experience with galvanized, copper, PEX and slab construction",
-      "Same-day appointments across the Niagara Region",
-      "Repairs warrantied in writing",
+      "Serving the whole Niagara Region",
+      "Workmanship coverage stated on your invoice",
     ],
     faqs: [
       {
@@ -944,7 +965,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: "What does leak detection cost in Niagara?",
-        a: "A standard residential leak locate runs roughly $300–$500 depending on access and how much of the system has to be isolated. The repair is quoted separately once we know what we are dealing with, and we show you the findings before you decide. For a leak that has been running for weeks, the detection fee is usually less than a month of wasted water.",
+        a: `Non-invasive leak detection is ${from("leak-detection")} plus HST. That covers the inspection and troubleshooting to find the source. The repair is quoted separately once we know what we are dealing with, and we show you the findings before you decide.`,
       },
       {
         q: "My water bill jumped but I cannot see any water. What now?",
@@ -977,7 +998,7 @@ export const SERVICES: Service[] = [
       "Ottr Plumr runs recorded in-pipe camera inspections of sewer laterals across the Niagara Region, with sonde locating to mark line path and depth. You receive the footage, so a repair-versus-replace decision is based on what is actually in the pipe. Recommended for recurring backups and before purchasing any pre-1980 Niagara home. Call 289-488-1007.",
     longDesc: [
       "A sewer camera inspection answers a question no amount of cabling can: what is actually wrong with the pipe. We push a self-levelling camera through the line from the cleanout and watch the inside of your sewer lateral in real time — roots, grease, scale, offset joints, bellies where the pipe has sagged, cracks, and partial collapses all look completely different on screen.",
-      "You get the footage. That matters, because the gap between a $400 cleaning and a $12,000 replacement is enormous, and you should not have to take a contractor's word for which one you need. If we tell you the line is failing, we will show you why.",
+      "You get the footage. That matters, because the gap between a cleaning and a full replacement is enormous, and you should not have to take a contractor's word for which one you need. If we tell you the line is failing, we will show you why.",
       "The three times this is worth doing: when a drain backs up repeatedly in the same place, because a recurring clog means the pipe has a defect rather than a blockage; before buying an older home, because a general home inspection does not include a sewer scope and a failed lateral is one of the most expensive surprises in Niagara real estate; and before any repair, so the work addresses the real problem.",
       "We also locate. A sonde in the camera head and a receiver above ground let us mark the depth and path of the line on the surface — essential before excavation, landscaping, or a fence post goes in where the lateral runs.",
     ],
@@ -1001,16 +1022,16 @@ export const SERVICES: Service[] = [
     ],
     whyUs: [
       "You get the footage — not just our opinion",
-      "Locating and depth marking included where needed",
+      "Locating and depth marking available, priced separately",
       "Honest repair-versus-replace advice backed by what is on screen",
-      "No-obligation second opinions on someone else's quote",
-      "Same-day availability across the Niagara Region",
+      "Second opinions on someone else's quote",
+      "Serving the whole Niagara Region",
       "Familiar with Niagara's clay and Orangeburg lateral failures",
     ],
     faqs: [
       {
         q: "How much does a sewer camera inspection cost in Niagara?",
-        a: "A standard residential sewer camera inspection runs roughly $250–$400 depending on access and line length. Where we are already on site clearing a drain, the scope is often included or heavily discounted — ask when you book. Locating and depth marking can be added where excavation is being considered.",
+        a: `A sewer camera inspection is ${from("sewer-camera")} plus HST through a suitable existing access point. Clearing the line, locating and depth marking, and repairs are priced separately.`,
       },
       {
         q: "Do I need a sewer inspection before buying a house?",
@@ -1030,7 +1051,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: "Will you give a second opinion on another contractor's quote?",
-        a: "Yes, and we do it regularly. If you have been quoted a large sewer replacement and something feels off, we will scope the line, show you the footage, and give you our honest read — including when the original quote was right. There is no obligation to book the work with us.",
+        a: "Yes, and we do it regularly. If you have been quoted a large sewer replacement and something feels off, we will scope the line, show you the footage, and give you our honest read — including when the original quote was right. You are free to take the footage anywhere.",
       },
     ],
   },

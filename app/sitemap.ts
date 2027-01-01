@@ -1,51 +1,31 @@
 import { MetadataRoute } from "next";
-import { SERVICES } from "@/lib/services";
 import { CITIES } from "@/lib/cities";
+import { CONTENT_UPDATED as D } from "@/lib/content-dates";
+import { POLICIES_APPROVED } from "@/lib/policies";
 import { POSTS } from "@/lib/posts";
+import { PROJECTS } from "@/lib/projects";
+import { SERVICES } from "@/lib/services";
 
+const BASE = "https://www.plumr.ca";
+
+/** Canonical, indexable pages only. Dates come from lib/content-dates.ts, never the build time. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://www.plumr.ca";
-  const now = new Date().toISOString();
-
-  const static_pages = [
-    { url: `${base}/`, lastModified: now, changeFrequency: "weekly" as const, priority: 1.0 },
-    { url: `${base}/services`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.9 },
-    { url: `${base}/service-areas`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.9 },
-    { url: `${base}/about`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 },
-    { url: `${base}/blog`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 },
-    { url: `${base}/contact`, lastModified: now, changeFrequency: "yearly" as const, priority: 0.7 },
-    { url: `${base}/nap`, lastModified: now, changeFrequency: "yearly" as const, priority: 0.5 },
+  const page = (path: string, lastModified: string) => ({ url: `${BASE}${path}`, lastModified });
+  const newestPost = POSTS.map((p) => p.updatedAt ?? p.publishedAt).sort().at(-1)!;
+  return [
+    page("/", D.home),
+    page("/pricing", D.pricing),
+    page("/services", D.services),
+    page("/service-areas", D.serviceAreas),
+    page("/about", D.about),
+    page("/contact", D.contact),
+    page("/blog", newestPost),
+    ...SERVICES.map((s) => page(`/services/${s.slug}`, D.servicePages)),
+    ...CITIES.map((c) => page(`/service-areas/${c.slug}`, D.cityPages)),
+    ...SERVICES.flatMap((s) => CITIES.map((c) => page(`/services/${s.slug}/${c.slug}`, D.serviceCityPages))),
+    ...POSTS.map((p) => page(`/blog/${p.slug}`, p.updatedAt ?? p.publishedAt)),
+    ...(PROJECTS.length ? [page("/projects", PROJECTS.map((p) => p.completedOn).sort().at(-1)!)] : []),
+    ...PROJECTS.map((p) => page(`/projects/${p.slug}`, p.completedOn)),
+    ...(POLICIES_APPROVED ? ["/service-terms", "/warranty", "/privacy"].map((p) => page(p, D.pricing)) : []),
   ];
-
-  const service_pages = SERVICES.map((s) => ({
-    url: `${base}/services/${s.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.85,
-  }));
-
-  const city_pages = CITIES.map((c) => ({
-    url: `${base}/service-areas/${c.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-  }));
-
-  const service_city_pages = SERVICES.flatMap((s) =>
-    CITIES.map((c) => ({
-      url: `${base}/services/${s.slug}/${c.slug}`,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.75,
-    }))
-  );
-
-  const posts = POSTS.map((p) => ({
-    url: `${base}/blog/${p.slug}`,
-    lastModified: p.publishedAt ? new Date(p.publishedAt).toISOString() : now,
-    changeFrequency: "yearly" as const,
-    priority: 0.7,
-  }));
-
-  return [...static_pages, ...service_pages, ...city_pages, ...service_city_pages, ...posts];
 }

@@ -4,10 +4,11 @@ import { ArrowRight, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CITIES } from "@/lib/cities";
 import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
+import { OG_IMAGE } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  openGraph: { title: "Niagara Region Service Areas | Ottr Plumr", description: "Local plumbing and heating in St. Catharines, Niagara Falls, Welland, Thorold, Grimsby, Fort Erie and across Niagara. Call 289-488-1007.", url: "https://www.plumr.ca/service-areas", type: "website", images: [{ url: "/assets/hero-otter-plumber.webp", width: 1200, height: 630, alt: "Ottr Plumr — Niagara Region Plumbers" }] },
-  twitter: { card: "summary_large_image", title: "Niagara Region Service Areas | Ottr Plumr", description: "Local plumbing and heating in St. Catharines, Niagara Falls, Welland, Thorold, Grimsby, Fort Erie and across Niagara. Call 289-488-1007.", images: ["/assets/hero-otter-plumber.webp"] },
+  openGraph: { title: "Niagara Region Service Areas | Ottr Plumr", description: "Local plumbing and heating in St. Catharines, Niagara Falls, Welland, Thorold, Grimsby, Fort Erie and across Niagara. Call 289-488-1007.", url: "https://www.plumr.ca/service-areas", type: "website", images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image", title: "Niagara Region Service Areas | Ottr Plumr", description: "Local plumbing and heating in St. Catharines, Niagara Falls, Welland, Thorold, Grimsby, Fort Erie and across Niagara. Call 289-488-1007.", images: [OG_IMAGE.url] },
   title: { absolute: "Niagara Region Service Areas | Ottr Plumr" },
   description: "Local plumbing and heating in St. Catharines, Niagara Falls, Welland, Thorold, Grimsby, Fort Erie and across Niagara. Call 289-488-1007.",
   alternates: { canonical: "/service-areas" },
@@ -22,14 +23,14 @@ export default function ServiceAreasPage() {
       <section className="bg-gradient-hero py-16 md:py-24">
         <div className="container text-center max-w-3xl">
           <p className="font-script text-2xl text-accent">Where we work</p>
-          <h1 className="font-display text-5xl md:text-6xl text-primary mt-1">Serving every city in the Niagara Region</h1>
-          <p className="text-foreground/80 mt-5 text-lg">Twelve cities. One trusted local team. Pick yours below for service details and quick contact.</p>
+          <h1 className="font-display text-5xl md:text-6xl text-primary mt-1">Plumbing &amp; heating service areas in Niagara</h1>
+          <p className="text-foreground/80 mt-5 text-lg">Twelve municipalities. One local team. Pick yours below for service details and quick contact.</p>
         </div>
         <div className="water-band h-10 mt-12" aria-hidden="true" />
       </section>
       <section className="container pt-12 md:pt-16">
         <div className="max-w-3xl mx-auto space-y-5 text-center">
-          <p className="text-foreground/80 text-base md:text-lg leading-relaxed">Ottr Plumr is headquartered in Welland and runs service vans across the entire Niagara Region — from St. Catharines and Niagara Falls to lakeshore Crystal Beach, from wine country in Lincoln to rural West Lincoln and Wainfleet. We don't subcontract. The same licensed local team that answers your call shows up at your door.</p>
+          <p className="text-foreground/80 text-base md:text-lg leading-relaxed">Ottr Plumr is based in Welland and runs service vans across the entire Niagara Region — from St. Catharines and Niagara Falls to lakeshore Crystal Beach, from wine country in Lincoln to rural West Lincoln and Wainfleet. Every job is run from our Welland shop, and we do not have offices in the other cities we serve.</p>
         </div>
       </section>
       <section className="container py-16 md:py-20">

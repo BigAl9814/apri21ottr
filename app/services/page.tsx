@@ -4,12 +4,13 @@ import { Phone, ArrowRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SERVICES } from "@/lib/services";
 import { PHONE_TEL } from "@/lib/site";
+import { OG_IMAGE } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  openGraph: { title: "Niagara Plumbing & Heating Services | Ottr Plumr", description: "Plumbing and HVAC across Niagara — drains, water heaters, sump pumps, leak detection, furnaces and boilers. Same-day and licensed. Call 289-488-1007.", url: "https://www.plumr.ca/services", type: "website", images: [{ url: "/assets/hero-otter-plumber.webp", width: 1200, height: 630, alt: "Ottr Plumr — Niagara Region Plumbers" }] },
-  twitter: { card: "summary_large_image", title: "Niagara Plumbing & Heating Services | Ottr Plumr", description: "Plumbing and HVAC across Niagara — drains, water heaters, sump pumps, leak detection, furnaces and boilers. Same-day and licensed. Call 289-488-1007.", images: ["/assets/hero-otter-plumber.webp"] },
+  openGraph: { title: "Niagara Plumbing & Heating Services | Ottr Plumr", description: "Plumbing and HVAC across Niagara — drains, water heaters, sump pumps, leak detection, furnaces and boilers. Starting prices posted. Call 289-488-1007.", url: "https://www.plumr.ca/services", type: "website", images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image", title: "Niagara Plumbing & Heating Services | Ottr Plumr", description: "Plumbing and HVAC across Niagara — drains, water heaters, sump pumps, leak detection, furnaces and boilers. Starting prices posted. Call 289-488-1007.", images: [OG_IMAGE.url] },
   title: { absolute: "Niagara Plumbing & Heating Services | Ottr Plumr" },
-  description: "Plumbing and HVAC across Niagara — drains, water heaters, sump pumps, leak detection, furnaces and boilers. Same-day and licensed. Call 289-488-1007.",
+  description: "Plumbing and HVAC across Niagara — drains, water heaters, sump pumps, leak detection, furnaces and boilers. Starting prices posted. Call 289-488-1007.",
   alternates: { canonical: "/services" },
 };
 
@@ -25,15 +26,15 @@ export default function ServicesPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <section className="bg-gradient-hero py-16 md:py-24">
         <div className="container text-center max-w-3xl">
-          <p className="font-script text-2xl text-accent">Our services</p>
-          <h1 className="font-display text-5xl md:text-6xl text-primary mt-1">Everything plumbing.<br />Everything heating.</h1>
+          <h1 className="font-display text-4xl md:text-6xl text-primary">Plumbing &amp; heating services in Niagara</h1>
+          <p className="font-script text-2xl md:text-3xl text-reed mt-3">Everything plumbing. Everything heating.</p>
           <p className="text-foreground/80 mt-5 text-lg">From a dripping tap to a full commercial install — one trusted local team for it all.</p>
         </div>
         <div className="water-band h-10 mt-12" aria-hidden="true" />
       </section>
       <section className="container pt-12 md:pt-16">
         <div className="max-w-3xl mx-auto space-y-5 text-center">
-          <p className="text-foreground/80 text-base md:text-lg leading-relaxed">Ottr Plumr is a full-service plumbing &amp; heating company serving the Niagara Region — residential, commercial, and emergency. One licensed local crew, one phone number, every job warrantied.</p>
+          <p className="text-foreground/80 text-base md:text-lg leading-relaxed">Ottr Plumr is a full-service plumbing &amp; heating company serving the Niagara Region — residential, commercial, and emergency. See what common jobs start at on our <Link href="/pricing" className="font-semibold text-accent underline underline-offset-4">pricing page</Link>.</p>
         </div>
       </section>
       <section className="container py-16 md:py-20">
@@ -66,7 +67,7 @@ export default function ServicesPage() {
           {[{ step: "1", title: "You call or book", desc: "Phone, online form, or email — we confirm and give you a clear arrival window." },
             { step: "2", title: "We diagnose first", desc: "We arrive, listen, look, and find the actual root cause — not just the loudest symptom." },
             { step: "3", title: "Upfront quote", desc: "We write up the fix, walk you through options, and you decide. No pressure." },
-            { step: "4", title: "Clean, warrantied work", desc: "Drop cloths down, work done right, mess cleaned up, written warranty in your inbox." }].map((s) => (
+            { step: "4", title: "Clean work", desc: "Drop cloths down, work done to code, mess cleaned up, and workmanship coverage stated on your invoice." }].map((s) => (
             <article key={s.step} className="stamp-card p-6">
               <div className="h-12 w-12 rounded-2xl bg-accent text-accent-foreground grid place-items-center font-display text-2xl shadow-soft mb-4">{s.step}</div>
               <h3 className="font-display text-lg text-primary mb-2">{s.title}</h3>
@@ -81,7 +82,7 @@ export default function ServicesPage() {
           <p className="opacity-85 mt-3">If it involves pipes or heat, we can probably handle it. Just ask.</p>
           <div className="flex flex-wrap justify-center gap-3 mt-6">
             <Button asChild variant="hero" size="lg"><a href={`tel:${PHONE_TEL}`}><Phone /> Call 289-488-1007</a></Button>
-            <Button asChild size="lg" className="bg-card text-primary hover:bg-card/90"><Link href="/contact">Get a Quote <ArrowRight /></Link></Button>
+            <Button asChild size="lg" className="bg-card text-primary hover:bg-card/90"><Link href="/contact">Request a Quote <ArrowRight /></Link></Button>
           </div>
         </div>
       </section>

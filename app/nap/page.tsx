@@ -7,7 +7,7 @@ import { useToast } from "@/hooks/use-toast";
 import { ADDRESS, ADDRESS_LINE, EMAIL, GOOGLE_MAPS_URL, PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
 
 const BUSINESS_NAME = "Ottr Plumr Plumbing & Heating";
-const LEGAL_NAME = "Canalside Mechanical LTD";
+const LEGAL_NAME = "Canalside Mechanical Ltd.";
 const WEBSITE = "https://www.plumr.ca";
 const HOURS = "Mon–Fri 8:00 AM – 4:00 PM · 24/7 Emergency Service";
 const SERVICE_AREAS = ["Welland, ON","St. Catharines, ON","Niagara Falls, ON","Thorold, ON","Lincoln, ON","Grimsby, ON","Pelham, ON","Fort Erie, ON","Port Colborne, ON","Niagara-on-the-Lake, ON","West Lincoln, ON","Wainfleet, ON"];
@@ -20,7 +20,7 @@ const COPY_FIELDS = [
   { label: "Email", value: EMAIL }, { label: "Website", value: WEBSITE }, { label: "Hours", value: HOURS },
 ];
 const SHORT_DESC = "Trusted Niagara plumber & heating contractor based in Welland. Residential & commercial service: drains, water heaters, sump pumps, furnaces, boilers. 24/7 emergency response.";
-const LONG_DESC = "Ottr Plumr Plumbing & Heating is a Welland-based plumbing and heating company serving the entire Niagara Region. A division of Canalside Mechanical LTD, we handle residential and commercial plumbing, water heater install and replacement, sump pump systems, drain cleaning, leak detection, furnace and boiler service, and 24/7 emergency response. Our licensed and insured team brings big-shop technical quality with neighbour-level honesty — upfront pricing, warrantied workmanship, and a clean job site every time.";
+const LONG_DESC = "Ottr Plumr Plumbing & Heating is a Welland-based plumbing and heating company serving the entire Niagara Region. Operated by Canalside Mechanical Ltd., it handles residential and commercial plumbing, water heater install and replacement, sump pump systems, drain cleaning, leak detection, furnace and boiler service, and 24/7 emergency response. Our licensed and insured team brings big-shop technical quality with neighbour-level honesty — upfront pricing and a clean job site.";
 const DIRECTORIES = [
   { group: "Tier 1 — Highest Priority", items: [{ name: "Google Business Profile", url: "https://www.google.com/business/", why: "Single biggest local SEO signal. Verify, complete every field, post weekly." },{ name: "Bing Places for Business", url: "https://www.bingplaces.com/", why: "Powers Bing, DuckDuckGo, and ChatGPT search results." },{ name: "Apple Business Connect", url: "https://businessconnect.apple.com/", why: "Powers Apple Maps, Siri, and Spotlight on every iPhone." },{ name: "Facebook Business Page", url: "https://www.facebook.com/business/pages", why: "High-trust NAP citation + customer reviews." }] },
   { group: "Tier 2 — Major Canadian Directories", items: [{ name: "Yelp Canada", url: "https://biz.yelp.ca/", why: "Reviews + citation. Auto-syndicates to Yahoo, Bing, Apple Maps." },{ name: "YellowPages.ca", url: "https://www.yellowpages.ca/", why: "Top Canadian business directory; strong local SEO weight." },{ name: "HomeStars", url: "https://homestars.com/", why: "Canada's #1 home-services review site. Critical for plumbers." },{ name: "Better Business Bureau (BBB)", url: "https://www.bbb.org/get-accredited", why: "Trust signal on Google + appears in many local searches." }] },

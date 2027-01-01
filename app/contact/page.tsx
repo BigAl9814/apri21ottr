@@ -1,17 +1,18 @@
-"use client";
 import { Phone, Mail, MapPin, Clock, CalendarCheck, UserCircle2, CheckCircle2 } from "lucide-react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import FieldrIntake from "@/app/_components/FieldrIntake";
+import { TRUCK_NOTE } from "@/lib/pricing";
 import { JOBBER_BOOK_URL, JOBBER_CLIENT_HUB_URL, PHONE_TEL, PHONE_DISPLAY, EMAIL, ADDRESS_LINE, GOOGLE_MAPS_URL } from "@/lib/site";
 
 
 const whyContact = [
-  "Free, no-obligation quotes on every job",
-  "Flat-rate pricing — no hourly surprises",
-  "Same-day and next-day availability",
-  "24/7 emergency dispatch — real person answers",
-  "Licensed, insured, and warrantied work",
-  "Serving all 12 cities in the Niagara Region",
+  "Starting prices posted online",
+  "Written quote before work begins",
+  "Same-day and next-day appointments often available",
+  "24/7 emergency line, subject to availability",
+  "Licensed and insured",
+  "Serving all 12 municipalities in the Niagara Region",
 ];
 
 export default function ContactPage() {
@@ -21,13 +22,13 @@ export default function ContactPage() {
       {/* HERO */}
       <section className="bg-gradient-hero py-16 md:py-24">
         <div className="container text-center max-w-3xl">
-          <p className="font-script text-2xl text-accent">Get in touch</p>
-          <h1 className="font-display text-5xl md:text-6xl text-primary mt-1">Let's get it fixed.</h1>
+          <h1 className="font-display text-4xl md:text-6xl text-primary">Contact Ottr Plumr</h1>
+          <p className="font-script text-2xl md:text-3xl text-reed mt-3">Let's get it fixed.</p>
           <p className="text-foreground/80 mt-5 text-lg">
-            Call, email, or send us a message — a real Niagara technician responds, not a call centre. We move fast because plumbing problems don't wait.
+            <strong>Urgent?</strong> For a burst pipe, sewage backup, no water or no heat, call. Do not use online booking.
           </p>
           <p className="text-foreground/75 mt-4 text-base">
-            Most non-emergency calls are scheduled same-day or next-day across Welland, St. Catharines, Niagara Falls, and surrounding cities. Emergency calls get priority dispatch 24 hours a day, 7 days a week. Quotes are always free, always in writing, always before any work begins.
+            For everything else, book a weekday appointment online or send the form below. You can check our <Link href="/pricing" className="font-semibold text-accent underline underline-offset-4">starting prices</Link> first.
           </p>
           <div className="mt-7 flex flex-wrap gap-3 justify-center">
             <Button asChild variant="hero" size="lg"><a href={`tel:${PHONE_TEL}`}><Phone /> Call {PHONE_DISPLAY}</a></Button>
@@ -41,7 +42,7 @@ export default function ContactPage() {
       <section className="container py-16 md:py-20 grid lg:grid-cols-[1.2fr_1fr] gap-10">
         <div className="stamp-card p-7 md:p-10">
           <h2 className="font-display text-3xl text-primary mb-2">Request a quote</h2>
-          <p className="text-foreground/70 mb-6">Tell us a bit about the job and we'll get right back to you — usually within a couple of hours during business hours.</p>
+          <p className="text-foreground/70 mb-6">Tell us a bit about the job. We reply during office hours, Monday to Friday, 8 AM to 4 PM.</p>
           <FieldrIntake slug="ottr-plumr" />
           <noscript><p className="text-sm text-foreground/70">Please enable JavaScript to load our request form, or email <a href={`mailto:${EMAIL}`} className="underline">{EMAIL}</a>.</p></noscript>
         </div>
@@ -50,7 +51,7 @@ export default function ContactPage() {
           <div className="bg-gradient-deep text-primary-foreground rounded-[var(--radius)] p-7 shadow-pop">
             <p className="font-script text-2xl text-primary-glow">Need help now?</p>
             <h2 className="font-display text-3xl mt-1">Call 289-488-1007</h2>
-            <p className="opacity-85 mt-2 text-sm">24/7 emergency plumbing service across the Niagara Region. Real person. Real fast.</p>
+            <p className="opacity-85 mt-2 text-sm">Our emergency line is open 24/7, subject to availability.</p>
             <div className="grid sm:grid-cols-2 gap-2 mt-5">
               <Button asChild variant="hero" size="lg"><a href={`tel:${PHONE_TEL}`}><Phone /> Call now</a></Button>
               <Button asChild size="lg" className="bg-card text-primary hover:bg-card/90"><a href={JOBBER_BOOK_URL} target="_blank" rel="noopener noreferrer"><CalendarCheck /> Book Online</a></Button>
@@ -82,8 +83,8 @@ export default function ContactPage() {
                 <div className="font-display text-primary">Hours</div>
                 <div className="text-foreground/80">
                   <div className="font-semibold text-foreground">24/7 Emergency Service</div>
-                  Office hours: Mon–Fri, 8 AM – 4 PM | Emergency: 24/7
-                  <div className="text-foreground/60 text-xs mt-1">After-hours rates apply on evenings &amp; weekends</div>
+                  Office hours: Mon–Fri, 8 AM – 4 PM
+                  <div className="text-foreground/60 text-xs mt-1">An extra dispatch charge applies on evenings &amp; weekends</div>
                 </div>
               </div>
             </li>
@@ -109,7 +110,7 @@ export default function ContactPage() {
           <p className="font-script text-2xl text-accent">Where we work</p>
           <h2 className="font-display text-3xl text-primary mt-1 mb-4">Serving the entire Niagara Region</h2>
           <p className="text-foreground/75 mb-6">
-            Based in Welland, we dispatch to every corner of Niagara — typically within 60 minutes for emergencies. No travel fees within our service area.
+            Based in Welland, we work in every Niagara municipality. {TRUCK_NOTE}
           </p>
           <div className="flex flex-wrap gap-2 justify-center text-sm">
             {["Welland","St. Catharines","Niagara Falls","Thorold","Fort Erie","Port Colborne","Grimsby","Lincoln","Pelham","Niagara-on-the-Lake","West Lincoln","Wainfleet"].map((city) => (

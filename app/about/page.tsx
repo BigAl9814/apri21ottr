@@ -3,12 +3,13 @@ import Link from "next/link";
 import { Phone, Award, Heart, MapPin, ShieldCheck, CalendarCheck, UserCircle2, ArrowRight, Quote, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { JOBBER_BOOK_URL, JOBBER_CLIENT_HUB_URL, PHONE_DISPLAY, PHONE_TEL, REVIEWS } from "@/lib/site";
+import { OG_IMAGE } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  openGraph: { title: "About Ottr Plumr | Red Seal Plumber Welland & Niagara", description: "Ottr Plumr is owned by Alex Malkaya, a Red Seal Interprovincial Journeyman Plumber based in Welland, serving all of Niagara. Call 289-488-1007.", url: "https://www.plumr.ca/about", type: "website", images: [{ url: "/assets/hero-otter-plumber.webp", width: 1200, height: 630, alt: "Ottr Plumr — Niagara Region Plumbers" }] },
-  twitter: { card: "summary_large_image", title: "About Ottr Plumr | Red Seal Plumber Welland & Niagara", description: "Ottr Plumr is owned by Alex Malkaya, a Red Seal Interprovincial Journeyman Plumber based in Welland, serving all of Niagara. Call 289-488-1007.", images: ["/assets/hero-otter-plumber.webp"] },
+  openGraph: { title: "About Ottr Plumr | Red Seal Plumber Welland & Niagara", description: "Ottr Plumr is owned by Alex Malkaya, a Red Seal Interprovincial Journeyperson Plumber based in Welland, serving all of Niagara. Call 289-488-1007.", url: "https://www.plumr.ca/about", type: "website", images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image", title: "About Ottr Plumr | Red Seal Plumber Welland & Niagara", description: "Ottr Plumr is owned by Alex Malkaya, a Red Seal Interprovincial Journeyperson Plumber based in Welland, serving all of Niagara. Call 289-488-1007.", images: [OG_IMAGE.url] },
   title: { absolute: "About Ottr Plumr | Red Seal Plumber, Welland" },
-  description: "Ottr Plumr is owned by Alex Malkaya, a Red Seal Interprovincial Journeyman Plumber based in Welland, serving all of Niagara. Call 289-488-1007.",
+  description: "Ottr Plumr is owned by Alex Malkaya, a Red Seal Interprovincial Journeyperson Plumber based in Welland, serving all of Niagara. Call 289-488-1007.",
   alternates: { canonical: "/about" },
 };
 
@@ -19,6 +20,7 @@ const ld = {
   url: "https://www.plumr.ca/about",
   name: "About Ottr Plumr | Red Seal Plumber Welland & Niagara",
   about: { "@id": "https://www.plumr.ca/#business" },
+  mainEntity: { "@id": "https://www.plumr.ca/about#alex-malkaya" },
   breadcrumb: {
     "@type": "BreadcrumbList",
     itemListElement: [
@@ -29,31 +31,31 @@ const ld = {
 };
 
 const values = [
-  { icon: Heart, title: "Otterly Reliable", desc: "We show up on time, every time. If we say 2 PM, we're there at 2 PM — not a four-hour window. Your time matters." },
-  { icon: ShieldCheck, title: "Red Seal Certified", desc: "Alex holds his Interprovincial Red Seal — the highest journeyman standard in Canada. Every job is done to code, every time." },
-  { icon: Award, title: "Warrantied Work", desc: "Every install and repair comes with a written workmanship warranty. If something we touched causes a problem, we come back and fix it." },
+  { icon: Heart, title: "Otterly Reliable", desc: "We give you an arrival window and tell you if it changes. Your time matters." },
+  { icon: ShieldCheck, title: "Red Seal Certified", desc: "Alex holds his Interprovincial Red Seal — the highest journeyperson standard in Canada. Plumbing work is done to code." },
+  { icon: Award, title: "Accountable Work", desc: "Your invoice states the workmanship coverage for your job. If something we did is not right, call us." },
   { icon: MapPin, title: "Local to Niagara", desc: "Based in Welland, we live and work in this community. We treat your home like it's in our neighbourhood — because it is." },
 ];
 
 const stats = [
   { n: "7+", l: "Years in the trade" },
   { n: "Red Seal", l: "Interprovincial certified" },
-  { n: "24/7", l: "Emergency dispatch" },
-  { n: "12+", l: "Niagara cities served" },
+  { n: "24/7", l: "Emergency line" },
+  { n: "12", l: "Niagara municipalities served" },
 ];
 
 const faqs = [
   {
     q: "Is Alex a licensed plumber in Ontario?",
-    a: "Yes. Alex holds his Interprovincial Red Seal certification — the gold standard for journeyman tradespeople in Canada — as well as his Ontario Certificate of Qualification. He is fully licensed to perform plumbing work anywhere in Ontario and across Canada.",
+    a: "Yes. Alex holds his Interprovincial Red Seal certification — the gold standard for journeyperson tradespeople in Canada — as well as his Ontario Certificate of Qualification in plumbing. Gas and refrigerant work need separate licences, and personnel who hold them do that work.",
   },
   {
     q: "What is a Red Seal plumber?",
-    a: "The Red Seal (Interprovincial Standards Program) is the highest level of journeyman certification in Canada. It means the tradesperson has passed a rigorous national exam on top of their provincial apprenticeship, demonstrating competency to work in any province or territory. It is widely considered the gold standard for plumbing tradespeople.",
+    a: "The Red Seal (Interprovincial Standards Program) is the highest level of journeyperson certification in Canada. It means the tradesperson has passed a rigorous national exam on top of their provincial apprenticeship, demonstrating competency to work in any province or territory. It is widely considered the gold standard for plumbing tradespeople.",
   },
   {
     q: "Does Alex personally show up to jobs?",
-    a: "For most jobs, yes. Alex is a hands-on owner who is on-site for the majority of service calls. When he brings additional help on larger jobs, every technician works under his direct supervision and to his standards.",
+    a: "Not always. Alex is a hands-on owner, but the crew that attends depends on the job and the schedule. Ask when you book if you would like to know who is coming.",
   },
   {
     q: "Do you serve all of the Niagara Region?",
@@ -61,7 +63,7 @@ const faqs = [
   },
   {
     q: "What makes Ottr Plumr different from other Niagara plumbers?",
-    a: "Every job is handled by Ottr Plumr's qualified, licensed team — trained to Red Seal standards. Honest pricing, no surprises, and every job backed by a written warranty.",
+    a: "We post our starting prices, explain what each one covers, and quote the work before we begin. The business is locally owned by a Red Seal plumber and based in Welland.",
   },
 ];
 
@@ -83,10 +85,10 @@ export default function AboutPage() {
               Red Seal plumber.<br />Welland born &amp; back.
             </h1>
             <p className="text-foreground/80 mt-5 text-lg max-w-xl">
-              Ottr Plumr is owned and operated by <strong>Alex Malkaya</strong> — a fully licensed Interprovincial Journeyman Plumber with his Red Seal certification and over 7 years of hands-on experience. Based in Welland, serving every corner of the Niagara Region.
+              Ottr Plumr is owned and operated by <strong>Alex Malkaya</strong> — a fully licensed Interprovincial Journeyperson Plumber with his Red Seal certification and over 7 years of hands-on experience. Based in Welland, serving every corner of the Niagara Region.
             </p>
             <p className="text-foreground/80 mt-4 max-w-xl">
-              When you call Ottr Plumr, you're getting Alex — on-site, in person, doing the work himself. Not a dispatcher, not an apprentice, not a sub. A Red Seal journeyman who treats your home like his own.
+              He built the company around plain explanations, prices you can see, and careful work in homes and businesses across Niagara.
             </p>
             <div className="flex flex-wrap gap-3 mt-7">
               <Button asChild variant="hero" size="lg"><a href={`tel:${PHONE_TEL}`}><Phone /> {PHONE_DISPLAY}</a></Button>
@@ -117,16 +119,16 @@ export default function AboutPage() {
       </section>
 
       {/* ALEX'S STORY */}
-      <section className="container py-20">
+      <section id="alex-malkaya" className="container py-20 scroll-mt-20">
         <div className="grid lg:grid-cols-[1fr_1.4fr] gap-10 items-start">
           <div className="relative max-w-sm mx-auto lg:mx-0 w-full">
             <div className="rounded-[2rem] overflow-hidden border-4 border-foreground/10 shadow-pop">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/assets/alex-malkaya.webp"
-                alt="Alex Malkaya — Red Seal Interprovincial Journeyman Plumber and owner of Ottr Plumr in Welland, Ontario"
-                width={800}
-                height={1165}
+                alt="Alex Malkaya — Red Seal Interprovincial Journeyperson Plumber and owner of Ottr Plumr in Welland, Ontario"
+                width={720}
+                height={1049}
                 loading="lazy"
                 decoding="async"
                 className="w-full h-auto"
@@ -148,11 +150,11 @@ export default function AboutPage() {
             </p>
 
             <p className="text-foreground/80 leading-relaxed">
-              That hard work paid off with my <strong>Red Seal certification</strong> — the Interprovincial Journeyman standard that lets me work anywhere in Canada and demonstrates I've met the highest national benchmark for the trade. Then I came home to Niagara, where I belong, and built Ottr Plumr.
+              That hard work paid off with my <strong>Red Seal certification</strong> — the Interprovincial Journeyperson standard that lets me work anywhere in Canada and demonstrates I've met the highest national benchmark for the trade. Then I came home to Niagara, where I belong, and built Ottr Plumr.
             </p>
 
             <p className="text-foreground/80 leading-relaxed">
-              Today you'll still find me on-site for most jobs. I'm not a guy who sits in an office while apprentices do the work — I show up, I do the job, and I stand behind it. Every customer gets straight answers, honest pricing, and work that's warrantied in writing.
+              I'm still a hands-on owner, and our crew works to the same standard I hold myself to. Every customer gets straight answers and a price before the work starts.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
@@ -166,6 +168,7 @@ export default function AboutPage() {
               </Button>
             </div>
             <div className="mt-4 flex flex-wrap gap-3 text-sm">
+              <Link href="/pricing" className="inline-flex items-center gap-1 text-primary hover:underline font-semibold"><ArrowRight className="h-3.5 w-3.5" /> See starting prices</Link>
               <Link href="/services" className="inline-flex items-center gap-1 text-primary hover:underline font-semibold"><ArrowRight className="h-3.5 w-3.5" /> View all services</Link>
               <Link href="/service-areas" className="inline-flex items-center gap-1 text-primary hover:underline font-semibold"><ArrowRight className="h-3.5 w-3.5" /> See service areas</Link>
             </div>
@@ -178,7 +181,7 @@ export default function AboutPage() {
         <div className="text-center max-w-2xl mx-auto mb-12">
           <p className="font-script text-2xl text-accent">What we stand for</p>
           <h2 className="font-display text-4xl md:text-5xl text-primary mt-1">Our promise to every Niagara customer</h2>
-          <p className="text-foreground/75 mt-4">These aren't marketing slogans. They're the standards Alex holds himself to on every single job, from a $90 faucet swap to a full heating system replacement.</p>
+          <p className="text-foreground/75 mt-4">These aren't marketing slogans. They're the standards Alex holds himself to on every job, from a faucet swap to a full heating system replacement.</p>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {values.map((v) => (
@@ -204,16 +207,16 @@ export default function AboutPage() {
               <p>A large portion of Niagara's homes were built before 1970 — galvanized steel pipes, clay sewer laterals, and aging water lines are common. Alex has worked on all of it and knows when to repair vs. when to replace.</p>
             </div>
             <div>
-              <h3 className="font-display text-xl text-primary mb-2">Niagara's hard water</h3>
-              <p>The region's limestone bedrock means hard water that scales up water heaters and clogs fixtures faster than most of Ontario. Alex factors this into every install and recommends filtration when it makes sense for your home.</p>
+              <h3 className="font-display text-xl text-primary mb-2">Mineral scale</h3>
+              <p>Niagara's municipal water leaves some scale in water heaters and fixtures, and many rural wells are harder. Alex factors this in and recommends treatment when it makes sense for your home.</p>
             </div>
             <div>
               <h3 className="font-display text-xl text-primary mb-2">Canal-area water tables</h3>
-              <p>Properties near the Welland Canal and Lake Ontario shoreline can see high water table pressure that stresses sump pump systems year-round. Alex specs every sump pump install to your actual site conditions.</p>
+              <p>Properties near the Welland Canal and Lake Ontario shoreline can see high water table pressure that stresses sump pump systems year-round. We size sump pumps to the actual site conditions.</p>
             </div>
             <div>
               <h3 className="font-display text-xl text-primary mb-2">Niagara winters</h3>
-              <p>Temperatures regularly drop below -15°C here. Alex knows which pipe runs freeze first in Niagara homes and how to insulate them properly — saving you a burst pipe call at 2 AM in January.</p>
+              <p>Cold snaps find the pipes in exterior walls, crawlspaces and additions first. Alex knows where to look and how to insulate them, which lowers the risk of a burst pipe.</p>
             </div>
           </div>
         </div>
@@ -242,7 +245,7 @@ export default function AboutPage() {
           <h2 className="font-display text-4xl text-primary mt-1">Real Niagara homeowners. Real jobs.</h2>
         </div>
         <div className="grid md:grid-cols-3 gap-5">
-          {[...REVIEWS].sort(() => Math.random() - 0.5).slice(0, 3).map((r) => (
+          {REVIEWS.slice(6, 9).map((r) => (
             <article key={r.name} className="stamp-card p-7 flex flex-col">
               <Quote className="h-8 w-8 text-accent mb-3" />
               <p className="text-foreground/85 flex-1 text-sm leading-relaxed">{r.quote}</p>
@@ -260,7 +263,7 @@ export default function AboutPage() {
         <div className="container text-center max-w-2xl">
           <p className="font-script text-3xl text-primary-glow">Ready to book?</p>
           <h2 className="font-display text-4xl mt-1">Work with a Red Seal plumber in Niagara</h2>
-          <p className="opacity-85 mt-4">Honest pricing. No surprises. Licensed & local. Licensed, insured, and warrantied — across the entire Niagara Region.</p>
+          <p className="opacity-85 mt-4">Starting prices online. Licensed and insured. Serving the entire Niagara Region.</p>
           <div className="flex flex-wrap gap-3 justify-center mt-7">
             <Button asChild variant="hero" size="lg"><a href={`tel:${PHONE_TEL}`}><Phone /> {PHONE_DISPLAY}</a></Button>
             <Button asChild size="lg" className="bg-card text-primary hover:bg-card/90"><a href={JOBBER_BOOK_URL} target="_blank" rel="noopener noreferrer"><CalendarCheck /> Book Online</a></Button>
