@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
+import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: { absolute: "Ottr Plumr | Plumber Welland & Niagara Region" },
-  alternates: { canonical: "/nap" },
-  description: "Ottr Plumr Plumbing & Heating — 187 King St, Welland, ON L3B 3J4. Licensed Niagara plumber. Call 289-488-1007.",
-  robots: { index: true, follow: true },
+  title: { absolute: "Internal: Business Listing Checklist" },
+  description: "Internal checklist for keeping Ottr Plumr business listings consistent.",
+  robots: { index: false, follow: false },
 };
 
 export default function NapLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return <>{children}<Toaster /></>;
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, CalendarCheck, CheckCircle2, MapPin, Phone, ThumbsUp, ThumbsDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -7,24 +7,37 @@ import UrgencyStrip from "@/components/UrgencyStrip";
 import { getServiceBySlug, SERVICES } from "@/lib/services";
 import { CITIES } from "@/lib/cities";
 import { JOBBER_BOOK_URL, PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
+import ProjectGallery from "@/components/ProjectGallery";
+import RebateInfo, { MECHANICAL_NOTE } from "@/components/RebateInfo";
+import ServicePricing from "@/components/ServicePricing";
+import { offerSchema, pricesForService } from "@/lib/pricing";
+import { projectsFor } from "@/lib/projects";
+import { BASE, BUSINESS_ID, OG_IMAGE, breadcrumbs, faqPage, serviceId } from "@/lib/schema";
+import { serviceH1, serviceNoun } from "@/lib/service-seo";
 
+export const dynamicParams = false;
 export function generateStaticParams() { return SERVICES.map((s) => ({ slug: s.slug })); }
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const s = getServiceBySlug(params.slug);
   if (!s) return { title: "Service Not Found", robots: { index: false } };
-  return { title: { absolute: `${s.title} in Niagara | Ottr Plumr` }, description: s.metaDescription, alternates: { canonical: `/services/${s.slug}` }, openGraph: { images: [{ url: "/assets/hero-otter-plumber.webp", width: 1200, height: 630, alt: "Ottr Plumr — Niagara Region Plumbers" }], title: `${s.title} in Niagara | Ottr Plumr`, description: s.metaDescription, url: `https://www.plumr.ca/services/${s.slug}`, type: 'website' }, twitter: { card: "summary_large_image", images: ["/assets/hero-otter-plumber.webp"], title: `${s.title} in Niagara | Ottr Plumr`, description: s.metaDescription } };
+  return { title: { absolute: `${s.title} in Niagara | Ottr Plumr` }, description: s.metaDescription, alternates: { canonical: `/services/${s.slug}` }, openGraph: { images: [OG_IMAGE], title: `${s.title} in Niagara | Ottr Plumr`, description: s.metaDescription, url: `https://www.plumr.ca/services/${s.slug}`, type: 'website' }, twitter: { card: "summary_large_image", images: [OG_IMAGE.url], title: `${s.title} in Niagara | Ottr Plumr`, description: s.metaDescription } };
 }
 
 export default function ServicePage({ params }: { params: { slug: string } }) {
   const service = getServiceBySlug(params.slug);
-  if (!service) redirect("/services");
+  if (!service) notFound();
   const Icon = service.icon;
   const others = SERVICES.filter((s) => s.slug !== service.slug);
+  const h1 = `${serviceH1(service.slug, service.title)} in Niagara`;
+  const noun = serviceNoun(service.slug, service.title);
+  const Name = noun.charAt(0).toUpperCase() + noun.slice(1);
+  const prices = pricesForService(service.slug);
+  const isFlood = service.slug === "sump-pumps" || service.slug === "backwater-valve";
   const ld = [
-    { "@context": "https://schema.org", "@type": "Service", name: service.title, description: service.quickAnswer ?? service.metaDescription, provider: { "@id": "https://www.plumr.ca/#business" }, areaServed: { "@type": "AdministrativeArea", name: "Niagara Region, Ontario, Canada" }, url: `https://www.plumr.ca/services/${service.slug}` },
-    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://www.plumr.ca/" }, { "@type": "ListItem", position: 2, name: "Services", item: "https://www.plumr.ca/services" }, { "@type": "ListItem", position: 3, name: service.title, item: `https://www.plumr.ca/services/${service.slug}` }] },
-    { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: service.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+    { "@context": "https://schema.org", "@type": "Service", "@id": serviceId(service.slug), name: service.title, serviceType: service.title, description: service.quickAnswer ?? service.metaDescription, provider: { "@id": BUSINESS_ID }, areaServed: { "@type": "AdministrativeArea", name: "Niagara Region, Ontario, Canada" }, url: `${BASE}/services/${service.slug}`, ...(prices.length ? { offers: prices.map(offerSchema) } : {}) },
+    breadcrumbs([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: service.title, path: `/services/${service.slug}` }]),
+    faqPage(service.faqs),
   ];
   return (
     <div>
@@ -37,12 +50,13 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
             <span className="font-semibold text-primary">{service.title}</span>
           </nav>
           <div className="h-16 w-16 rounded-2xl bg-primary text-primary-foreground grid place-items-center shadow-soft mx-auto mt-6"><Icon className="h-8 w-8" /></div>
-          <p className="font-script text-2xl text-accent mt-4">{service.title}</p>
-          <h1 className="font-display text-4xl md:text-6xl text-primary mt-1">{service.hero}</h1>
+          <h1 className="font-display text-4xl md:text-6xl text-primary mt-5">{h1}</h1>
+          <p className="font-script text-2xl md:text-3xl text-reed mt-3">{service.hero}</p>
           <p className="text-foreground/80 mt-5 text-lg">{service.shortDesc}</p>
           <div className="flex flex-wrap justify-center gap-3 mt-7">
             <Button asChild variant="hero" size="lg"><a href={`tel:${PHONE_TEL}`}><Phone /> Call {PHONE_DISPLAY}</a></Button>
             <Button asChild variant="deep" size="lg"><a href={JOBBER_BOOK_URL} target="_blank" rel="noopener noreferrer"><CalendarCheck /> Book Online</a></Button>
+            <Button asChild variant="outline" size="lg"><Link href="/contact">Request a Quote <ArrowRight /></Link></Button>
           </div>
         </div>
         <div className="water-band h-10 mt-12" aria-hidden="true" />
@@ -64,6 +78,8 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
         </section>
       )}
 
+      <ServicePricing slug={service.slug} heading={service.slug === "emergency-plumber" ? "What emergency calls cost" : `${Name} prices`} />
+
       <section className="container py-16 md:py-20">
         <div className="grid lg:grid-cols-3 gap-10">
           <div className="lg:col-span-2 space-y-5">
@@ -79,7 +95,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
       </section>
       <section className="bg-secondary/40 py-16 md:py-20">
         <div className="container">
-          <div className="text-center max-w-2xl mx-auto mb-12"><p className="font-script text-2xl text-accent">What we do</p><h2 className="font-display text-4xl text-primary mt-1">Specialties under {service.title}</h2></div>
+          <div className="text-center max-w-2xl mx-auto mb-12"><p className="font-script text-2xl text-accent">What we do</p><h2 className="font-display text-4xl text-primary mt-1">What {noun} includes</h2></div>
           <div className="grid sm:grid-cols-2 gap-5">{service.whatWeDo.map((w) => <article key={w.title} className="stamp-card p-6"><h3 className="font-display text-xl text-primary mb-2">{w.title}</h3><p className="text-sm text-foreground/75">{w.desc}</p></article>)}</div>
         </div>
       </section>
@@ -102,19 +118,29 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
       )}
       <section className="container py-16 md:py-20">
         <div className="grid md:grid-cols-2 gap-10 items-center">
-          <div><p className="font-script text-2xl text-accent">Why Ottr Plumr</p><h2 className="font-display text-3xl md:text-4xl text-primary mt-1">Local. Honest. Warrantied.</h2><p className="text-foreground/75 mt-4">We earn the call back by doing the job right the first time.</p></div>
+          <div><p className="font-script text-2xl text-accent">Why Ottr Plumr</p><h2 className="font-display text-3xl md:text-4xl text-primary mt-1">Local. Honest. Clear about price.</h2><p className="text-foreground/75 mt-4">We explain the problem, show you the price, and do the work once you approve it.</p></div>
           <ul className="grid gap-3">{service.whyUs.map((w) => <li key={w} className="flex items-start gap-3 stamp-card p-4"><CheckCircle2 className="h-5 w-5 text-accent mt-0.5 shrink-0" /><span className="font-medium">{w}</span></li>)}</ul>
         </div>
       </section>
+      {isFlood && (
+        <section id="rebates" className="container pb-16 scroll-mt-20">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="font-display text-3xl md:text-4xl text-primary mb-6">Flood-protection rebates in Niagara</h2>
+            <RebateInfo />
+            <p className="mt-5 text-sm text-foreground/80">{MECHANICAL_NOTE}</p>
+          </div>
+        </section>
+      )}
+      <ProjectGallery projects={projectsFor({ serviceSlug: service.slug })} heading={`Recent ${service.title.toLowerCase()} jobs`} />
       <section className="bg-secondary/40 py-16">
         <div className="container max-w-3xl">
-          <div className="text-center mb-10"><p className="font-script text-2xl text-accent">Common questions</p><h2 className="font-display text-4xl text-primary mt-1">{service.title} FAQs</h2></div>
+          <div className="text-center mb-10"><p className="font-script text-2xl text-accent">Common questions</p><h2 className="font-display text-4xl text-primary mt-1">{Name} FAQs</h2></div>
           <div className="space-y-4">{service.faqs.map((f) => <article key={f.q} className="stamp-card p-6"><h3 className="font-display text-lg text-primary">{f.q}</h3><p className="text-foreground/75 mt-2">{f.a}</p></article>)}</div>
         </div>
       </section>
       <section className="container py-16">
         <div className="text-center max-w-2xl mx-auto mb-10"><p className="font-script text-2xl text-accent">Where we work</p><h2 className="font-display text-3xl text-primary mt-1">{service.title} across the Niagara Region</h2></div>
-        <div className="flex flex-wrap justify-center gap-2">{CITIES.map((c) => <Link key={c.slug} href={`/services/${service.slug}/${c.slug}`} className="px-4 py-2 rounded-full bg-card border-2 border-foreground/10 text-sm font-semibold hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors inline-flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 text-accent" />{service.title} in {c.name}</Link>)}</div>
+        <div className="flex flex-wrap justify-center gap-2">{CITIES.map((c) => <Link key={c.slug} href={`/services/${service.slug}/${c.slug}`} className="px-4 py-2 rounded-full bg-card border-2 border-foreground/10 text-sm font-semibold hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors inline-flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 text-accent" />{c.name}</Link>)}</div>
       </section>
       <section className="container py-16">
         <div className="text-center max-w-2xl mx-auto mb-10"><p className="font-script text-2xl text-accent">Explore more</p><h2 className="font-display text-3xl text-primary mt-1">Other services</h2></div>
@@ -122,11 +148,11 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
       </section>
       <section className="bg-gradient-deep text-primary-foreground py-16">
         <div className="container text-center max-w-2xl">
-          <h2 className="font-display text-3xl md:text-4xl">Ready to book {service.title.toLowerCase()}?</h2>
-          <p className="opacity-85 mt-3">Same-day service available across the Niagara Region.</p>
+          <h2 className="font-display text-3xl md:text-4xl">Need {noun}?</h2>
+          <p className="opacity-85 mt-3">Call for anything urgent, or send us the details for a quote.</p>
           <div className="flex flex-wrap justify-center gap-3 mt-6">
             <Button asChild variant="hero" size="lg"><a href={`tel:${PHONE_TEL}`}><Phone /> {PHONE_DISPLAY}</a></Button>
-            <Button asChild size="lg" className="bg-card text-primary hover:bg-card/90"><Link href="/contact">Get a Quote <ArrowRight /></Link></Button>
+            <Button asChild size="lg" className="bg-card text-primary hover:bg-card/90"><Link href="/contact">Request a Quote <ArrowRight /></Link></Button>
           </div>
         </div>
       </section>

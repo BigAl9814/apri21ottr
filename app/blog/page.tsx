@@ -2,16 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Calendar, Clock, MapPin } from "lucide-react";
 import { POSTS } from "@/lib/posts";
+import { OG_IMAGE } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  openGraph: { title: "Niagara Plumbing & Heating Tips | Ottr Plumr Blog", description: "Plumbing and heating advice for Niagara homeowners — frozen pipes, water heaters, sump pumps and furnace tune-ups, from a local Red Seal plumber.", url: "https://www.plumr.ca/blog", type: "website", images: [{ url: "/assets/hero-otter-plumber.webp", width: 1200, height: 630, alt: "Ottr Plumr — Niagara Region Plumbers" }] },
-  twitter: { card: "summary_large_image", title: "Niagara Plumbing & Heating Tips | Ottr Plumr Blog", description: "Plumbing and heating advice for Niagara homeowners — frozen pipes, water heaters, sump pumps and furnace tune-ups, from a local Red Seal plumber.", images: ["/assets/hero-otter-plumber.webp"] },
+  openGraph: { title: "Niagara Plumbing & Heating Tips | Ottr Plumr Blog", description: "Plumbing and heating advice for Niagara homeowners — frozen pipes, water heaters, sump pumps and furnace tune-ups, from a local Red Seal plumber.", url: "https://www.plumr.ca/blog", type: "website", images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image", title: "Niagara Plumbing & Heating Tips | Ottr Plumr Blog", description: "Plumbing and heating advice for Niagara homeowners — frozen pipes, water heaters, sump pumps and furnace tune-ups, from a local Red Seal plumber.", images: [OG_IMAGE.url] },
   title: { absolute: "Niagara Plumbing & Heating Tips | Ottr Plumr" },
   description: "Plumbing and heating advice for Niagara homeowners — frozen pipes, water heaters, sump pumps and furnace tune-ups, from a local Red Seal plumber.",
   alternates: { canonical: "/blog" },
 };
 
-const ld = { "@context": "https://schema.org", "@type": "Blog", name: "Ottr Plumr — Niagara Plumbing & Heating Blog", url: "https://www.plumr.ca/blog", blogPost: POSTS.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `https://www.plumr.ca/blog/${p.slug}`, datePublished: p.publishedAt, author: { "@type": "Organization", name: "Ottr Plumr Plumbing & Heating" } })) };
+const ld = { "@context": "https://schema.org", "@type": "Blog", name: "Ottr Plumr — Niagara Plumbing & Heating Blog", url: "https://www.plumr.ca/blog", blogPost: POSTS.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `https://www.plumr.ca/blog/${p.slug}`, datePublished: p.publishedAt, author: { "@id": "https://www.plumr.ca/about#alex-malkaya" } })) };
 
 export default function BlogPage() {
   return (
@@ -20,7 +21,7 @@ export default function BlogPage() {
       <header className="max-w-3xl mb-12">
         <p className="font-script text-2xl text-accent">From the field</p>
         <h1 className="font-display text-4xl md:text-5xl text-primary mt-1">Plumbing &amp; heating advice for Niagara homeowners</h1>
-        <p className="text-foreground/80 mt-4 text-lg">Honest, local, no-fluff guides written by working plumbers in the Niagara Region.</p>
+        <p className="text-foreground/80 mt-4 text-lg">Local plumbing and heating guides from Ottr Plumr, owned by Red Seal plumber Alex Malkaya.</p>
       </header>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {[...POSTS].sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()).map((p) => (

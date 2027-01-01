@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  openGraph: { title: "Contact Ottr Plumr | 24/7 Niagara Plumber", description: "Book a Niagara plumber today — free quotes on plumbing, heating, drains, water heaters and emergency service. 187 King St, Welland. 24/7 response.", url: "https://www.plumr.ca/contact", type: "website", images: [{ url: "/assets/hero-otter-plumber.webp", width: 1200, height: 630, alt: "Ottr Plumr — Niagara Region Plumbers" }] },
-  twitter: { card: "summary_large_image", title: "Contact Ottr Plumr | 24/7 Niagara Plumber", description: "Book a Niagara plumber today — free quotes on plumbing, heating, drains, water heaters and emergency service. 187 King St, Welland. 24/7 response.", images: ["/assets/hero-otter-plumber.webp"] },
+  openGraph: { title: "Contact Ottr Plumr | 24/7 Niagara Plumber", description: "Book a Niagara plumber or request a quote for plumbing, heating, drains and water heaters. 187 King St, Welland. 24/7 emergency line: 289-488-1007.", url: "https://www.plumr.ca/contact", type: "website", images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image", title: "Contact Ottr Plumr | 24/7 Niagara Plumber", description: "Book a Niagara plumber or request a quote for plumbing, heating, drains and water heaters. 187 King St, Welland. 24/7 emergency line: 289-488-1007.", images: [OG_IMAGE.url] },
   title: { absolute: "Contact Ottr Plumr | 24/7 Niagara Plumber" },
-  description: "Book a Niagara plumber today — free quotes on plumbing, heating, drains, water heaters and emergency service. 187 King St, Welland. 24/7 response.",
+  description: "Book a Niagara plumber or request a quote for plumbing, heating, drains and water heaters. 187 King St, Welland. 24/7 emergency line: 289-488-1007.",
   alternates: { canonical: "/contact" },
   robots: { index: true, follow: true },
 };

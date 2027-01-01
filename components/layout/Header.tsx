@@ -10,6 +10,7 @@ import { JOBBER_BOOK_URL, JOBBER_CLIENT_HUB_URL, PHONE_DISPLAY, PHONE_TEL } from
 const links = [
   { to: "/", label: "Home" },
   { to: "/services", label: "Services" },
+  { to: "/pricing", label: "Pricing" },
   { to: "/service-areas", label: "Service Areas" },
   { to: "/blog", label: "Blog" },
   { to: "/about", label: "About" },
@@ -29,36 +30,36 @@ export default function Header() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/assets/ottr-wordmark.webp" alt="Ottr Plumr logo" width={200} height={80} decoding="async" className="h-14 md:h-16 w-auto object-contain" />
           </Link>
-          <p className="block md:hidden lg:block border-l-2 border-foreground/15 pl-3 text-[11px] font-semibold uppercase tracking-wide leading-snug text-foreground/65">
+          <p className="block lg:hidden xl:block border-l-2 border-foreground/15 pl-3 text-[11px] font-semibold uppercase tracking-wide leading-snug text-foreground/65">
             Locally owned
             <br />
             &amp; operated
           </p>
         </div>
-        <nav className="hidden md:flex items-center gap-1" aria-label="Primary">
+        <nav className="hidden lg:flex items-center" aria-label="Primary">
           {links.map((l) => (
-            <Link key={l.to} href={l.to} className={cn("px-4 py-2 rounded-full text-sm font-semibold transition-colors", isActive(l.to) ? "bg-primary text-primary-foreground" : "text-foreground/80 hover:bg-secondary")}>
+            <Link key={l.to} href={l.to} className={cn("px-3 py-2 rounded-full text-sm whitespace-nowrap font-semibold transition-colors", isActive(l.to) ? "bg-primary text-primary-foreground" : "text-foreground/80 hover:bg-secondary")}>
               {l.label}
             </Link>
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <Button asChild variant="outline" size="default" className="hidden lg:inline-flex">
+          <Button asChild variant="outline" size="default" className="hidden md:inline-flex lg:hidden xl:inline-flex px-4">
             <a href={JOBBER_BOOK_URL} target="_blank" rel="noopener noreferrer nofollow"><CalendarCheck className="h-4 w-4" /> Book Now</a>
           </Button>
-          <Button asChild variant="outline" size="default" className="hidden lg:inline-flex">
+          <Button asChild variant="outline" size="default" className="hidden 2xl:inline-flex px-4">
             <a href={JOBBER_CLIENT_HUB_URL} target="_blank" rel="noopener noreferrer nofollow"><UserCircle className="h-4 w-4" /> Client Hub</a>
           </Button>
           <Button asChild variant="hero" size="default" className="hidden sm:inline-flex">
             <a href={`tel:${PHONE_TEL}`}><Phone className="h-4 w-4" /> {PHONE_DISPLAY}</a>
           </Button>
-          <Button variant="outline" size="icon" className="md:hidden" aria-label="Toggle menu" onClick={() => setOpen((s) => !s)}>
+          <Button variant="outline" size="icon" className="lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen((s) => !s)}>
             {open ? <X /> : <Menu />}
           </Button>
         </div>
       </div>
       {open && (
-        <div className="md:hidden border-t-2 border-foreground/10 bg-card">
+        <div className="lg:hidden border-t-2 border-foreground/10 bg-card">
           <nav className="container py-4 flex flex-col gap-1" aria-label="Mobile">
             {links.map((l) => (
               <Link key={l.to} href={l.to} onClick={() => setOpen(false)}

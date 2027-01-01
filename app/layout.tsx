@@ -1,149 +1,56 @@
 import type { Metadata } from "next";
+import { Bowlby_One, Caveat, Inter } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
-import { QueryProvider } from "@/components/QueryProvider";
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import EmergencyCTA from "@/components/EmergencyCTA";
-import { SERVICES } from "@/lib/services";
-import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from "@/lib/site";
+import AnalyticsEvents from "@/components/AnalyticsEvents";
+import { OG_IMAGE, siteGraph } from "@/lib/schema";
+
+// Self-hosted at build time: no request to Google Fonts and less layout shift.
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const bowlby = Bowlby_One({ subsets: ["latin"], weight: "400", variable: "--font-bowlby", display: "swap" });
+const caveat = Caveat({ subsets: ["latin"], weight: "600", variable: "--font-caveat", display: "swap" });
+
+const title = "Welland & Niagara Plumber | 24/7 Service | Ottr Plumr";
+const description = "Red Seal plumbing and heating services in Welland and across Niagara. Emergency plumbing, drain cleaning, sump pumps and water heaters. Call 289-488-1007.";
 
 export const metadata: Metadata = {
-  title: { default: "Niagara Plumber & Heating | 24/7 Service | Ottr Plumr", template: "%s | Ottr Plumr" },
-  description: "Licensed Niagara plumbers & HVAC techs — 24/7 emergency plumbing, drain cleaning, water heater repair, sump pumps, furnaces & boilers. Same-day service in St. Catharines, Niagara Falls & Welland. Call 289-488-1007.",
+  title: { default: title, template: "%s | Ottr Plumr" },
+  description,
   metadataBase: new URL("https://www.plumr.ca"),
   verification: { google: "Iu3AOZz2CkZ7tTJ_50Es7Sa-feUi-zfpi0osdH3gh2s" },
-  openGraph: {
-    type: "website",
-    siteName: "Ottr Plumr Plumbing & Heating",
-    title: "Niagara Plumber & Heating | 24/7 Service | Ottr Plumr",
-    description: "Licensed Niagara plumbers & HVAC techs — 24/7 emergency plumbing, drain cleaning, water heater repair, sump pumps, furnaces & boilers. Same-day service in St. Catharines, Niagara Falls & Welland. Call 289-488-1007.",
-    url: "https://www.plumr.ca",
-    images: [{ url: "/assets/hero-otter-plumber.webp", width: 1200, height: 630, alt: "Ottr Plumr — Niagara Region Plumbers" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Niagara Plumber & Heating | 24/7 Service | Ottr Plumr",
-    description: "Licensed Niagara plumbers & HVAC techs — 24/7 emergency plumbing, drain cleaning, water heater repair, sump pumps, furnaces & boilers.",
-    images: ["/assets/hero-otter-plumber.webp"],
-  },
+  openGraph: { type: "website", locale: "en_CA", siteName: "Ottr Plumr Plumbing & Heating", title, description, images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE.url] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large", "max-video-preview": -1 } },
 };
 
-// Global LocalBusiness schema — appears on every page
-const localBusinessSchema = {
-  "@context": "https://schema.org",
-  "@type": "Plumber",
-  "@id": "https://www.plumr.ca/#business",
-  name: "Ottr Plumr Plumbing & Heating",
-  alternateName: "Canalside Mechanical LTD",
-  url: "https://www.plumr.ca",
-  logo: "https://www.plumr.ca/assets/ottr-plumr-logo.webp",
-  image: "https://www.plumr.ca/assets/hero-otter-plumber.webp",
-  description: "Licensed plumbers and HVAC technicians serving the Niagara Region 24/7. Emergency plumbing, drain cleaning, water heaters, sump pumps, furnaces, and boilers across St. Catharines, Niagara Falls, Welland, and surrounding cities.",
-  telephone: "+12894881007",
-  email: "info@plumr.ca",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "187 King St",
-    addressLocality: "Welland",
-    addressRegion: "ON",
-    postalCode: "L3B 3J4",
-    addressCountry: "CA",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: 42.9924,
-    longitude: -79.2489,
-  },
-  areaServed: [
-    "Welland", "St. Catharines", "Niagara Falls", "Thorold", "Lincoln",
-    "Grimsby", "Pelham", "Fort Erie", "Port Colborne", "Niagara-on-the-Lake",
-    "West Lincoln", "Wainfleet",
-  ].map((cityName) => ({ "@type": "City", name: cityName, containedInPlace: "Niagara Region, Ontario, Canada" })),
-  // Phones are answered 24/7/365 for emergencies; office hours are stated in the description.
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      opens: "00:00",
-      closes: "23:59",
-    },
-  ],
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: GOOGLE_RATING,
-    reviewCount: String(GOOGLE_REVIEW_COUNT),
-    bestRating: "5",
-    worstRating: "1",
-  },
-  founder: {
-    "@type": "Person",
-    name: "Alex Malkaya",
-    jobTitle: "Owner, Red Seal Interprovincial Journeyman Plumber",
-    hasCredential: {
-      "@type": "EducationalOccupationalCredential",
-      credentialCategory: "Red Seal Interprovincial Journeyman Certification",
-      competencyRequired: "Plumbing",
-      recognizedBy: { "@type": "Organization", name: "Canadian Council of Directors of Apprenticeship" },
-    },
-  },
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Plumbing & Heating Services — Niagara Region",
-    itemListElement: SERVICES.map((s) => ({
-      "@type": "Offer",
-      itemOffered: {
-        "@type": "Service",
-        name: s.title,
-        description: s.shortDesc,
-        url: `https://www.plumr.ca/services/${s.slug}`,
-      },
-    })),
-  },
-  knowsAbout: [
-    "Emergency plumbing", "Backwater valve installation", "Sump pump installation",
-    "Sewer backup prevention", "Drain cleaning", "Hydronic heating", "Boiler repair",
-    "Tankless water heaters", "Heat pump installation", "Hard water treatment",
-    "Niagara Region municipal flood rebate programs",
-  ],
-  slogan: "Otterly reliable. Professional, start to finish.",
-  priceRange: "$$",
-  currenciesAccepted: "CAD",
-  paymentAccepted: "Cash, Credit Card, Debit",
-  sameAs: [
-    "https://www.google.com/maps/search/?api=1&query=187+King+St+Welland+ON+L3B+3J4",
-  ],
-};
+/** Set NEXT_PUBLIC_GTM_ID in Netlify to switch measurement on. Unset, nothing loads. */
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
+
+// Netlify Identity is only needed when someone opens an editor invite or reset link.
+const identityLoader = `if(/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)){var s=document.createElement("script");s.src="https://identity.netlify.com/v1/netlify-identity-widget.js";document.head.appendChild(s)}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Caveat:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
-        <script src="https://identity.netlify.com/v1/netlify-identity-widget.js" async></script>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-        />
-      </head>
+    <html lang="en-CA" className={`${inter.variable} ${bowlby.variable} ${caveat.variable}`}>
       <body>
-        <QueryProvider>
-          <TooltipProvider>
-            <Toaster />
-            <Sonner />
-            <div className="min-h-screen flex flex-col bg-background">
-              <Header />
-              <main className="flex-1 pb-20">{children}</main>
-              <Footer />
-              <EmergencyCTA />
-            </div>
-          </TooltipProvider>
-        </QueryProvider>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteGraph) }} />
+        <script dangerouslySetInnerHTML={{ __html: identityLoader }} />
+        {GTM_ID && (
+          <Script id="gtm" strategy="afterInteractive">
+            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied"});(function(w,d,s,l,i){w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src="https://www.googletagmanager.com/gtm.js?id="+i;f.parentNode.insertBefore(j,f)})(window,document,"script","dataLayer","${GTM_ID}");`}
+          </Script>
+        )}
+        <AnalyticsEvents />
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-primary focus:px-5 focus:py-3 focus:text-primary-foreground">Skip to content</a>
+        <div className="min-h-screen flex flex-col bg-background">
+          <Header />
+          <main id="main" className="flex-1 pb-20">{children}</main>
+          <Footer />
+          <EmergencyCTA />
+        </div>
       </body>
     </html>
   );

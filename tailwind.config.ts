@@ -14,9 +14,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ['"Bowlby One"', "Inter", "sans-serif"],
-        sans: ["Inter", "system-ui", "sans-serif"],
-        script: ['"Caveat"', "cursive"],
+        display: ["var(--font-bowlby)", "var(--font-inter)", "sans-serif"],
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        script: ["var(--font-caveat)", "cursive"],
       },
       colors: {
         border: "hsl(var(--border))",

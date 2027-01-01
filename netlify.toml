@@ -7,6 +7,21 @@ remote_images = [
 command = "npm run build"
 publish = ".next"
 
+# Old company domain. These rules only run once plumr.co and www.plumr.co are
+# added to this Netlify site as domain aliases. Each path then continues through
+# the legacy map at the bottom of this file, and unknown paths return a real 404.
+[[redirects]]
+from = "https://plumr.co/*"
+to = "https://www.plumr.ca/:splat"
+status = 301
+force = true
+
+[[redirects]]
+from = "https://www.plumr.co/*"
+to = "https://www.plumr.ca/:splat"
+status = 301
+force = true
+
 [[redirects]]
 from = "https://plumr.ca/*"
 to = "https://www.plumr.ca/:splat"
@@ -171,11 +186,32 @@ to = "/services/emergency-plumber/welland"
 status = 301
 
 [[redirects]]
-from = "/post/licensed-vs-unlicensed-plumbers-what-you-need-to-know-in-the-niagara-region"
-to = "/blog"
-status = 301
-
-[[redirects]]
 from = "/blog-posts-sitemap.xml"
 to = "/sitemap.xml"
 status = 301
+
+[[redirects]]
+from = "/drain-cleaning-welland"
+to = "/services/drain-cleaning/welland"
+status = 301
+
+[[redirects]]
+from = "/commercial-plumbing-st-catharines"
+to = "/services/commercial-plumbing/st-catharines"
+status = 301
+
+[[redirects]]
+from = "/water-heater-service-st-catharines"
+to = "/services/water-heaters/st-catharines"
+status = 301
+
+[[redirects]]
+from = "/sump-pump-inspections-welland"
+to = "/services/sump-pumps/welland"
+status = 301
+
+[[headers]]
+for = "/nap"
+
+  [headers.values]
+  X-Robots-Tag = "noindex, nofollow"

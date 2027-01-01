@@ -1,8 +1,12 @@
+import { starts } from "@/lib/pricing";
+
 export const JOBBER_BOOK_URL =
   "https://www.fieldr.ca/book/ottr-plumr";
 
 export const JOBBER_CLIENT_HUB_URL =
   "https://www.fieldr.ca/portal/login";
+
+export const LEGAL_NAME = "Canalside Mechanical Ltd.";
 
 export const PHONE_DISPLAY = "289-488-1007";
 export const PHONE_TEL = "+12894881007";
@@ -81,26 +85,26 @@ export const REVIEWS = [
 export const FAQS = [
   {
     q: "What plumbing services do you offer?",
-    a: "We offer a wide range of services including drain cleaning, leak repairs, water heater installations, pipe replacements, toilet repairs, heating, sump pumps, and more. Whether it's an emergency fix or routine maintenance, we have you covered.",
+    a: "Drain cleaning, leak detection and repair, water heaters, sump pumps, backwater valves, toilets, faucets, pipe repair, sewer camera inspection, and furnace, boiler and heat pump service, for homes and businesses across Niagara.",
   },
   {
     q: "Are you available for emergency plumbing services?",
-    a: "Yes, we provide 24/7 emergency plumbing services. If you have a plumbing issue that can't wait, call us immediately at 289-488-1007 and we'll dispatch a technician to your location as soon as possible.",
+    a: "Yes. The emergency line is open 24/7, subject to availability. Call 289-488-1007 for burst pipes, sewage backups, no water or no heat. Please call rather than booking online.",
   },
   {
     q: "How much do your services cost?",
-    a: "Pricing depends on the type of service and complexity of the issue. We believe in transparent pricing and will always provide an upfront estimate before starting any work — no hidden fees or surprises.",
+    a: `A standard weekday service call ${starts("service-call")} plus HST, and drain cleaning ${starts("drain-cleaning")}. The service call covers diagnosis. We then quote a flat-rate price for the repair before we start. The pricing page lists what each starting price covers.`,
   },
   {
     q: "Do you offer warranties on your work?",
-    a: "Yes, we stand behind our work with a satisfaction guarantee. Most of our services come with a warranty that covers labor and parts. If something isn't right, we'll make it right.",
+    a: "Workmanship coverage varies with the type of work and is stated on your invoice. Equipment is covered separately by its manufacturer.",
   },
   {
     q: "What areas do you serve?",
-    a: "We proudly serve the entire Niagara Region, including Welland, St. Catharines, Niagara Falls, Fort Erie, Port Colborne, Thorold, Lincoln, Grimsby, Pelham, Niagara-on-the-Lake, West Lincoln, and Wainfleet.",
+    a: "All twelve Niagara municipalities: Welland, St. Catharines, Niagara Falls, Fort Erie, Port Colborne, Thorold, Lincoln, Grimsby, Pelham, Niagara-on-the-Lake, West Lincoln and Wainfleet.",
   },
   {
     q: "How can I schedule an appointment?",
-    a: "You can schedule an appointment by calling us at 289-488-1007, booking online at plumr.ca/contact, or filling out our contact form. We'll work with your schedule to find the most convenient time.",
+    a: "Call 289-488-1007, book a time online, or send the details through the quote form on our contact page. Regular appointments are Monday to Friday, 8 AM to 4 PM.",
   },
 ];
