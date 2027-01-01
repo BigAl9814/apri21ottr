@@ -13,7 +13,7 @@ import ServicePricing from "@/components/ServicePricing";
 import { offerSchema, pricesForService } from "@/lib/pricing";
 import { projectsFor } from "@/lib/projects";
 import { BASE, BUSINESS_ID, OG_IMAGE, breadcrumbs, faqPage, serviceId } from "@/lib/schema";
-import { serviceH1 } from "@/lib/service-seo";
+import { serviceH1, serviceNoun } from "@/lib/service-seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return SERVICES.map((s) => ({ slug: s.slug })); }
@@ -30,6 +30,8 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
   const Icon = service.icon;
   const others = SERVICES.filter((s) => s.slug !== service.slug);
   const h1 = `${serviceH1(service.slug, service.title)} in Niagara`;
+  const noun = serviceNoun(service.slug, service.title);
+  const Name = noun.charAt(0).toUpperCase() + noun.slice(1);
   const prices = pricesForService(service.slug);
   const isFlood = service.slug === "sump-pumps" || service.slug === "backwater-valve";
   const ld = [
@@ -76,7 +78,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
         </section>
       )}
 
-      <ServicePricing slug={service.slug} heading={service.slug === "emergency-plumber" ? "What emergency calls cost" : `${service.title} prices`} />
+      <ServicePricing slug={service.slug} heading={service.slug === "emergency-plumber" ? "What emergency calls cost" : `${Name} prices`} />
 
       <section className="container py-16 md:py-20">
         <div className="grid lg:grid-cols-3 gap-10">
@@ -93,7 +95,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
       </section>
       <section className="bg-secondary/40 py-16 md:py-20">
         <div className="container">
-          <div className="text-center max-w-2xl mx-auto mb-12"><p className="font-script text-2xl text-accent">What we do</p><h2 className="font-display text-4xl text-primary mt-1">Specialties under {service.title}</h2></div>
+          <div className="text-center max-w-2xl mx-auto mb-12"><p className="font-script text-2xl text-accent">What we do</p><h2 className="font-display text-4xl text-primary mt-1">What {noun} includes</h2></div>
           <div className="grid sm:grid-cols-2 gap-5">{service.whatWeDo.map((w) => <article key={w.title} className="stamp-card p-6"><h3 className="font-display text-xl text-primary mb-2">{w.title}</h3><p className="text-sm text-foreground/75">{w.desc}</p></article>)}</div>
         </div>
       </section>
@@ -132,7 +134,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
       <ProjectGallery projects={projectsFor({ serviceSlug: service.slug })} heading={`Recent ${service.title.toLowerCase()} jobs`} />
       <section className="bg-secondary/40 py-16">
         <div className="container max-w-3xl">
-          <div className="text-center mb-10"><p className="font-script text-2xl text-accent">Common questions</p><h2 className="font-display text-4xl text-primary mt-1">{service.title} FAQs</h2></div>
+          <div className="text-center mb-10"><p className="font-script text-2xl text-accent">Common questions</p><h2 className="font-display text-4xl text-primary mt-1">{Name} FAQs</h2></div>
           <div className="space-y-4">{service.faqs.map((f) => <article key={f.q} className="stamp-card p-6"><h3 className="font-display text-lg text-primary">{f.q}</h3><p className="text-foreground/75 mt-2">{f.a}</p></article>)}</div>
         </div>
       </section>
@@ -146,7 +148,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
       </section>
       <section className="bg-gradient-deep text-primary-foreground py-16">
         <div className="container text-center max-w-2xl">
-          <h2 className="font-display text-3xl md:text-4xl">Ready to book {service.title.toLowerCase()}?</h2>
+          <h2 className="font-display text-3xl md:text-4xl">Need {noun}?</h2>
           <p className="opacity-85 mt-3">Call for anything urgent, or send us the details for a quote.</p>
           <div className="flex flex-wrap justify-center gap-3 mt-6">
             <Button asChild variant="hero" size="lg"><a href={`tel:${PHONE_TEL}`}><Phone /> {PHONE_DISPLAY}</a></Button>

@@ -1,4 +1,4 @@
-import { from } from "@/lib/pricing";
+import { from, starts } from "@/lib/pricing";
 
 export type Post = {
   slug: string;
@@ -39,14 +39,14 @@ export const POSTS: Post[] = [
     service: "Sump Pumps",
     serviceSlug: "sump-pumps",
     publishedAt: "2027-01-01",
-    summary: `A replacement primary pump in a suitable existing pit is ${from("sump-primary")} plus HST, supplied and installed. Adding a battery backup is ${from("sump-battery")}, and a new pit with a pump is ${from("sump-new-pit")}.`,
+    summary: `A replacement primary pump in a suitable existing pit ${starts("sump-primary")} plus HST, supplied and installed. Adding a battery backup ${starts("sump-battery")}, and a new pit with a pump ${starts("sump-new-pit")}.`,
     showRebates: true,
     readMinutes: 4,
     body: [
       { type: "h2", text: "How much is a replacement sump pump?" },
       { type: "p", text: `We supply and install a Liberty 457 primary pump ${from("sump-primary")} plus HST. That assumes your pit is in good shape and the discharge pipe is compatible with the new pump.` },
       { type: "h2", text: "How much is a battery backup?" },
-      { type: "p", text: `A Liberty 441 battery backup is ${from("sump-battery")} plus HST, installed in a suitable existing pit. It is a second pump that runs from a battery when the power fails or the main pump stops.` },
+      { type: "p", text: `A Liberty 441 battery backup ${starts("sump-battery")} plus HST, installed in a suitable existing pit. It is a second pump that runs from a battery when the power fails or the main pump stops.` },
       { type: "h2", text: "What if there is no pit?" },
       { type: "p", text: `A new pit is a bigger job, ${from("sump-new-pit")} plus HST. It includes opening the concrete, digging, the basin, a primary pump and the agreed discharge piping.` },
       { type: "h2", text: "What changes the final price?" },
@@ -68,13 +68,13 @@ export const POSTS: Post[] = [
     service: "Drain Cleaning",
     serviceSlug: "drain-cleaning",
     publishedAt: "2027-01-01",
-    summary: `Drain cleaning is ${from("drain-cleaning")} plus HST for up to one hour of mechanical clearing. A sewer camera inspection is ${from("sewer-camera")}. A one-time clog usually needs only clearing. A drain that keeps backing up deserves the camera.`,
+    summary: `Drain cleaning ${starts("drain-cleaning")} plus HST for up to one hour of mechanical clearing. A sewer camera inspection ${starts("sewer-camera")}. A one-time clog usually needs only clearing. A drain that keeps backing up deserves the camera.`,
     readMinutes: 4,
     body: [
       { type: "h2", text: "What does drain cleaning cost?" },
-      { type: "p", text: `Our price is ${from("drain-cleaning")} plus HST. It covers mechanical clearing for up to one hour through suitable existing access, such as a cleanout. If the line needs longer, additional approved time is ${from("additional-drain")}.` },
+      { type: "p", text: `Our price ${starts("drain-cleaning")} plus HST. It covers mechanical clearing for up to one hour through suitable existing access, such as a cleanout. If the line needs longer, additional approved time ${starts("additional-drain")}.` },
       { type: "h2", text: "What does a sewer camera inspection cost?" },
-      { type: "p", text: `A camera inspection is ${from("sewer-camera")} plus HST through a suitable existing access point. Clearing the line first, marking its location from above, and any repair are priced separately.` },
+      { type: "p", text: `A camera inspection ${starts("sewer-camera")} plus HST through a suitable existing access point. Clearing the line first, marking its location from above, and any repair are priced separately.` },
       { type: "h2", text: "Why does my sewer keep backing up?" },
       { type: "p", text: "When the same drain backs up again and again, the pipe itself is often the cause. Common reasons are tree roots at the joints, a sagging section that holds water, a shifted joint or a partial collapse. Clearing reopens the line but leaves the defect in place." },
       { type: "h2", text: "When is the camera worth paying for?" },

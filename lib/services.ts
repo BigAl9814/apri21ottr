@@ -1,5 +1,5 @@
 import { Building2, Droplets, Flame, Home as HomeIcon, ShieldCheck, Siren, Wrench, Wind, Waves, Thermometer, Search, Camera, type LucideIcon } from "lucide-react";
-import { from } from "@/lib/pricing";
+import { starts } from "@/lib/pricing";
 
 export type ProsConsItem = {
   name: string;
@@ -78,7 +78,7 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: "How much does a plumber cost in Niagara?",
-        a: `A standard weekday service call is ${from("service-call")} plus HST. It covers one reported issue and up to one hour of general plumbing labour. Parts are extra, and additional approved labour is ${from("additional-labour")}.`,
+        a: `A standard weekday service call ${starts("service-call")} plus HST. It covers one reported issue and up to one hour of general plumbing labour. Parts are extra, and additional approved labour ${starts("additional-labour")}.`,
       },
       {
         q: "How quickly can you come out for a residential plumbing issue?",
@@ -214,7 +214,7 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: "How much does a furnace tune-up cost?",
-        a: `Furnace service and maintenance is ${from("furnace-service")} plus HST for standard servicing. Replacement parts and repairs are extra.`,
+        a: `Furnace service and maintenance ${starts("furnace-service")} plus HST for standard servicing. Replacement parts and repairs are extra.`,
       },
       {
         q: "How often should I service my furnace or boiler?",
@@ -323,7 +323,7 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: "How much does a new water heater cost in Niagara?",
-        a: `A standard electric water heater, supplied and installed on suitable existing connections, is ${from("electric-tank")} plus HST. Gas, tankless and Rheem Marathon units are quoted, because the unit, venting, gas supply and wiring all affect the price.`,
+        a: `A standard electric water heater, supplied and installed on suitable existing connections, ${starts("electric-tank")} plus HST. Gas, tankless and Rheem Marathon units are quoted, because the unit, venting, gas supply and wiring all affect the price.`,
       },
       {
         q: "Should I switch from a tank to tankless water heater?",
@@ -460,7 +460,7 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: "What does a sump pump replacement cost?",
-        a: `A Liberty 457 primary pump, supplied and installed in a suitable existing pit, is ${from("sump-primary")} plus HST. A Liberty 441 battery backup is ${from("sump-battery")}, and a new pit with a pump is ${from("sump-new-pit")}.`,
+        a: `A Liberty 457 primary pump, supplied and installed in a suitable existing pit, ${starts("sump-primary")} plus HST. A Liberty 441 battery backup ${starts("sump-battery")}, and a new pit with a pump ${starts("sump-new-pit")}.`,
       },
       {
         q: "Do I need a battery backup sump pump?",
@@ -536,7 +536,7 @@ export const SERVICES: Service[] = [
       "Some plumbers see a service call as a sales call. We don't. When you book Ottr Plumr for a repair or diagnostic, we tell you exactly what's wrong, what it'll cost to fix, and whether it's even worth fixing at all. If your 22-year-old water heater needs an expensive repair and is near the end of its life anyway, we'll say so — and let you decide.",
       "Whether it's a mystery leak under the kitchen sink, low water pressure that crept up over months, a noisy pipe that bangs every time the dishwasher runs, or a fixture that just won't behave — we diagnose it properly using the right tools (acoustic locators, in-pipe cameras, pressure gauges, combustion analyzers when heating is involved), explain it to you in plain English, and quote the fix in writing before we lift a wrench.",
       "We're also the people locals call for second opinions. If you've been quoted a full sewer-line replacement and your gut says something's off, we'll come out, run a camera, and give you an honest read on whether you really need a full replacement or whether a spot repair fixes it. You are free to take our findings to whoever you like.",
-      `A standard weekday service call is ${from("service-call")} plus HST and covers one reported issue and up to one hour of labour. Anything beyond that is quoted before we do it, so you always know the cost first.`,
+      `A standard weekday service call ${starts("service-call")} plus HST and covers one reported issue and up to one hour of labour. Anything beyond that is quoted before we do it, so you always know the cost first.`,
     ],
     points: [
       "Upfront, transparent pricing",
@@ -567,7 +567,7 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: "Do you charge for diagnostics?",
-        a: `Yes. A standard weekday service call is ${from("service-call")} plus HST for one reported issue and up to one hour of labour. If we uncover something hidden during the work, we pause, show you what we found, and quote it before continuing.`,
+        a: `Yes. A standard weekday service call ${starts("service-call")} plus HST for one reported issue and up to one hour of labour. If we uncover something hidden during the work, we pause, show you what we found, and quote it before continuing.`,
       },
       {
         q: "How fast can you come out for a repair?",
@@ -633,7 +633,7 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: "How much does drain cleaning cost in Niagara?",
-        a: `Drain cleaning is ${from("drain-cleaning")} plus HST for up to one hour of mechanical clearing through suitable existing access. Additional approved time is ${from("additional-drain")}. A camera inspection is ${from("sewer-camera")}.`,
+        a: `Drain cleaning ${starts("drain-cleaning")} plus HST for up to one hour of mechanical clearing through suitable existing access. Additional approved time ${starts("additional-drain")}. A camera inspection ${starts("sewer-camera")}.`,
       },
       {
         q: "Will clearing the drain fix it for good?",
@@ -783,7 +783,7 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: "How often should a backwater valve be serviced?",
-        a: `Check it at least once a year, and after any sewer backup, because debris can stop the flap from closing. Follow the manufacturer's instructions for your valve. Our servicing and cleaning of an accessible valve is ${from("backwater-service")} plus HST.`,
+        a: `Check it at least once a year, and after any sewer backup, because debris can stop the flap from closing. Follow the manufacturer's instructions for your valve. Our servicing and cleaning of an accessible valve ${starts("backwater-service")} plus HST.`,
       },
       {
         q: "What is a backwater valve?",
@@ -965,7 +965,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: "What does leak detection cost in Niagara?",
-        a: `Non-invasive leak detection is ${from("leak-detection")} plus HST. That covers the inspection and troubleshooting to find the source. The repair is quoted separately once we know what we are dealing with, and we show you the findings before you decide.`,
+        a: `Non-invasive leak detection ${starts("leak-detection")} plus HST. That covers the inspection and troubleshooting to find the source. The repair is quoted separately once we know what we are dealing with, and we show you the findings before you decide.`,
       },
       {
         q: "My water bill jumped but I cannot see any water. What now?",
@@ -1031,7 +1031,7 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: "How much does a sewer camera inspection cost in Niagara?",
-        a: `A sewer camera inspection is ${from("sewer-camera")} plus HST through a suitable existing access point. Clearing the line, locating and depth marking, and repairs are priced separately.`,
+        a: `A sewer camera inspection ${starts("sewer-camera")} plus HST through a suitable existing access point. Clearing the line, locating and depth marking, and repairs are priced separately.`,
       },
       {
         q: "Do I need a sewer inspection before buying a house?",

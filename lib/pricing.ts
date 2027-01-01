@@ -22,13 +22,15 @@ export type PriceItem = {
   unit?: string;
   scope: string;
   labourOnly?: boolean;
+  /** How the service reads at the start of a sentence, when the name does not work. */
+  subject?: string;
   /** Service page slugs this price is shown on, including their city pages. */
   services: readonly string[];
 };
 
 export const PRICES = [
   {
-    id: "service-call", group: "general", name: "Standard plumbing service call", price: 175,
+    id: "service-call", subject: "A standard weekday service call", group: "general", name: "Standard plumbing service call", price: 175,
     scope: "One reported issue and up to one hour of general plumbing labour. Parts, materials and additional approved work are extra.",
     services: ["residential-plumbing", "repairs-diagnostics"],
   },
@@ -38,7 +40,7 @@ export const PRICES = [
     services: ["residential-plumbing", "repairs-diagnostics"],
   },
   {
-    id: "leak-detection", group: "general", name: "Non-invasive leak detection", price: 245,
+    id: "leak-detection", subject: "Non-invasive leak detection", group: "general", name: "Non-invasive leak detection", price: 245,
     scope: "Inspection and troubleshooting to identify the source of a leak. Repairs are separate.",
     services: ["leak-detection", "repairs-diagnostics"],
   },
@@ -53,7 +55,7 @@ export const PRICES = [
     services: ["drain-cleaning"],
   },
   {
-    id: "sewer-camera", group: "drains", name: "Sewer camera inspection", price: 250,
+    id: "sewer-camera", subject: "A sewer camera inspection", group: "drains", name: "Sewer camera inspection", price: 250,
     scope: "Inspection through a suitable existing access point. Clearing, locating and repairs are separate.",
     services: ["sewer-camera-inspection", "drain-cleaning"],
   },
@@ -83,7 +85,7 @@ export const PRICES = [
     services: ["residential-plumbing"],
   },
   {
-    id: "sump-primary", group: "flood", name: "Liberty 457 primary sump pump, supplied and installed", price: 1100,
+    id: "sump-primary", subject: "A new primary pump (Liberty 457), supplied and installed in a suitable existing pit,", group: "flood", name: "Liberty 457 primary sump pump, supplied and installed", price: 1100,
     scope: "Supply and installation in a suitable existing sump pit with compatible discharge piping.",
     services: ["sump-pumps"],
   },
@@ -98,17 +100,17 @@ export const PRICES = [
     services: ["sump-pumps"],
   },
   {
-    id: "backwater-service", group: "flood", name: "Backwater valve servicing and cleaning", price: 300,
+    id: "backwater-service", subject: "Servicing and cleaning an accessible backwater valve", group: "flood", name: "Backwater valve servicing and cleaning", price: 300,
     scope: "Inspection, cleaning and servicing of an accessible valve. Repairs and replacement components are additional.",
     services: ["backwater-valve"],
   },
   {
-    id: "electric-tank", group: "water-heaters", name: "Standard electric water heater, supplied and installed", price: 1800,
+    id: "electric-tank", subject: "A standard electric water heater, supplied and installed,", group: "water-heaters", name: "Standard electric water heater, supplied and installed", price: 1800,
     scope: "Standard replacement using suitable existing connections. Electrical upgrades and non-standard modifications are extra.",
     services: ["water-heaters"],
   },
   {
-    id: "furnace-service", group: "heating", name: "Furnace service and maintenance", price: 175,
+    id: "furnace-service", subject: "Furnace service and maintenance", group: "heating", name: "Furnace service and maintenance", price: 175,
     scope: "Standard servicing by appropriately qualified personnel. Replacement parts and additional repairs are extra.",
     services: ["heating-systems"],
   },
@@ -167,6 +169,14 @@ export function startingAt(item: PriceItem): string {
 export function from(id: PriceId): string {
   return `starting at ${amount(getPrice(id))}`;
 }
+/** "starts at $250", for use mid-sentence. */
+export function starts(id: PriceId): string {
+  return `starts at ${amount(getPrice(id))}`;
+}
+/** "A sewer camera inspection starts at $250 plus HST." */
+export function leadSentence(item: PriceItem): string {
+  return `${item.subject ?? item.name} starts at ${amount(item)} plus HST.`;
+}
 export function pricesForService(slug: string): PriceItem[] {
   return (PRICES as readonly PriceItem[])
     .filter((p) => p.services.includes(slug))
@@ -198,19 +208,19 @@ export function offerSchema(item: PriceItem) {
 export const PRICING_FAQS: { q: string; a: string }[] = [
   {
     q: "How much does a plumber cost in Niagara?",
-    a: `A standard weekday service call with Ottr Plumr is ${from("service-call")} plus HST. That covers one reported issue and up to one hour of general plumbing labour. Parts are extra, and more approved labour is ${from("additional-labour")}.`,
+    a: `A standard weekday service call with Ottr Plumr ${starts("service-call")} plus HST. That covers one reported issue and up to one hour of general plumbing labour. Parts are extra, and more approved labour ${starts("additional-labour")}.`,
   },
   {
     q: "How much does drain cleaning cost?",
-    a: `Drain cleaning is ${from("drain-cleaning")} plus HST for up to one hour of mechanical clearing through suitable existing access. Additional approved time is ${from("additional-drain")}.`,
+    a: `Drain cleaning ${starts("drain-cleaning")} plus HST for up to one hour of mechanical clearing through suitable existing access. Additional approved time ${starts("additional-drain")}.`,
   },
   {
     q: "How much does a sewer camera inspection cost?",
-    a: `A sewer camera inspection is ${from("sewer-camera")} plus HST through a suitable existing access point. Clearing the line, locating it and repairing it are priced separately.`,
+    a: `A sewer camera inspection ${starts("sewer-camera")} plus HST through a suitable existing access point. Clearing the line, locating it and repairing it are priced separately.`,
   },
   {
     q: "What does a sump pump replacement cost?",
-    a: `A Liberty 457 primary pump, supplied and installed in a suitable existing pit, is ${from("sump-primary")} plus HST. A Liberty 441 battery backup is ${from("sump-battery")}, and a new pit with a pump is ${from("sump-new-pit")}.`,
+    a: `A Liberty 457 primary pump, supplied and installed in a suitable existing pit, ${starts("sump-primary")} plus HST. A Liberty 441 battery backup ${starts("sump-battery")}, and a new pit with a pump ${starts("sump-new-pit")}.`,
   },
   {
     q: "Do you charge for travel?",

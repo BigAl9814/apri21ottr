@@ -9,7 +9,7 @@ import { CITIES } from "@/lib/cities";
 import { SERVICES } from "@/lib/services";
 import { JOBBER_BOOK_URL, PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
 import RebateInfo from "@/components/RebateInfo";
-import { TRUCK_NOTE, from } from "@/lib/pricing";
+import { TRUCK_NOTE, starts } from "@/lib/pricing";
 import { getRebateForCity } from "@/lib/rebates";
 import { BASE, BUSINESS_ID, OG_IMAGE, breadcrumbs, cityPlace, faqPage } from "@/lib/schema";
 
@@ -29,7 +29,7 @@ export default function ServiceAreaPage({ params }: { params: { slug: string } }
   const rebate = getRebateForCity(city.slug);
   const cityFaqs = [
     { q: `Who provides emergency plumbing in ${city.name}?`, a: `Ottr Plumr takes emergency calls in ${city.name} 24/7, subject to availability. Call ${PHONE_DISPLAY}. We confirm the dispatch charge and an arrival window before anyone is sent.` },
-    { q: `How much does a plumber cost in ${city.name}?`, a: `A standard weekday service call is ${from("service-call")} plus HST, for one reported issue and up to one hour of labour. Drain cleaning is ${from("drain-cleaning")}. ${TRUCK_NOTE}` },
+    { q: `How much does a plumber cost in ${city.name}?`, a: `A standard weekday service call ${starts("service-call")} plus HST, for one reported issue and up to one hour of labour. Drain cleaning ${starts("drain-cleaning")}. ${TRUCK_NOTE}` },
     { q: `How soon can a plumber get to ${city.name}?`, a: `Same-day or next-day appointments are often available. Emergencies are prioritized, and the arrival time depends on where our crews are, the weather and the calls already in progress.` },
     ...(rebate ? [{ q: `Does ${city.name} help pay for flood protection?`, a: `The ${rebate.name} offers ${rebate.limit.charAt(0).toLowerCase()}${rebate.limit.slice(1)}. The City decides who qualifies, so read its rules before any work starts.` }] : []),
   ];

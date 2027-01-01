@@ -1,4 +1,4 @@
-import { from } from "@/lib/pricing";
+import { starts } from "@/lib/pricing";
 
 export const JOBBER_BOOK_URL =
   "https://www.fieldr.ca/book/ottr-plumr";
@@ -93,7 +93,7 @@ export const FAQS = [
   },
   {
     q: "How much do your services cost?",
-    a: `A standard weekday service call is ${from("service-call")} plus HST, and drain cleaning is ${from("drain-cleaning")}. Parts and additional approved work are extra. The pricing page lists what each starting price covers.`,
+    a: `A standard weekday service call ${starts("service-call")} plus HST, and drain cleaning ${starts("drain-cleaning")}. Parts and additional approved work are extra. The pricing page lists what each starting price covers.`,
   },
   {
     q: "Do you offer warranties on your work?",

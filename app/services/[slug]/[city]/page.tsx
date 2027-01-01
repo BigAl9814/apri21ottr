@@ -11,11 +11,11 @@ import ServicePricing from "@/components/ServicePricing";
 import { getServiceBySlug, SERVICES, type Service } from "@/lib/services";
 import { CITIES } from "@/lib/cities";
 import { getCityServiceNote } from "@/lib/city-service-notes";
-import { AFTER_HOURS_NOTE, TRUCK_NOTE, amount, offerSchema, pricesForService } from "@/lib/pricing";
+import { AFTER_HOURS_NOTE, TRUCK_NOTE, amount, leadSentence, offerSchema, pricesForService } from "@/lib/pricing";
 import { projectsFor } from "@/lib/projects";
 import { getRebateForCity } from "@/lib/rebates";
 import { BASE, BUSINESS_ID, OG_IMAGE, breadcrumbs, cityPlace, faqPage, serviceId } from "@/lib/schema";
-import { relatedServices, serviceH1 } from "@/lib/service-seo";
+import { relatedServices, serviceH1, serviceNoun } from "@/lib/service-seo";
 import { ADDRESS_LINE, JOBBER_BOOK_URL, LEGAL_NAME, PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
 
 type Params = { params: { slug: string; city: string } };
@@ -25,6 +25,8 @@ export function generateStaticParams() {
   return SERVICES.flatMap((s) => CITIES.map((c) => ({ slug: s.slug, city: c.slug })));
 }
 
+/** Installation is quoted here. The only public price is for servicing, so it must never read as the install price. */
+const INSTALL_QUOTED = "backwater-valve";
 const FLOOD = ["sump-pumps", "backwater-valve"];
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
@@ -33,7 +35,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!service || !city) return { title: "Not Found", robots: { index: false } };
   const lead = pricesForService(service.slug)[0];
   const title = `${service.title} ${city.name} | Ottr Plumr`;
-  const description = `${serviceH1(service.slug, service.title)} in ${city.name}${lead ? `, starting at ${amount(lead)} plus HST` : ", quoted in writing before work begins"}. Based in Welland, 24/7 emergency line. Call ${PHONE_DISPLAY}.`;
+  const terms = !lead || service.slug === INSTALL_QUOTED ? ", quoted in writing before work begins" : `, starting at ${amount(lead)} plus HST`;
+  const description = `${serviceH1(service.slug, service.title)} in ${city.name}${terms}. Based in Welland, 24/7 emergency line. Call ${PHONE_DISPLAY}.`;
   const path = `/services/${service.slug}/${city.slug}`;
   return {
     title: { absolute: title }, description, alternates: { canonical: path },
@@ -58,7 +61,9 @@ export default function ServiceCityPage({ params }: Params) {
   const city = CITIES.find((c) => c.slug === params.city);
   if (!service || !city) notFound();
   const Icon = service.icon;
-  const name = service.title.toLowerCase();
+  const name = serviceNoun(service.slug, service.title);
+  const Name = name.charAt(0).toUpperCase() + name.slice(1);
+  const fromShop = city.slug === "welland" ? "Our shop is at 187 King St." : "We work out of our shop in Welland.";
   const path = `/services/${service.slug}/${city.slug}`;
   const related = relatedServices(service.slug).map(getServiceBySlug).filter((s): s is Service => Boolean(s));
   const localNote = getCityServiceNote(city.slug, service.slug);
@@ -71,11 +76,13 @@ export default function ServiceCityPage({ params }: Params) {
 
   const answer = isEmergency
     ? `Ottr Plumr takes emergency plumbing calls in ${city.name} 24 hours a day, subject to availability. Call ${PHONE_DISPLAY} for burst pipes, sewage backups, no water or no heat. We confirm the dispatch charge and an arrival window on the phone before anyone is sent.`
-    : `Ottr Plumr provides ${name} in ${city.name} from our shop in Welland. ${lead ? `${lead.name} starts at ${amount(lead)} plus HST.` : "We look at the job first and quote it in writing before work begins."} Regular appointments are Monday to Friday, 8 AM to 4 PM. Call ${PHONE_DISPLAY}.`;
+    : `Ottr Plumr provides ${name} in ${city.name}, Ontario. ${fromShop} ${lead && service.slug === INSTALL_QUOTED ? `Installation is quoted after we check your sewer line. ${leadSentence(lead)}` : lead ? leadSentence(lead) : "We look at the job first and quote it in writing before work begins."} Regular appointments are Monday to Friday, 8 AM to 4 PM. Call ${PHONE_DISPLAY}.`;
 
   const cityFaqs: { q: string; a: string }[] = [
-    lead
-      ? { q: `How much does ${name} cost in ${city.name}?`, a: `${lead.name} starts at ${amount(lead)} plus HST. ${lead.scope}${lead.labourOnly ? " Labour only; parts are additional." : ""} ${TRUCK_NOTE}` }
+    lead && service.slug === INSTALL_QUOTED
+      ? { q: `How much does ${name} cost in ${city.name}?`, a: `Installation is quoted in writing, because the depth and location of your sewer line, the concrete work and the permit all affect it. ${leadSentence(lead)} ${TRUCK_NOTE}` }
+      : lead
+      ? { q: `How much does ${name} cost in ${city.name}?`, a: `${leadSentence(lead)} ${lead.scope}${lead.labourOnly ? " Labour only; parts are additional." : ""} ${TRUCK_NOTE}` }
       : isEmergency
         ? { q: `What does an emergency plumber cost in ${city.name}?`, a: `${AFTER_HOURS_NOTE} ${TRUCK_NOTE}` }
         : { q: `How much does ${name} cost in ${city.name}?`, a: `It depends on the building and the scope, so we quote this work in writing after we understand the job. ${TRUCK_NOTE}` },
@@ -138,7 +145,7 @@ export default function ServiceCityPage({ params }: Params) {
             )}
             {city.neighbourhoods && <p className="text-foreground/85 leading-relaxed">We cover all of {city.name}, including {city.neighbourhoods.slice(0, -1).join(", ")} and {city.neighbourhoods[city.neighbourhoods.length - 1]}.</p>}
             {isFlood && <p className="text-sm text-foreground/80">{MECHANICAL_NOTE}</p>}
-            <p><Link href={`/services/${service.slug}`} className="font-semibold text-accent underline underline-offset-4">How our {name} service works</Link></p>
+            <p><Link href={`/services/${service.slug}`} className="font-semibold text-accent underline underline-offset-4">More about {name}</Link></p>
           </div>
           <aside className="stamp-card p-7 h-fit">
             <h2 className="font-display text-xl text-primary mb-4">What we do</h2>
@@ -147,7 +154,7 @@ export default function ServiceCityPage({ params }: Params) {
         </div>
       </section>
 
-      <ServicePricing slug={service.slug} heading={isEmergency ? "What emergency calls cost" : `${service.title} prices`} />
+      <ServicePricing slug={service.slug} heading={isEmergency ? "What emergency calls cost" : `${Name} prices`} />
 
       {rebate && (
         <section className="container py-12">
@@ -158,11 +165,11 @@ export default function ServiceCityPage({ params }: Params) {
         </section>
       )}
 
-      <ProjectGallery projects={projectsFor({ serviceSlug: service.slug, citySlug: city.slug })} heading={`${service.title} jobs in ${city.name}`} />
+      <ProjectGallery projects={projectsFor({ serviceSlug: service.slug, citySlug: city.slug })} heading={`Recent jobs in ${city.name}`} />
 
       <section className="bg-secondary/40 py-16">
         <div className="container max-w-3xl">
-          <h2 className="font-display text-3xl md:text-4xl text-primary mb-8">{service.title} questions from {city.name}</h2>
+          <h2 className="font-display text-3xl md:text-4xl text-primary mb-8">Questions about {name} in {city.name}</h2>
           <div className="space-y-4">{cityFaqs.map((f) => <article key={f.q} className="stamp-card p-6"><h3 className="font-display text-lg text-primary">{f.q}</h3><p className="text-foreground/80 mt-2">{f.a}</p></article>)}</div>
         </div>
       </section>
@@ -174,7 +181,7 @@ export default function ServiceCityPage({ params }: Params) {
       </section>
 
       <section className="container pb-12">
-        <h2 className="font-display text-3xl text-primary mb-6 text-center">{service.title} elsewhere in Niagara</h2>
+        <h2 className="font-display text-3xl text-primary mb-6 text-center">{Name} elsewhere in Niagara</h2>
         <div className="flex flex-wrap justify-center gap-2 mb-10">{CITIES.filter((c) => c.slug !== city.slug).map((c) => <Link key={c.slug} href={`/services/${service.slug}/${c.slug}`} className="px-4 py-2 rounded-full bg-card border-2 border-foreground/10 text-sm font-semibold hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors inline-flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />{c.name}</Link>)}</div>
         <CityMap cityName={city.name} title={`Map of ${city.name}, Ontario`} />
       </section>
