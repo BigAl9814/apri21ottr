@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!service || !city) return { title: "Not Found", robots: { index: false } };
   const lead = pricesForService(service.slug)[0];
   const title = `${service.title} ${city.name} | Ottr Plumr`;
-  const terms = !lead || service.slug === INSTALL_QUOTED ? ", quoted in writing before work begins" : `, starting at ${amount(lead)} plus HST`;
+  const terms = !lead || service.slug === INSTALL_QUOTED ? ", quoted in writing before work begins" : lead.id === "service-call" ? `, service calls starting at ${amount(lead)} plus HST` : `, starting at ${amount(lead)} plus HST`;
   const description = `${serviceH1(service.slug, service.title)} in ${city.name}${terms}. Based in Welland, 24/7 emergency line. Call ${PHONE_DISPLAY}.`;
   const path = `/services/${service.slug}/${city.slug}`;
   return {

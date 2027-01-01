@@ -93,7 +93,7 @@ export const FAQS = [
   },
   {
     q: "How much do your services cost?",
-    a: `A standard weekday service call ${starts("service-call")} plus HST, and drain cleaning ${starts("drain-cleaning")}. Parts and additional approved work are extra. The pricing page lists what each starting price covers.`,
+    a: `A standard weekday service call ${starts("service-call")} plus HST, and drain cleaning ${starts("drain-cleaning")}. The service call covers diagnosis. We then quote a flat-rate price for the repair before we start. The pricing page lists what each starting price covers.`,
   },
   {
     q: "Do you offer warranties on your work?",

@@ -78,7 +78,7 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: "How much does a plumber cost in Niagara?",
-        a: `A standard weekday service call ${starts("service-call")} plus HST. It covers one reported issue and up to one hour of general plumbing labour. Parts are extra, and additional approved labour ${starts("additional-labour")}.`,
+        a: `A standard weekday service call ${starts("service-call")} plus HST. It covers diagnosing and troubleshooting one reported issue, for up to one hour. We then quote a flat-rate price for the repair, and you decide whether to go ahead.`,
       },
       {
         q: "How quickly can you come out for a residential plumbing issue?",
@@ -536,7 +536,7 @@ export const SERVICES: Service[] = [
       "Some plumbers see a service call as a sales call. We don't. When you book Ottr Plumr for a repair or diagnostic, we tell you exactly what's wrong, what it'll cost to fix, and whether it's even worth fixing at all. If your 22-year-old water heater needs an expensive repair and is near the end of its life anyway, we'll say so — and let you decide.",
       "Whether it's a mystery leak under the kitchen sink, low water pressure that crept up over months, a noisy pipe that bangs every time the dishwasher runs, or a fixture that just won't behave — we diagnose it properly using the right tools (acoustic locators, in-pipe cameras, pressure gauges, combustion analyzers when heating is involved), explain it to you in plain English, and quote the fix in writing before we lift a wrench.",
       "We're also the people locals call for second opinions. If you've been quoted a full sewer-line replacement and your gut says something's off, we'll come out, run a camera, and give you an honest read on whether you really need a full replacement or whether a spot repair fixes it. You are free to take our findings to whoever you like.",
-      `A standard weekday service call ${starts("service-call")} plus HST and covers one reported issue and up to one hour of labour. Anything beyond that is quoted before we do it, so you always know the cost first.`,
+      `A standard weekday service call ${starts("service-call")} plus HST and covers diagnosing one reported issue, for up to one hour. Once we know what is wrong, we quote a flat-rate price for the repair, so you know the cost before we start.`,
     ],
     points: [
       "Upfront, transparent pricing",
@@ -567,7 +567,7 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: "Do you charge for diagnostics?",
-        a: `Yes. A standard weekday service call ${starts("service-call")} plus HST for one reported issue and up to one hour of labour. If we uncover something hidden during the work, we pause, show you what we found, and quote it before continuing.`,
+        a: `Yes. A standard weekday service call ${starts("service-call")} plus HST and covers diagnosing one reported issue, for up to one hour. The repair is then quoted at a flat rate. If we uncover something hidden during the work, we pause, show you what we found, and quote it before continuing.`,
       },
       {
         q: "How fast can you come out for a repair?",

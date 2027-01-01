@@ -30,8 +30,8 @@ export type PriceItem = {
 
 export const PRICES = [
   {
-    id: "service-call", subject: "A standard weekday service call", group: "general", name: "Standard plumbing service call", price: 175,
-    scope: "One reported issue and up to one hour of general plumbing labour. Parts, materials and additional approved work are extra.",
+    id: "service-call", subject: "A standard weekday service call", group: "general", name: "Standard service call (diagnosis)", price: 175,
+    scope: "Diagnosis and troubleshooting of one reported issue, for up to one hour. We then quote a flat-rate price for the repair. Repairs and parts are priced separately.",
     services: ["residential-plumbing", "repairs-diagnostics"],
   },
   {
@@ -149,6 +149,10 @@ export const TRUCK_NOTE = `A $${TRUCK_CHARGE.amount} truck charge is added when 
 export const AFTER_HOURS_NOTE =
   "Starting prices are for regular weekday appointments, Monday to Friday, 8 AM to 4 PM. After-hours and emergency calls carry an additional dispatch charge, which we confirm on the phone before anyone is sent.";
 
+/** Confirmed by Alex, January 1, 2027. */
+export const FLAT_RATE_NOTE =
+  "Our standard service call covers finding the problem. Once we know what is wrong, we quote a flat-rate price for the repair, based on the work involved. You approve it before we start.";
+
 export const PRICING_DISCLAIMER =
   "All prices are starting prices in Canadian dollars and are subject to applicable HST. Final pricing depends on the scope of work, accessibility, site conditions, required materials and applicable service or dispatch charges. Additional work requires customer approval. Prices are subject to change based on market conditions.";
 
@@ -208,7 +212,11 @@ export function offerSchema(item: PriceItem) {
 export const PRICING_FAQS: { q: string; a: string }[] = [
   {
     q: "How much does a plumber cost in Niagara?",
-    a: `A standard weekday service call with Ottr Plumr ${starts("service-call")} plus HST. That covers one reported issue and up to one hour of general plumbing labour. Parts are extra, and more approved labour ${starts("additional-labour")}.`,
+    a: `A standard weekday service call with Ottr Plumr ${starts("service-call")} plus HST. That covers diagnosing and troubleshooting one reported issue, for up to one hour. We then quote a flat-rate price for the repair, and you decide whether to go ahead.`,
+  },
+  {
+    q: "Do you charge a flat rate or by the hour for repairs?",
+    a: "Repairs are quoted at a flat rate based on the work involved. We diagnose the problem first, give you the repair price, and start only after you approve it.",
   },
   {
     q: "How much does drain cleaning cost?",
@@ -236,6 +244,6 @@ export const PRICING_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Are parts included?",
-    a: "Only where the listing says supplied and installed. Services marked labour only do not include parts, and parts on a standard service call are extra.",
+    a: "Only where the listing says supplied and installed. Services marked labour only do not include parts, and a standard service call covers diagnosis only.",
   },
 ];

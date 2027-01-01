@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, CalendarCheck, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PriceRows, PricingTerms } from "@/components/PriceTable";
-import { AFTER_HOURS_NOTE, PRICES, PRICE_GROUPS, PRICING_FAQS, QUOTE_ONLY } from "@/lib/pricing";
+import { AFTER_HOURS_NOTE, FLAT_RATE_NOTE, PRICES, PRICE_GROUPS, PRICING_FAQS, QUOTE_ONLY } from "@/lib/pricing";
 import { BASE, BUSINESS_ID, OG_IMAGE, WEBSITE_ID, breadcrumbs, faqPage, pricingCatalogSchema } from "@/lib/schema";
 import { JOBBER_BOOK_URL, PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
 
@@ -43,7 +43,7 @@ export default function PricingPage() {
         <div className="container max-w-4xl">
           <nav aria-label="Breadcrumb" className="text-sm text-foreground/75"><Link href="/" className="hover:underline">Home</Link> / <span className="font-semibold text-primary">Pricing</span></nav>
           <h1 className="font-display text-4xl md:text-6xl text-primary mt-4">Transparent Plumbing &amp; Heating Pricing in Niagara</h1>
-          <p className="mt-5 text-lg text-foreground/80 max-w-2xl">These are our starting prices and exactly what each one covers. If your job needs more, we explain why and you approve it before we carry on.</p>
+          <p className="mt-5 text-lg text-foreground/80 max-w-2xl">{FLAT_RATE_NOTE}</p>
           <div className="mt-7"><Actions /></div>
           <PricingTerms className="stamp-card p-5 md:p-6 mt-8" />
         </div>

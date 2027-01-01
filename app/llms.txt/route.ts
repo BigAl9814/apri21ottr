@@ -8,7 +8,7 @@ import {
   LEGAL_NAME,
   JOBBER_BOOK_URL,
 } from "@/lib/site";
-import { AFTER_HOURS_NOTE, PRICES, PRICING_DISCLAIMER, QUOTE_ONLY, TRUCK_NOTE, startingAt, type PriceItem } from "@/lib/pricing";
+import { AFTER_HOURS_NOTE, FLAT_RATE_NOTE, PRICES, PRICING_DISCLAIMER, QUOTE_ONLY, TRUCK_NOTE, startingAt, type PriceItem } from "@/lib/pricing";
 import { REBATES, VERIFIED_ON } from "@/lib/rebates";
 import { MECHANICAL_NOTE } from "@/components/RebateInfo";
 
@@ -50,6 +50,7 @@ export function GET() {
 
 ## Starting prices
 
+${FLAT_RATE_NOTE}
 ${PRICING_DISCLAIMER}
 ${TRUCK_NOTE}
 ${AFTER_HOURS_NOTE}
