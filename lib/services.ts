@@ -323,7 +323,7 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: "How much does a new water heater cost in Niagara?",
-        a: `A standard electric water heater, supplied and installed on suitable existing connections, ${starts("electric-tank")} plus HST. Gas, tankless and Rheem Marathon units are quoted, because the unit, venting, gas supply and wiring all affect the price.`,
+        a: `Supplied and installed, a standard electric tank ${starts("electric-tank")}, an atmospheric vent gas tank ${starts("gas-atmospheric")}, a power vent gas tank ${starts("gas-power-vent")} and a tankless unit ${starts("tankless")}, all plus HST. Changes to the gas line, venting or wiring can add to that.`,
       },
       {
         q: "Should I switch from a tank to tankless water heater?",

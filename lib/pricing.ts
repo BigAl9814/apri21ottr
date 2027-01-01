@@ -110,6 +110,21 @@ export const PRICES = [
     services: ["water-heaters"],
   },
   {
+    id: "gas-atmospheric", group: "water-heaters", name: "Atmospheric vent gas water heater, supplied and installed", price: 2500,
+    scope: "Standard tank replacement using suitable existing gas, water and venting connections. Gas line, venting and other modifications are extra.",
+    services: ["water-heaters"],
+  },
+  {
+    id: "gas-power-vent", group: "water-heaters", name: "Power vent gas water heater, supplied and installed", price: 3000,
+    scope: "Standard tank replacement using suitable existing gas, water, electrical and venting connections. Modifications are extra.",
+    services: ["water-heaters"],
+  },
+  {
+    id: "tankless", group: "water-heaters", name: "Tankless water heater, supplied and installed", price: 4500,
+    scope: "Supply and installation of a tankless unit. Gas line, venting and electrical upgrades can add to the price.",
+    services: ["water-heaters"],
+  },
+  {
     id: "furnace-service", subject: "Furnace service and maintenance", group: "heating", name: "Furnace service and maintenance", price: 175,
     scope: "Standard servicing by appropriately qualified personnel. Replacement parts and additional repairs are extra.",
     services: ["heating-systems"],
@@ -124,7 +139,7 @@ export const QUOTE_ONLY: { group: PriceGroup; name: string; note: string; servic
   { group: "general", name: "Commercial plumbing", note: "Quoted to the building, scope and schedule.", services: ["commercial-plumbing"] },
   { group: "drains", name: "Sewer line repair or replacement", note: "Priced after a camera inspection shows condition, depth and access.", services: ["sewer-camera-inspection", "drain-cleaning"] },
   { group: "flood", name: "Backwater valve installation", note: "Depends on the depth and location of your sewer line, the concrete work and the permit.", services: ["backwater-valve"] },
-  { group: "water-heaters", name: "Tankless, gas and Rheem Marathon water heaters", note: "Depends on the unit, gas supply, venting and electrical.", services: ["water-heaters"] },
+  { group: "water-heaters", name: "Rheem Marathon water heaters and fuel conversions", note: "Depends on the unit, gas supply, venting and electrical.", services: ["water-heaters"] },
   { group: "heating", name: "Furnace and boiler repair or replacement", note: "Quoted once the fault, or the size of the home, is known.", services: ["heating-systems", "boiler-repair"] },
   { group: "heating", name: "Heat pumps and air conditioning", note: "Quoted after the system is sized to your home.", services: ["heat-pumps-ac"] },
 ];
@@ -134,7 +149,7 @@ export const PRICE_GROUPS: { id: PriceGroup; title: string; intro: string; servi
   { id: "drains", title: "Drain cleaning and inspections", intro: "For blocked drains and finding out what is happening inside the pipe.", serviceSlug: "drain-cleaning", linkLabel: "Drain cleaning" },
   { id: "fixtures", title: "Bathroom and kitchen plumbing", intro: "Common valve and fixture replacements.", serviceSlug: "residential-plumbing", linkLabel: "Residential plumbing" },
   { id: "flood", title: "Sump pumps and flood protection", intro: "Pumps, battery backups and backwater valve care.", serviceSlug: "sump-pumps", linkLabel: "Sump pumps" },
-  { id: "water-heaters", title: "Water heaters", intro: "Replacement of standard electric tanks, with other types quoted.", serviceSlug: "water-heaters", linkLabel: "Water heaters" },
+  { id: "water-heaters", title: "Water heaters", intro: "Electric, gas and tankless water heaters, supplied and installed.", serviceSlug: "water-heaters", linkLabel: "Water heaters" },
   { id: "heating", title: "Heating services", intro: "Furnace maintenance, with repairs and installations quoted.", serviceSlug: "heating-systems", linkLabel: "Heating systems" },
 ];
 
@@ -229,6 +244,10 @@ export const PRICING_FAQS: { q: string; a: string }[] = [
   {
     q: "What does a sump pump replacement cost?",
     a: `A Liberty 457 primary pump, supplied and installed in a suitable existing pit, ${starts("sump-primary")} plus HST. A Liberty 441 battery backup, with pump, battery and installation, ${starts("sump-battery")}, and a new pit with a pump ${starts("sump-new-pit")}.`,
+  },
+  {
+    q: "How much does a new water heater cost?",
+    a: `Supplied and installed, a standard electric tank ${starts("electric-tank")}, an atmospheric vent gas tank ${starts("gas-atmospheric")}, a power vent gas tank ${starts("gas-power-vent")} and a tankless unit ${starts("tankless")}, all plus HST.`,
   },
   {
     q: "Do you charge for travel?",
