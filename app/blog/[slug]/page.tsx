@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Calendar, Clock, MapPin, Phone } from "lucide-re
 import { Button } from "@/components/ui/button";
 import { POSTS, getPostBySlug } from "@/lib/posts";
 import { JOBBER_BOOK_URL, PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
+import { PricingTerms } from "@/components/PriceTable";
 import RebateInfo from "@/components/RebateInfo";
 import { BASE, BUSINESS_ID, OG_IMAGE, OWNER_ID, breadcrumbs } from "@/lib/schema";
 
@@ -70,6 +71,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             if (b.type === "ul") return <ul key={i} className="list-disc pl-6 space-y-2">{b.items.map((it: string, j: number) => <li key={j}>{it}</li>)}</ul>;
             return <p key={i} className="text-base md:text-lg">{b.text}</p>;
           })}
+          {post.slug.includes("-cost-") && <PricingTerms className="pt-4" />}
           {post.showRebates && <section className="pt-6"><h2 className="font-display text-2xl md:text-3xl text-primary mb-5">Current programs</h2><RebateInfo provincial={post.slug.includes("rebates")} /></section>}
           {post.references && (
             <section className="pt-4">
