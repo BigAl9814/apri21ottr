@@ -90,8 +90,8 @@ export const PRICES = [
     services: ["sump-pumps"],
   },
   {
-    id: "sump-battery", group: "flood", name: "Liberty 441 battery backup sump pump, installed", price: 1600,
-    scope: "Installation in a suitable existing sump pit. Additional equipment or modifications are quoted where necessary.",
+    id: "sump-battery", group: "flood", name: "Liberty 441 battery backup sump pump, supplied and installed", price: 1600,
+    scope: "Backup pump, battery and installation in a suitable existing sump pit. Additional equipment or modifications are quoted where necessary.",
     services: ["sump-pumps"],
   },
   {
@@ -150,7 +150,7 @@ export const AFTER_HOURS_NOTE =
   "Starting prices are for regular weekday appointments, Monday to Friday, 8 AM to 4 PM. After-hours and emergency calls carry an additional dispatch charge, which we confirm on the phone before anyone is sent.";
 
 export const PRICING_DISCLAIMER =
-  "All prices are starting prices in Canadian dollars and are subject to applicable HST. Final pricing depends on the scope of work, accessibility, site conditions, required materials and applicable service or dispatch charges. Additional work requires customer approval.";
+  "All prices are starting prices in Canadian dollars and are subject to applicable HST. Final pricing depends on the scope of work, accessibility, site conditions, required materials and applicable service or dispatch charges. Additional work requires customer approval. Prices are subject to change based on market conditions.";
 
 const money = (n: number) => `$${n.toLocaleString("en-CA")}`;
 
@@ -220,7 +220,7 @@ export const PRICING_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "What does a sump pump replacement cost?",
-    a: `A Liberty 457 primary pump, supplied and installed in a suitable existing pit, ${starts("sump-primary")} plus HST. A Liberty 441 battery backup ${starts("sump-battery")}, and a new pit with a pump ${starts("sump-new-pit")}.`,
+    a: `A Liberty 457 primary pump, supplied and installed in a suitable existing pit, ${starts("sump-primary")} plus HST. A Liberty 441 battery backup, with pump, battery and installation, ${starts("sump-battery")}, and a new pit with a pump ${starts("sump-new-pit")}.`,
   },
   {
     q: "Do you charge for travel?",

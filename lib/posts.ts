@@ -46,7 +46,7 @@ export const POSTS: Post[] = [
       { type: "h2", text: "How much is a replacement sump pump?" },
       { type: "p", text: `We supply and install a Liberty 457 primary pump ${from("sump-primary")} plus HST. That assumes your pit is in good shape and the discharge pipe is compatible with the new pump.` },
       { type: "h2", text: "How much is a battery backup?" },
-      { type: "p", text: `A Liberty 441 battery backup ${starts("sump-battery")} plus HST, installed in a suitable existing pit. It is a second pump that runs from a battery when the power fails or the main pump stops.` },
+      { type: "p", text: `A Liberty 441 battery backup ${starts("sump-battery")} plus HST. That includes the pump, the battery and installation in a suitable existing pit. It is a second pump that runs from a battery when the power fails or the main pump stops.` },
       { type: "h2", text: "What if there is no pit?" },
       { type: "p", text: `A new pit is a bigger job, ${from("sump-new-pit")} plus HST. It includes opening the concrete, digging, the basin, a primary pump and the agreed discharge piping.` },
       { type: "h2", text: "What changes the final price?" },

@@ -460,7 +460,7 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: "What does a sump pump replacement cost?",
-        a: `A Liberty 457 primary pump, supplied and installed in a suitable existing pit, ${starts("sump-primary")} plus HST. A Liberty 441 battery backup ${starts("sump-battery")}, and a new pit with a pump ${starts("sump-new-pit")}.`,
+        a: `A Liberty 457 primary pump, supplied and installed in a suitable existing pit, ${starts("sump-primary")} plus HST. A Liberty 441 battery backup, with pump, battery and installation, ${starts("sump-battery")}, and a new pit with a pump ${starts("sump-new-pit")}.`,
       },
       {
         q: "Do I need a battery backup sump pump?",
